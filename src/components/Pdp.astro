@@ -1,0 +1,115 @@
+---
+// Plantilla de ficha de producto (estructura tipo catálogo). Cada producto inyecta
+// su selector propio (slot "options") y sus secciones exclusivas (slot por defecto).
+import Bottle from './Bottle.astro';
+import ProductCard from './ProductCard.astro';
+import { products, fmt, trf, cuota } from '../data/products.js';
+const { p, price = p.price, old = p.old, variant = p.variant, badge = p.tag, intro = '', descr = [], thumbs = ['Frente', 'Dorso', 'En uso', '▶ Video'], qty = 1 } = Astro.props;
+const others = products.filter((x) => x.id !== p.id);
+const common = { 'data-id': p.id, 'data-name': p.name, 'data-variant': variant, 'data-price': price, 'data-qty': qty, 'data-color': p.color };
+---
+<div class="wrap">
+<nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/#productos">{p.cat}</a> › <span>{p.name}</span></nav>
+<section class="pd-top">
+<div class="gal">
+<div class="thumbs" role="group" aria-label="Imágenes">
+{thumbs.map((t, i) => <button aria-current={i === 0 ? 'true' : 'false'} data-thumb={i}>{i === 0 ? <Bottle shape={p.shape} color={p.color} size={40} label="" /> : t}</button>)}
+</div>
+<div class="main">
+<span class="lb" style="position:absolute;top:14px;left:14px;display:flex;gap:6px;flex-wrap:wrap">{badge && <span class="lbl g">{badge}</span>}<span class="lbl n">Envío gratis +$40.000</span></span>
+<span style="position:absolute;top:14px;right:16px;font-size:12px;color:var(--muted)" id="gCount">1 / {thumbs.length}</span>
+<div id="gArt"><slot name="art"><Bottle shape={p.shape} color={p.color} size={230} sub={p.short} /></slot></div>
+<div id="gAlt" class="slot" hidden style="position:absolute;inset:0;border-radius:0;color:var(--muted);font-size:14px"></div>
+</div>
+</div>
+
+<div>
+<div style="font-size:13px"><span class="stars">★★★★★</span> <b>[4,9]</b> <a href="#resenas" class="muted" style="text-decoration:underline">[XXX] reseñas</a></div>
+<h1 class="pd-title">{p.name}</h1>
+<div class="sku">SKU: {p.sku}</div>
+{intro && <p class="muted" style="font-size:14.5px;line-height:1.55;margin:10px 0 0">{intro}</p>}
+
+<div style="margin-top:14px">
+<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="price" style="font-size:32px" id="pPrice">{fmt(price)}</span><span class="old" id="pOld" hidden={!old}>{old ? fmt(old) : ''}</span></div>
+<div class="trf" style="font-size:17px;margin-top:2px"><span id="pTrf" style="font-weight:800">{fmt(trf(price))}</span> <span>con Transferencia</span></div>
+<div style="font-size:13.5px;margin-top:6px"><b>6 cuotas sin interés</b> de <span id="pCuo">{fmt(cuota(price))}</span></div>
+<div style="font-size:13px;color:var(--gold-d);font-weight:700;margin-top:2px">10% de descuento pagando con Transferencia</div>
+<details style="padding:8px 0;border:0"><summary style="font-size:13px;font-weight:600;justify-content:flex-start"><span style="text-decoration:underline">Ver medios de pago</span></summary><p style="font-size:13px">Visa, Mastercard y Amex en 6 cuotas sin interés · Mercado Pago · Transferencia bancaria con 10% OFF · Efectivo al retirar en planta.</p></details>
+</div>
+
+<div class="box"><slot name="options" /></div>
+
+<div id="buyBox">
+<div style="display:flex;gap:8px">
+<div class="qty"><button id="qm" aria-label="Restar una unidad">−</button><span id="qv" aria-live="polite">{qty}</span><button id="qp" aria-label="Sumar una unidad">+</button></div>
+<button id="addBtn" class="btn" style="flex:1" data-add {...common}>Agregar al carrito</button>
+</div>
+<button id="buyNow" class="btn gold block" style="margin-top:8px" data-add data-go="/checkout" {...common}>Comprar ahora</button>
+</div>
+
+<div class="box" style="margin-top:14px;display:flex;flex-direction:column;gap:12px">
+<div class="ship-row"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8942A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span><b>Envío gratis</b> superando los $40.000</span></div>
+<form id="cpF" style="display:flex;gap:8px">
+<label for="cp" style="position:absolute;left:-9999px">Código postal</label>
+<input id="cp" class="input" inputmode="numeric" maxlength="4" placeholder="Tu código postal" style="height:46px;flex:1;min-width:0">
+<button class="btn ghost sm" style="min-height:46px">Calcular</button>
+</form>
+<div id="cpR" hidden style="font-size:13.5px;display:flex;flex-direction:column;gap:6px"></div>
+<span style="font-size:12px;color:var(--muted)">Probá con 1407 para ver la simulación.</span>
+</div>
+
+<div class="trust box">
+<div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg><span><b>Devoluciones gratis</b>Hasta 30 días</span></div>
+<div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span><b>Compra segura</b>Tus datos protegidos</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec" style="max-width:860px">
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="0">Descripción</button>
+<button role="tab" aria-selected="false" data-tab="1">Envíos y devoluciones</button>
+<button role="tab" aria-selected="false" data-tab="2">Seguridad</button>
+</div>
+<div data-panel="0" style="font-size:14.5px;line-height:1.6;padding-top:14px">
+{descr.map((d) => (Array.isArray(d) ? <div style="margin-top:12px"><b>{d[0]}</b><div class="muted">{d[1]}</div></div> : <p class="muted" style="margin:0 0 10px">{d}</p>))}
+</div>
+<div data-panel="1" hidden class="muted" style="font-size:14.5px;line-height:1.6;padding-top:14px">Despachamos en 24 a 72 h hábiles a todo el país. Envío gratis superando $40.000; si no, $4.500. Retiro en planta sin cargo. Tenés 30 días para devolver el producto cerrado.</div>
+<div data-panel="2" hidden class="muted" style="font-size:14.5px;line-height:1.6;padding-top:14px">Mantener fuera del alcance de los niños. No mezclar con otros productos. [Datos del rótulo, ANMAT/RNPUD]</div>
+</section>
+</div>
+
+<slot />
+
+<section class="wrap sec">
+<h2 class="sec-title">Productos similares</h2>
+<div class="pgrid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))">{others.map((o) => <ProductCard p={o} />)}</div>
+</section>
+
+<div class="sticky-buy"><div style="flex:1;min-width:0"><div id="sbT" style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{variant}</div><b id="sbP" style="font-size:19px">{fmt(price * qty)}</b></div><button class="btn" id="sbBtn" data-add {...common}>Agregar</button></div>
+
+<script is:inline define:vars={{ init: { price, old, variant, qty } }}>
+(function(){
+  const fm=(n)=>'$'+Math.round(n).toLocaleString('es-AR');
+  const $=(id)=>document.getElementById(id);
+  const P=window.PDP={...init,onQty:null,
+    set(o){Object.assign(P,o);P.render();},
+    render(){
+      $('pPrice').textContent=fm(P.price);$('pTrf').textContent=fm(P.price*0.9);$('pCuo').textContent=fm(P.price/6);
+      const po=$('pOld');po.hidden=!P.old;po.textContent=P.old?fm(P.old):'';
+      $('qv').textContent=P.qty;$('sbP').textContent=fm(P.price*P.qty);$('sbT').textContent=P.variant+(P.qty>1?' · x'+P.qty:'');
+      ['addBtn','buyNow','sbBtn'].forEach((id)=>{const e=$(id);e.dataset.price=P.price;e.dataset.variant=P.variant;e.dataset.qty=P.qty;});
+    }};
+  const setQ=(q)=>{P.qty=Math.max(1,q);if(P.onQty)P.onQty(P.qty);P.render();};
+  $('qm').addEventListener('click',()=>setQ(P.qty-1));$('qp').addEventListener('click',()=>setQ(P.qty+1));
+  const th=document.querySelectorAll('[data-thumb]');
+  th.forEach((b)=>b.addEventListener('click',()=>{th.forEach((x)=>x.setAttribute('aria-current','false'));b.setAttribute('aria-current','true');
+    const i=+b.dataset.thumb;$('gArt').hidden=i!==0;$('gAlt').hidden=i===0;$('gAlt').textContent='['+b.textContent.trim()+' del producto]';$('gCount').textContent=(i+1)+' / '+th.length;}));
+  const tb=document.querySelectorAll('[data-tab]');
+  tb.forEach((b)=>b.addEventListener('click',()=>{tb.forEach((x)=>x.setAttribute('aria-selected','false'));b.setAttribute('aria-selected','true');document.querySelectorAll('[data-panel]').forEach((p)=>p.hidden=p.dataset.panel!==b.dataset.tab);}));
+  $('cpF').addEventListener('submit',(e)=>{e.preventDefault();const v=$('cp').value.trim();const r=$('cpR');r.hidden=false;r.innerHTML='';
+    const add=(a,b)=>{const d=document.createElement('div');d.style.cssText='display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px';const s1=document.createElement('span');s1.textContent=a;const s2=document.createElement('b');s2.textContent=b;d.append(s1,s2);r.append(d);};
+    if(!/^\d{4}$/.test(v)){add('Ingresá un código postal de 4 números','');return;}
+    const free=P.price*P.qty>=40000;add('Envío a domicilio · 24 a 72 h hábiles',free?'Gratis':'$4.500');add('Retiro en planta · [Dirección]','Gratis');});
+})();
+</script>

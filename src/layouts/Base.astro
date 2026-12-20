@@ -1,6 +1,23 @@
 ---
 import '../styles/global.css';
-const { title = 'EL BRONX · Productos de limpieza de fábrica', promo = 'Envío gratis desde $40.000 · 10% OFF por transferencia', promoBg = '#D4AF37', promoInk = '#101820', accent = '#002B55', back = false, dark = false } = Astro.props;
+import { LOGO, products } from '../data/products.js';
+const { title = 'El Bronx · Productos de limpieza de fábrica', current = '' } = Astro.props;
+const nav = [
+  ['/productos/ropa', 'Ropa'],
+  ['/productos/vajilla', 'Vajilla y cocina'],
+  ['/productos/suavizante', 'Suavizantes'],
+  ['/productos/multiuso', 'Multiuso y hogar'],
+  ['/#combos', 'Combos'],
+  ['/empresas', 'Mayoristas'],
+  ['/empresas#medida', 'Fabricación a medida'],
+  ['/#faq', 'Ayuda']
+];
+const ico = {
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  bag: '<path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
+};
 ---
 <!doctype html>
 <html lang="es">
@@ -12,46 +29,82 @@ const { title = 'EL BRONX · Productos de limpieza de fábrica', promo = 'Envío
 <meta name="description" content="Detergentes y productos de limpieza directo de fábrica. Precio sin intermediarios, envíos a todo el país.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="/cart.js" is:inline></script>
 </head>
-<body style={`--accent:${accent}`}>
+<body>
 <div class="demo">Demo de diseño · Las compras son simuladas, no se realiza ningún cobro</div>
-{promo && <div style={`background:${promoBg};color:${promoInk};font-size:12px;font-weight:600;text-align:center;padding:9px 12px`}>{promo}</div>}
-<header style={`position:sticky;top:0;z-index:30;background:#101820;color:#fff;border-bottom:1px solid #2A3540`}>
-<div class="wrap" style="display:flex;align-items:center;justify-content:space-between;height:64px">
-{back
-  ? <a href="/" aria-label="Volver al inicio" style="width:44px;height:44px;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-  : <button id="menuBtn" aria-label="Abrir menú" aria-expanded="false" style="width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>}
-<a href="/" aria-label="El Bronx Auto Care, inicio"><img src="https://dcdn-us.mitiendanube.com/stores/008/628/654/themes/common/logo-7546046393347486316-1797124176-282e0bae9dcb37a9bc2868fecce825521797124177-320-0.webp" alt="El Bronx Auto Care" width="86" height="48" style="height:48px;width:auto"></a>
-<a href="/carrito" aria-label="Ver carrito" style="width:44px;height:44px;display:grid;place-items:center;position:relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span data-cart-count hidden style="position:absolute;top:4px;right:3px;background:#D4AF37;color:#101820;font-size:10.5px;font-weight:800;min-width:18px;height:18px;padding:0 4px;border-radius:9px;display:grid;place-items:center">0</span></a>
+<div class="adbar"><b>10% OFF</b> por transferencia · <b>6 cuotas</b> sin interés · Envío <b>GRATIS</b> +$40.000</div>
+<header class="hdr">
+<div class="wrap hdr-row">
+<div style="display:flex;gap:2px">
+<button class="ibtn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" set:html={ico.menu}></svg></button>
+<button class="ibtn" id="searchBtn" aria-label="Buscar" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" set:html={ico.search}></svg></button>
 </div>
-<nav id="menu" hidden style="border-top:1px solid var(--line);background:#fff;color:var(--ink)">
+<a href="/" class="brand" aria-label="El Bronx, inicio"><img src={LOGO} alt="El Bronx" width="82" height="46"><small>Fábrica de productos de limpieza</small></a>
+<div style="display:flex;gap:2px;justify-content:flex-end">
+<a class="ibtn" href="/empresas" aria-label="Mi cuenta / Mayoristas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" set:html={ico.user}></svg></a>
+<a class="ibtn" href="/carrito" aria-label="Ver carrito"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ico.bag}></svg><span class="badge" data-cart-count hidden>0</span></a>
+</div>
+</div>
+<div class="searchbar" id="search" hidden>
+<div class="wrap">
+<label for="q" style="position:absolute;left:-9999px">Buscar productos</label>
+<input id="q" class="input" type="search" placeholder="¿Qué estás buscando? Ej. detergente, suavizante…" autocomplete="off">
+<div id="qres" style="display:flex;flex-direction:column;margin-top:6px"></div>
+</div>
+</div>
+<nav class="catnav" aria-label="Categorías">
+<div class="wrap">{nav.map(([h, t]) => <a href={h} aria-current={current === h ? 'page' : undefined}>{t}</a>)}</div>
+</nav>
+<nav id="menu" hidden style="border-top:1px solid var(--line);background:#fff">
 <div class="wrap" style="display:flex;flex-direction:column;padding:8px 16px 16px;font-weight:700;font-size:16px">
-<a href="/#productos" style="padding:12px 0">Productos</a>
-<a href="/productos/ropa" style="padding:12px 0">Detergente para ropa</a>
-<a href="/productos/vajilla" style="padding:12px 0">Lavavajillas</a>
-<a href="/productos/suavizante" style="padding:12px 0">Suavizante</a>
-<a href="/productos/multiuso" style="padding:12px 0">Multiuso</a>
-<a href="/empresas" style="padding:12px 0">Mayoristas y fabricación a medida</a>
-<a href="/#faq" style="padding:12px 0">Preguntas frecuentes</a>
+{nav.map(([h, t]) => <a href={h} style="padding:12px 0;border-bottom:1px solid var(--line)">{t}</a>)}
+<a href="/carrito" style="padding:12px 0">Mi carrito</a>
 </div>
 </nav>
 </header>
 <main><slot /></main>
-<footer style="background:#101820;color:#C9D7E3;padding:32px 0 110px;font-size:14px">
-<div class="wrap">
-<img src="https://dcdn-us.mitiendanube.com/stores/008/628/654/themes/common/logo-7546046393347486316-1797124176-282e0bae9dcb37a9bc2868fecce825521797124177-320-0.webp" alt="El Bronx Auto Care" width="107" height="60" style="height:60px;width:auto;margin-bottom:14px">
-<div class="grid2" style="gap:12px 16px;max-width:520px">
-<a href="/#productos">Productos</a><a href="/empresas">Mayoristas</a><a href="/empresas#medida">Fabricación a medida</a><a href="/#faq">Preguntas frecuentes</a><a href="#">Blog de limpieza</a><a href="#">Contacto</a>
+<footer style="background:var(--ink);color:#C9CED4;padding:40px 0 110px;font-size:14px;margin-top:40px">
+<div class="wrap" style="display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">
+<div>
+<img src={LOGO} alt="El Bronx" width="107" height="60" style="height:60px;width:auto;margin-bottom:14px;border-radius:8px">
+<p style="margin:0;line-height:1.55;font-size:13.5px">Fabricamos productos de limpieza concentrados y los vendemos directo, sin intermediarios. [Años de trayectoria].</p>
 </div>
-<div style="border-top:1px solid #2A3540;margin-top:20px;padding-top:14px;font-size:12px;color:#8FA6BC">Medios de pago: Visa · Mastercard · Mercado Pago · Transferencia<br>[Dirección de la planta] · [CUIT] · Mockup por Mindtech Analytics</div>
+<div>
+<div style="color:#fff;font-weight:800;margin-bottom:10px">Contacto</div>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:13.5px"><span>[WhatsApp] (solo mensajes)</span><span>[email de ventas]</span><span>[Dirección de la planta]</span></div>
+</div>
+<div>
+<div style="color:#fff;font-weight:800;margin-bottom:10px">Categorías</div>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:13.5px">{nav.slice(0, 7).map(([h, t]) => <a href={h}>{t}</a>)}</div>
+</div>
+<form id="fnl">
+<div style="color:#fff;font-weight:800;margin-bottom:6px">Newsletter</div>
+<div style="font-size:13px;margin-bottom:10px">Recibí ofertas exclusivas y 10% OFF en tu primera compra.</div>
+<label for="fmail" style="position:absolute;left:-9999px">Tu email</label>
+<div style="display:flex;gap:6px"><input id="fmail" class="input" type="email" required placeholder="nombre@email.com" style="flex:1;min-width:0;height:46px;background:#1C2733;border-color:#2A3540;color:#fff"><button class="btn gold sm" style="min-height:46px">Enviar</button></div>
+<div id="fnlOk" hidden style="margin-top:8px;font-weight:700;color:var(--gold)">¡Listo! Tu código es BIENVENIDA10 (demo).</div>
+</form>
+</div>
+<div class="wrap" style="border-top:1px solid #2A3540;margin-top:28px;padding-top:16px;font-size:12px;color:#8C96A0;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between">
+<span>Medios de pago: Visa · Mastercard · Amex · Mercado Pago · Transferencia</span>
+<span>[Razón social] · [CUIT] · Mockup por Mindtech Analytics</span>
 </div>
 </footer>
 <a class="wa" href="#" aria-label="Escribinos por WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.5 4.3 4.5 4.6l1-1.1 1.8.8"/></svg></a>
-<script is:inline>
-(function(){const mb=document.getElementById('menuBtn'),mn=document.getElementById('menu');
-if(mb){mb.addEventListener('click',()=>{const o=mn.hidden;mn.hidden=!o;mb.setAttribute('aria-expanded',String(o));});}})();
+<script is:inline define:vars={{ plist: products.map((p) => ({ n: p.name, h: p.href, c: p.cat })) }}>
+(function(){
+  const tog=(btn,el,focus)=>{btn.addEventListener('click',()=>{const o=el.hidden;el.hidden=!o;btn.setAttribute('aria-expanded',String(o));if(o&&focus)focus.focus();});};
+  tog(document.getElementById('menuBtn'),document.getElementById('menu'));
+  const q=document.getElementById('q'),r=document.getElementById('qres');
+  tog(document.getElementById('searchBtn'),document.getElementById('search'),q);
+  q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();r.innerHTML='';if(!v)return;
+    const hits=plist.filter((p)=>(p.n+' '+p.c).toLowerCase().includes(v));
+    if(!hits.length){const d=document.createElement('div');d.className='muted';d.style.cssText='padding:10px 4px;font-size:14px';d.textContent='Sin resultados. Probá con "detergente" o "suavizante".';r.append(d);return;}
+    hits.forEach((p)=>{const a=document.createElement('a');a.href=p.h;a.style.cssText='padding:10px 4px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600';a.textContent=p.n;r.append(a);});});
+  const f=document.getElementById('fnl');f.addEventListener('submit',(e)=>{e.preventDefault();document.getElementById('fnlOk').hidden=false;});
+})();
 </script>
 </body>
 </html>
