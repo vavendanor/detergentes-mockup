@@ -42,7 +42,7 @@
     const b = e.target.closest('[data-add]');
     if (!b) return;
     e.preventDefault();
-    add({ id: b.dataset.id, name: b.dataset.name, variant: b.dataset.variant || '', price: Number(b.dataset.price), color: b.dataset.color || '#0A2540', qty: Number(b.dataset.qty || 1) });
+    add({ id: b.dataset.id, name: b.dataset.name, variant: b.dataset.variant || '', price: Number(b.dataset.price), color: b.dataset.color || '#101820', qty: Number(b.dataset.qty || 1) });
     if (b.dataset.go) location.href = b.dataset.go;
   });
   window.TMCart = { get, add, setQty, totals, fmt, clear: () => save([]), badge };

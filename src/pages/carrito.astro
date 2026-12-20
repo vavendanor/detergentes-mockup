@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Tu carrito · TU MARCA" back>
+<Base title="Tu carrito · EL BRONX" back>
 <section class="wrap narrow" style="padding-top:16px;padding-bottom:40px">
 <h1 style="font-size:26px;font-weight:800;margin:0 0 12px">Tu carrito <span id="cnt" style="color:#5A7184;font-size:16px;font-weight:600"></span></h1>
 <div id="empty" hidden style="text-align:center;padding:40px 0">
@@ -12,7 +12,7 @@ import Base from '../layouts/Base.astro';
 <div id="full">
 <div style="padding:14px;border-radius:16px;background:var(--soft)">
 <div id="shipMsg" style="font-size:14px;font-weight:600"></div>
-<div style="height:8px;border-radius:9px;background:#DCE8EC;margin-top:8px"><div id="shipBar" style="height:8px;border-radius:9px;background:#14B8A6;width:0;transition:width .3s"></div></div>
+<div style="height:8px;border-radius:9px;background:#E8E3D6;margin-top:8px"><div id="shipBar" style="height:8px;border-radius:9px;background:#D4AF37;width:0;transition:width .3s"></div></div>
 </div>
 <div id="items"></div>
 <div style="margin-top:16px">
@@ -28,12 +28,12 @@ import Base from '../layouts/Base.astro';
 <div id="cpRes" class="muted" style="font-size:13px;margin-top:6px"></div>
 <div style="margin-top:16px;padding:16px;border-radius:18px;background:var(--soft);font-size:14.5px;display:flex;flex-direction:column;gap:8px">
 <div style="display:flex;justify-content:space-between"><span>Subtotal</span><b id="sub"></b></div>
-<div style="display:flex;justify-content:space-between"><span>Envío</span><b id="ship" style="color:#0F766E"></b></div>
-<div style="display:flex;justify-content:space-between;border-top:1px solid #DCE8EC;padding-top:8px"><b>Total</b><b id="tot" style="font-size:21px"></b></div>
-<div style="display:flex;justify-content:space-between;color:#0F766E;font-weight:700;font-size:13.5px"><span>Pagando con transferencia</span><span id="tr"></span></div>
+<div style="display:flex;justify-content:space-between"><span>Envío</span><b id="ship" style="color:#002B55"></b></div>
+<div style="display:flex;justify-content:space-between;border-top:1px solid #E8E3D6;padding-top:8px"><b>Total</b><b id="tot" style="font-size:21px"></b></div>
+<div style="display:flex;justify-content:space-between;color:#002B55;font-weight:700;font-size:13.5px"><span>Pagando con transferencia</span><span id="tr"></span></div>
 <div class="muted" style="font-size:12.5px">o 6 cuotas sin interés de <span id="cu"></span></div>
 </div>
-<a href="/checkout" class="btn block" style="margin-top:16px;min-height:58px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Finalizar compra</a>
+<a href="/checkout" class="btn block gold" style="margin-top:16px;min-height:58px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Finalizar compra</a>
 <div style="display:flex;justify-content:center;gap:6px;margin-top:12px;font-size:11px;font-weight:700;flex-wrap:wrap" class="muted">
 <span style="padding:6px 10px;border-radius:8px;background:var(--soft)">VISA</span><span style="padding:6px 10px;border-radius:8px;background:var(--soft)">MASTER</span><span style="padding:6px 10px;border-radius:8px;background:var(--soft)">MERCADO PAGO</span><span style="padding:6px 10px;border-radius:8px;background:var(--soft)">TRANSFERENCIA</span>
 </div>
@@ -51,7 +51,7 @@ function render(){
  const n=items.reduce((s,i)=>s+i.qty,0);document.getElementById('cnt').textContent='('+n+')';
  const box=document.getElementById('items');box.replaceChildren();
  items.forEach((it)=>{
-  const row=el('div','display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #E5EDF1');
+  const row=el('div','display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #ECE8DF');
   const th=el('div','width:72px;height:84px;flex:none;border-radius:14px;background:'+it.color+'22;display:grid;place-items:center');
   th.appendChild(el('div','width:26px;height:40px;border-radius:6px;background:'+it.color));
   const mid=el('div','flex:1;min-width:0;display:flex;flex-direction:column;gap:6px');
