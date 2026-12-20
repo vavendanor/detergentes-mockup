@@ -2,15 +2,15 @@
 import Base from '../layouts/Base.astro';
 import Bottle from '../components/Bottle.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { products, combos, fmt } from '../data/products.js';
+import { products, combos, fmt, IMG } from '../data/products.js';
 import { BIZ } from '../data/site.js';
 const cats = [['Detergentes', '/productos/ropa'], ['Lavavajillas', '/productos/vajilla'], ['Suavizantes', '/productos/suavizante'], ['Desengrasantes', '/productos/multiuso'], ['Combos', '#combos'], ['Bidones 5 L', '/empresas'], ['Mayoristas', '/empresas'], ['A medida', '/empresas#medida']];
 const banners = [
-  { k:'Ropa', t:'Lavado\ny cuidado', s:'Detergente y suavizante 3 L', h:'/productos/ropa', shape:'bidon', c:'#002B55' },
-  { k:'Cocina', t:'Vajilla\nsin grasa', s:'Concentrado que rinde x3', h:'/productos/vajilla', shape:'botella', c:'#B8942A' },
-  { k:'Hogar', t:'Multiuso\ny desengrase', s:'Cocina, baño, pisos y taller', h:'/productos/multiuso', shape:'gatillo', c:'#101820' },
-  { k:'Ahorro', t:'Combos\nde fábrica', s:'Hasta 25% OFF armado', h:'#combos', shape:'bidon', c:'#5B4B8A', half:true },
-  { k:'Empresas', t:'Mayoristas\ny a medida', s:'Bidones 5 y 20 L, pallets y tu marca', h:'/empresas', shape:'bidon', c:'#002B55', half:true }
+  { k:'Ropa', t:'Lavado\ny cuidado', s:'Detergente y suavizante 3 L', h:'/productos/ropa', shape:'bidon', c:'#002B55', img:IMG.ropa },
+  { k:'Cocina', t:'Vajilla\nsin grasa', s:'Concentrado que rinde x3', h:'/productos/vajilla', shape:'botella', c:'#B8942A', img:IMG.vajilla },
+  { k:'Hogar', t:'Multiuso\ny desengrase', s:'Cocina, baño, pisos y taller', h:'/productos/multiuso', shape:'gatillo', c:'#101820', img:IMG.multiuso },
+  { k:'Ahorro', t:'Combos\nde fábrica', s:'Hasta 25% OFF armado', h:'#combos', shape:'bidon', c:'#5B4B8A', half:true, img:IMG.suavizante },
+  { k:'Empresas', t:'Mayoristas\ny a medida', s:'Bidones 5 y 20 L, pallets y tu marca', h:'/empresas', shape:'bidon', c:'#002B55', half:true, img:IMG.planta }
 ];
 const slides = [
   { k:'Directo de fábrica', t:'Limpieza que rinde.\nPrecio sin intermediarios.', s:'Detergentes concentrados hechos en nuestra planta.', cta:'Ver productos', h:'#productos', bg:'linear-gradient(115deg,#101820 0%,#1C2733 55%,#2A3540 100%)' },
@@ -45,6 +45,8 @@ const listLd = { '@context':'https://schema.org','@type':'ItemList', name:'Produ
 <div class="slides" id="slides">
 {slides.map((s, i) => (
 <div class={`slide${i === 0 ? ' on' : ''}`} style={`background:${s.bg}`} aria-label={`${i + 1} de ${slides.length}`}>
+{i !== 1 && <img class="slide-bg" src={i === 0 ? IMG.hero : IMG.planta} alt="" width="1600" height="900" fetchpriority={i === 0 ? 'high' : 'low'} loading={i === 0 ? 'eager' : 'lazy'} />}
+{i !== 1 && <span class="slide-bg" style={`background:linear-gradient(90deg,rgba(16,24,32,.95) 0%,rgba(16,24,32,.75) 45%,rgba(16,24,32,${i === 0 ? '.05' : '.35'}) 100%)`}></span>}
 <div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center">
 <div style="max-width:520px">
 <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)">{s.k}</div>
@@ -53,11 +55,9 @@ const listLd = { '@context':'https://schema.org','@type':'ItemList', name:'Produ
 <a href={s.h} class="btn gold">{s.cta} <span aria-hidden="true">→</span></a>
 {i > 0 && <div style="font-size:10px;color:#8C96A0;margin-top:12px;letter-spacing:.02em">PARA MÁS INFORMACIÓN O LIMITACIONES APLICABLES CONSULTE EN {BIZ.domain}/legales/promociones</div>}
 </div>
-<div style="display:flex;justify-content:center;align-items:flex-end;filter:drop-shadow(0 18px 22px rgba(0,0,0,.5))">
-{i === 2
-  ? <><Bottle shape="bidon" color="#B8942A" size={150} sub="Bidón 20 L" /><span style="margin-left:-20px"><Bottle shape="bidon" color="#002B55" size={110} sub="5 L" /></span></>
-  : products.map((p, j) => <span style={`margin:0 -14px;transform:translateY(${j % 2 ? 0 : 10}px)`}><Bottle shape={p.shape} color={p.color} size={j === 0 || j === 2 ? 118 : 96} sub={p.short} /></span>)}
-</div>
+{i === 1 ? <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px;justify-self:center;width:100%">
+{products.map((p, j) => <div class="tile" style={`aspect-ratio:3/4;transform:translateY(${j % 2 ? 14 : 0}px);box-shadow:0 18px 30px rgba(0,0,0,.35)`}><img src={p.img} alt={p.name} width="300" height="400" loading="lazy" /></div>)}
+</div> : <div></div>}
 </div>
 </div>))}
 </div>
@@ -75,7 +75,7 @@ const listLd = { '@context':'https://schema.org','@type':'ItemList', name:'Produ
 {banners.map((b) => (
 <a href={b.h} class={`bnr${b.half ? ' half' : ''}`}>
 <div><div class="k">{b.k}</div><div class="t" style="white-space:pre-line">{b.t}</div><div class="s">{b.s}</div><span class="go">Ver productos →</span></div>
-<span class="art"><Bottle shape={b.shape} color={b.c} size={96} label="" /></span>
+<span class="art tile" style="width:104px;height:120px;flex:none"><img src={b.img} alt="" width="104" height="120" loading="lazy" /></span>
 </a>))}
 </div>
 </section>
@@ -108,7 +108,7 @@ const listLd = { '@context':'https://schema.org','@type':'ItemList', name:'Produ
 
 <section class="wrap">
 <div style="background:var(--soft);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
-<div class="slot" style="min-height:240px;border-radius:0;background:linear-gradient(135deg,#1C2733,#101820);color:#8C96A0">[Foto o video de la planta]</div>
+<img src={IMG.planta} alt="Línea de envasado en nuestra planta" width="1600" height="900" loading="lazy" style="width:100%;height:100%;min-height:240px;object-fit:cover">
 <div style="padding:26px">
 <p class="eb">Somos fábrica</p>
 <h2 class="h2">Lo hacemos nosotros. Lo controlamos nosotros.</h2>

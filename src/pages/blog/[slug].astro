@@ -5,7 +5,7 @@ import { SITE, BIZ } from '../../data/site.js';
 export function getStaticPaths() { return posts.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props;
 const url = `${SITE}/blog/${p.slug}`;
-const art = { '@context':'https://schema.org','@type':'Article', headline:p.title, description:p.desc, datePublished:p.date, dateModified:p.date, inLanguage:'es-AR', mainEntityOfPage:url, image:SITE + '/og.png', author:{ '@type':'Organization', name:BIZ.brand, url:SITE }, publisher:{ '@id':SITE + '/#org' } };
+const art = { '@context':'https://schema.org','@type':'Article', headline:p.title, description:p.desc, datePublished:p.date, dateModified:p.date, inLanguage:'es-AR', mainEntityOfPage:url, image:SITE + '/og.jpg', author:{ '@type':'Organization', name:BIZ.brand, url:SITE }, publisher:{ '@id':SITE + '/#org' } };
 const faq = { '@context':'https://schema.org','@type':'FAQPage', mainEntity:p.faq.map(([q, a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) };
 ---
 <Base title={`${p.title} · El Bronx`} description={p.desc} ogType="article" jsonld={[art, faq]} current="/blog">

@@ -80,7 +80,7 @@
     }
     items.forEach((it) => {
       const row = el('div', 'cd-item');
-      const th = el('div', 'cd-th'); th.style.background = (it.color || '#101820') + '1f'; const bt = el('i'); bt.style.background = it.color || '#101820'; th.append(bt);
+      const th = el('div', 'cd-th'); if (it.img) { const im = el('img'); im.src = it.img; im.alt = ''; th.append(im); } else { th.style.background = (it.color || '#101820') + '1f'; const bt = el('i'); bt.style.background = it.color || '#101820'; th.append(bt); }
       const mid = el('div', 'cd-mid');
       const top = el('div', 'cd-top'); top.append(el('b', '', it.name), el('b', 'cd-pr', fmt(it.price * it.qty)));
       const st = el('div', 'cd-step'); const q = el('div', 'qty');
@@ -124,7 +124,7 @@
     const b = e.target.closest('[data-add]');
     if (!b) return;
     e.preventDefault();
-    add({ id: b.dataset.id, name: b.dataset.name, variant: b.dataset.variant || '', price: Number(b.dataset.price), color: b.dataset.color || '#101820', qty: Number(b.dataset.qty || 1) });
+    add({ id: b.dataset.id, name: b.dataset.name, variant: b.dataset.variant || '', price: Number(b.dataset.price), color: b.dataset.color || '#101820', img: b.dataset.img || '', qty: Number(b.dataset.qty || 1) });
     if (b.dataset.go) location.href = b.dataset.go; else open();
   });
   document.addEventListener('change', (e) => { if (e.target.matches('main [data-terms]')) { setTerms(e.target.checked); const w = document.getElementById('pgWarn'); if (w) w.hidden = true; } });

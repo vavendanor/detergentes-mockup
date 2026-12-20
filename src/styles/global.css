@@ -249,3 +249,20 @@ label.f .input{margin-top:6px}
 .doc p{color:#3A444E;line-height:1.65;font-size:15px;margin:0}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}.js [data-reveal]{opacity:1;transform:none}}
+
+.pimg{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.gimg{width:100%;height:100%;object-fit:cover}
+#gArt.zoom{position:absolute;inset:0;overflow:hidden}
+#gArt.zoom>*{width:100%;height:100%;display:grid;place-items:center}
+.zoom .gimg,.zoom [data-b] img{transition:transform .6s var(--ease);transform-origin:var(--zx,50%) var(--zy,50%)}
+.zoom.on .gimg,.zoom.on [data-b] img{transform:scale(1.8)}
+.cd-th{overflow:hidden}
+.cd-th img{width:100%;height:100%;object-fit:cover}
+.gal .main .lb,#gCount,.aroma-tag{z-index:2}
+.aroma-tag{position:absolute;bottom:14px;left:14px;display:flex;gap:8px;align-items:center;background:#fff;border-radius:99px;padding:6px 12px 6px 6px;font-size:12.5px;font-weight:700;box-shadow:0 6px 18px rgba(16,24,32,.12);transition:transform .5s var(--ease)}
+.aroma-tag i{width:22px;height:22px;border-radius:50%;transition:background .5s var(--ease)}
+.slide-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.slide>div{position:relative;z-index:1}
+.tile{border-radius:14px;overflow:hidden;background:#fff}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:699px){.util .wrap>span:first-child{display:none}.util .lg{width:100%;justify-content:center;gap:12px;font-size:10.5px}}

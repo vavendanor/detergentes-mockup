@@ -43,7 +43,7 @@ const rooms = [
 {rooms.map((r, i) => <button class="pill" style="font-size:13px" aria-pressed={i === 0 ? 'true' : 'false'} data-n={r.n} data-h={r.h}>{r.n}</button>)}
 </div>
 <div style="margin-top:12px;border-radius:14px;background:var(--soft);padding:16px;display:flex;gap:14px">
-<div class="slot" style="width:96px;height:96px;flex:none;border-radius:12px;background:var(--ink);color:var(--gold);font-size:11px">[Foto de uso]</div>
+<img src={p.use} alt="Desengrasante usado en la cocina" width="96" height="96" loading="lazy" style="width:96px;height:96px;flex:none;border-radius:12px;object-fit:cover">
 <div><b id="rT" style="font-size:17px">Cocina</b><div id="rH" class="muted" style="font-size:14px;line-height:1.5;margin-top:4px">{rooms[0].h}</div></div>
 </div>
 <div class="grid3" style="margin-top:14px;text-align:center">
