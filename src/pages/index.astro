@@ -92,7 +92,8 @@ const listLd = { '@context':'https://schema.org','@type':'ItemList', name:'Produ
 <section id="combos" class="wrap sec">
 <h2 class="sec-title">Combos con descuento</h2>
 <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
-<div id="combo" style="border-radius:16px;background:var(--ink);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border-left:6px solid var(--gold)">
+<div id="combo" style="border-radius:16px;background:var(--ink);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border-left:6px solid var(--gold);overflow:hidden">
+<div class="tile" style="aspect-ratio:16/10;margin:-22px -22px 0 -22px;border-radius:0"><img src={IMG.combo} alt="Combo Casa Completa con los 4 productos" width="1200" height="750" loading="lazy" style="object-position:center 60%" /></div>
 <div><div class="k" style="font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--gold)">PROMO DEL MES · 25% OFF</div>
 <div style="font-size:24px;font-weight:800;line-height:1.15;margin:6px 0">Combo Casa Completa</div>
 <div style="color:#B9C1C9;font-size:14px">Ropa + Vajilla + Suavizante + Multiuso</div></div>
@@ -132,8 +133,8 @@ const listLd = { '@context':'https://schema.org','@type':'ItemList', name:'Produ
 
 <section class="wrap">
 <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
-<a href="/empresas" class="bnr" style="min-height:190px"><div><div class="k">Para empresas</div><div class="t">Venta mayorista</div><div class="s">Precios por bidón y por pallet para comercios, consorcios y lavaderos.</div><span class="go">Ver lista mayorista →</span></div><span class="art"><Bottle shape="bidon" color="#B8942A" size={100} label="" /></span></a>
-<a href="/empresas#medida" class="bnr" style="min-height:190px;background:linear-gradient(120deg,#002B55,#0B3A6B)"><div><div class="k">Tu propia marca</div><div class="t">Fabricación a medida</div><div class="s">Desarrollamos tu fórmula, aroma y etiqueta.</div><span class="go">Pedir cotización →</span></div><span class="art"><Bottle shape="botella" color="#101820" size={90} label="TU MARCA" /></span></a>
+<a href="/empresas" class="bnr" style="min-height:190px"><div><div class="k">Para empresas</div><div class="t">Venta mayorista</div><div class="s">Precios por bidón y por pallet para comercios, consorcios y lavaderos.</div><span class="go">Ver lista mayorista →</span></div><span class="art tile" style="width:150px;height:130px;flex:none"><img src={IMG.mayorista} alt="Pallets y bidones de 20 litros" width="150" height="130" loading="lazy" /></span></a>
+<a href="/empresas#medida" class="bnr" style="min-height:190px;background:linear-gradient(120deg,#002B55,#0B3A6B)"><div><div class="k">Tu propia marca</div><div class="t">Fabricación a medida</div><div class="s">Desarrollamos tu fórmula, aroma y etiqueta.</div><span class="go">Pedir cotización →</span></div><span class="art tile" style="width:150px;height:130px;flex:none"><img src={IMG.medida} alt="Envases con etiqueta personalizada" width="150" height="130" loading="lazy" /></span></a>
 </div>
 </section>
 

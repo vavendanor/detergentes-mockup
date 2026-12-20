@@ -1,46 +1,74 @@
 ---
 import Base from '../layouts/Base.astro';
+import { products, IMG } from '../data/products.js';
+const rows = [['ropa','Detergente para ropa','$[X]','$[X]','$[X]'],['vajilla','Lavavajillas concentrado','$[X]','$[X]','$[X]'],['suavizante','Suavizante','$[X]','$[X]','$[X]'],['multiuso','Desengrasante multiuso','$4.420','$15.900','$54.000']];
+const img = (id) => products.find((p) => p.id === id).img;
+const segs = [['Gastronomía', IMG.gastro], ['Comercios y distribuidores', IMG.mayorista], ['Consorcios y oficinas', IMG.cocina], ['Lavaderos', IMG.lavadero]];
 ---
 <Base title="Mayoristas y fabricación a medida · El Bronx" current="/empresas" description="Venta mayorista de productos de limpieza en bidones de 5 y 20 L, cajas y pallets. Fabricación a medida con tu marca. Factura A y B.">
-<section style="background:#101820;color:#fff">
-<div class="wrap" style="padding-top:28px;padding-bottom:32px;max-width:860px">
-<p class="eb" style="color:#D4AF37">Para empresas</p>
-<h1 style="font-size:clamp(34px,5vw,52px);line-height:1.04;font-weight:800;letter-spacing:-.03em;margin:0 0 12px">Precio de fábrica para tu negocio. O tu propia marca.</h1>
-<p style="color:#C9D7E3;font-size:16px;line-height:1.55;margin:0">Abastecemos comercios, gastronomía, consorcios, lavaderos y distribuidores. Y desarrollamos productos con tu etiqueta.</p>
+<section class="wrap" style="padding-top:16px">
+<div class="slider" style="min-height:340px;display:grid;align-items:center;color:#fff">
+<img class="slide-bg" src={IMG.gastro} alt="" width="1600" height="900" fetchpriority="high">
+<span class="slide-bg" style="background:linear-gradient(90deg,rgba(16,24,32,.95) 0%,rgba(16,24,32,.75) 50%,rgba(16,24,32,.2) 100%)"></span>
+<div style="position:relative;padding:32px 28px;max-width:620px">
+<p class="eb" style="color:var(--gold)">Para empresas</p>
+<h1 style="font-size:clamp(32px,4.6vw,50px);line-height:1.04;font-weight:800;letter-spacing:-.03em;margin:0 0 12px">Precio de fábrica para tu negocio. O tu propia marca.</h1>
+<p style="color:#C9CED4;font-size:16px;line-height:1.55;margin:0 0 18px">Abastecemos comercios, gastronomía, consorcios, lavaderos y distribuidores. Y desarrollamos productos con tu etiqueta.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a href="#lista" class="btn gold">Ver lista mayorista</a><a href="#medida" class="btn light">Fabricar mi marca</a></div>
+</div>
 </div>
 </section>
-<section class="wrap sec" style="max-width:860px">
+
+<section class="wrap sec">
+<h2 class="sec-title">A quién abastecemos</h2>
+<div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">
+{segs.map(([t, src]) => <div class="bnr" style="min-height:180px;padding:0;align-items:flex-end"><img src={src} alt="" width="600" height="400" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,24,32,.9),rgba(16,24,32,0) 65%)"></span><b style="position:relative;padding:16px;font-size:17px">{t}</b></div>)}
+</div>
+</section>
+
+<section id="lista" class="wrap" style="display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start">
+<div>
 <p class="eb">Venta mayorista</p>
 <h2 class="h2">Lista por volumen</h2>
-<div style="margin-top:14px;border:1px solid var(--line);border-radius:18px;overflow:auto;font-size:14px">
+<div style="margin-top:14px;border:1px solid var(--line);border-radius:16px;overflow:auto;font-size:14px">
 <div style="min-width:520px">
-<div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;padding:12px;background:#101820;color:#fff;font-weight:700;font-size:11.5px;letter-spacing:.04em"><span>PRODUCTO</span><span>CAJA x12</span><span>BIDÓN 5 L</span><span>BIDÓN 20 L</span></div>
-{[['Detergente para ropa','$[X]','$[X]','$[X]'],['Lavavajillas concentrado','$[X]','$[X]','$[X]'],['Suavizante','$[X]','$[X]','$[X]'],['Desengrasante multiuso','$4.420','$15.900','$54.000']].map((r) => <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;padding:12px;border-top:1px solid var(--line)">{r.map((c, i) => i ? <span>{c}</span> : <b>{c}</b>)}</div>)}
+<div style="display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;padding:12px;background:var(--ink);color:#fff;font-weight:700;font-size:11.5px;letter-spacing:.04em"><span>PRODUCTO</span><span>CAJA x12</span><span>BIDÓN 5 L</span><span>BIDÓN 20 L</span></div>
+{rows.map(([id, n, a, b, c]) => <div style="display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;padding:10px 12px;border-top:1px solid var(--line);align-items:center"><span style="display:flex;gap:10px;align-items:center"><img src={img(id)} alt="" width="44" height="44" loading="lazy" style="width:44px;height:44px;border-radius:8px;object-fit:cover"><b>{n}</b></span><span>{a}</span><span>{b}</span><span>{c}</span></div>)}
 </div>
 </div>
 <div class="muted" style="font-size:12.5px;margin-top:8px">Precios sin IVA. Pedido mínimo [X]. Factura A y B. Despacho propio en [zona].</div>
+</div>
+<figure style="margin:0;position:relative">
+<img src={IMG.mayorista} alt="Pallets y bidones de 20 litros listos para despacho" width="1200" height="900" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px">
+<div class="grid3" style="position:absolute;left:12px;right:12px;bottom:12px;text-align:center">
+{[['24-72 h','despacho'],['Factura','A y B'],['Pallet','completo']].map(([a, b]) => <div style="background:rgba(255,255,255,.94);border-radius:12px;padding:10px 4px"><b style="display:block">{a}</b><span class="muted" style="font-size:12px">{b}</span></div>)}
+</div>
+</figure>
 </section>
-<section id="medida" class="wrap" style="max-width:860px;padding-bottom:48px">
-<div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))">
+
+<section id="medida" class="wrap sec">
+<div style="display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start">
 <div>
-<p class="eb">Fabricación a medida</p>
+<img src={IMG.medida} alt="Envases con etiqueta personalizada y muestras de color" width="1200" height="900" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px">
+<p class="eb" style="margin-top:18px">Fabricación a medida</p>
 <h2 class="h2">Tu producto, hecho en nuestra planta.</h2>
-<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;font-size:14.5px;line-height:1.45">
-<div><b>1. Fórmula.</b> <span class="muted">Ajustamos concentración, aroma y color.</span></div>
-<div><b>2. Envase y etiqueta.</b> <span class="muted">Con tu marca y los datos regulatorios.</span></div>
-<div><b>3. Producción.</b> <span class="muted">Lotes desde [X] litros, con control de calidad.</span></div>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:16px;font-size:14.5px;line-height:1.45">
+{[['Fórmula','Ajustamos concentración, aroma y color.'],['Envase y etiqueta','Con tu marca y los datos regulatorios.'],['Producción','Lotes desde [X] litros, con control de calidad.']].map(([t, d], i) => <div style="display:flex;gap:12px;align-items:flex-start"><span style="width:30px;height:30px;flex:none;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:13px">{i + 1}</span><span><b>{t}.</b> <span class="muted">{d}</span></span></div>)}
 </div>
+<img src={IMG.planta} alt="Planta de producción" width="1600" height="900" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin-top:18px">
 </div>
-<form id="q" style="border-radius:22px;background:#FBF6E6;padding:18px">
+<form id="q" style="border-radius:18px;background:var(--gold-l);padding:20px;position:sticky;top:140px" novalidate>
 <div style="font-weight:800;font-size:19px;margin-bottom:12px">Pedí tu cotización</div>
-<label class="f">Nombre y empresa<input class="input" required></label>
-<label class="f">WhatsApp<input class="input" type="tel" required></label>
+<label class="f">Nombre y empresa<input class="input" name="n" required maxlength="80" autocomplete="organization"></label>
+<label class="f">WhatsApp<input class="input" name="w" type="tel" required maxlength="20" autocomplete="tel"></label>
 <label class="f">Me interesa<select class="input"><option>Compra mayorista</option><option>Fabricación con mi marca</option><option>Ser distribuidor</option></select></label>
-<label class="f">Contanos qué necesitás<textarea class="input" rows="3" style="height:auto;padding:12px"></textarea></label>
-<button class="btn block" style="background:#002B55">Enviar consulta</button>
-<div id="qOk" hidden style="margin-top:10px;font-weight:700;color:#002B55">¡Recibido! Te contactamos en menos de 24 h hábiles (demo).</div>
+<label class="f">Contanos qué necesitás<textarea class="input" rows="3" maxlength="600" style="height:auto;padding:12px"></textarea></label>
+<input type="text" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<label style="display:flex;gap:8px;font-size:12px;margin-bottom:12px"><input type="checkbox" required id="qPriv"> <span>Acepto la <a href="/legales/privacidad" style="text-decoration:underline">Política de Privacidad</a>.</span></label>
+<button class="btn block navy">Enviar consulta</button>
+<div id="qOk" hidden role="status" style="margin-top:10px;font-weight:700;color:var(--navy)">¡Recibido! Te contactamos en menos de 24 h hábiles (demo).</div>
 </form>
 </div>
 </section>
-<script is:inline>document.getElementById('q').addEventListener('submit',(e)=>{e.preventDefault();document.getElementById('qOk').hidden=false;});</script>
+<script is:inline>document.getElementById('q').addEventListener('submit',(e)=>{e.preventDefault();const f=e.target;if(f.empresa_web.value)return;if(!f.n.value.trim()||!f.w.value.trim()||!document.getElementById('qPriv').checked){f.reportValidity();return;}document.getElementById('qOk').hidden=false;});</script>
 </Base>

@@ -14,6 +14,7 @@ const CDN = {
  "lavadero": "https://d8j0ntlcm91z4.cloudfront.net/user_3HBxwrQOhwHoNMNZ8VkID1gFWV3/hf_20261220_220531_9d9ac0dc-dfa0-43d6-b5dd-5ba9d0ff1947.8f889f7db4d9b7cfe91fe84c8d695a8a998f099b67332820dfd46433109ad6ea.png"
 };
 export const IMG = Object.fromEntries(Object.keys(CDN).map((k) => [k, LOCAL ? `/img/${k}.webp` : CDN[k]]));
+for (const k of ['combo','rutina','mayorista','medida','sarten-antes','sarten-despues','blog-dosis','blog-toallas','gastro']) IMG[k] = `/img/${k}.webp`;
 export const trf = (p) => Math.round(p * 0.9);
 export const cuota = (p) => Math.round(p / 6);
 export const products = [
@@ -23,6 +24,6 @@ export const products = [
   { id:'multiuso', img:IMG.multiuso, use:IMG.cocina, href:'/productos/multiuso', name:'Desengrasante Multiuso con Gatillo 900 ml', claim:'Cocina, baño, pisos y taller', price:5900, old:0, tag:'TAMBIÉN x MAYOR', short:'Multiuso', cat:'Hogar', sku:'EB-MUL-900', shape:'gatillo', color:'#101820', variant:'1 unidad', liters:0.9, kw:'desengrasante multiuso grasa limpiador baño cocina pisos taller gatillo spray mayorista' }
 ];
 export const combos = [
-  { id:'combo', href:'/#combo', name:'Combo Casa Completa (4 productos)', claim:'Ropa + Vajilla + Suavizante + Multiuso', price:30450, old:40600, tag:'25% OFF', variant:'Ropa + Vajilla + Suavizante + Multiuso', shapes:['bidon','botella','gatillo'] },
-  { id:'rutina', href:'/productos/suavizante', name:'Rutina Lavado: Detergente + Suavizante', claim:'Los dos bidones de 3 L', price:22240, old:27800, tag:'20% OFF', variant:'Ropa 3 L + Suavizante 3 L', shapes:['bidon','bidon'] }
+  { id:'combo', href:'/#combo', name:'Combo Casa Completa (4 productos)', claim:'Ropa + Vajilla + Suavizante + Multiuso', price:30450, old:40600, tag:'25% OFF', variant:'Ropa + Vajilla + Suavizante + Multiuso', img:'/img/combo.webp' },
+  { id:'rutina', href:'/productos/suavizante', name:'Rutina Lavado: Detergente + Suavizante', claim:'Los dos bidones de 3 L', price:22240, old:27800, tag:'20% OFF', variant:'Ropa 3 L + Suavizante 3 L', img:'/img/rutina.webp' }
 ];

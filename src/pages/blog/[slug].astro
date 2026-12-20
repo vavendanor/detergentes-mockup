@@ -5,7 +5,7 @@ import { SITE, BIZ } from '../../data/site.js';
 export function getStaticPaths() { return posts.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props;
 const url = `${SITE}/blog/${p.slug}`;
-const art = { '@context':'https://schema.org','@type':'Article', headline:p.title, description:p.desc, datePublished:p.date, dateModified:p.date, inLanguage:'es-AR', mainEntityOfPage:url, image:SITE + '/og.jpg', author:{ '@type':'Organization', name:BIZ.brand, url:SITE }, publisher:{ '@id':SITE + '/#org' } };
+const art = { '@context':'https://schema.org','@type':'Article', headline:p.title, description:p.desc, datePublished:p.date, dateModified:p.date, inLanguage:'es-AR', mainEntityOfPage:url, image:SITE + p.img, author:{ '@type':'Organization', name:BIZ.brand, url:SITE }, publisher:{ '@id':SITE + '/#org' } };
 const faq = { '@context':'https://schema.org','@type':'FAQPage', mainEntity:p.faq.map(([q, a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) };
 ---
 <Base title={`${p.title} · El Bronx`} description={p.desc} ogType="article" jsonld={[art, faq]} current="/blog">
@@ -13,6 +13,7 @@ const faq = { '@context':'https://schema.org','@type':'FAQPage', mainEntity:p.fa
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/blog">Blog</a> › <span>{p.title}</span></nav>
 <h1 class="pd-title" style="font-size:clamp(26px,3.6vw,36px)">{p.title}</h1>
 <div class="sinimp">Por el equipo técnico de {BIZ.brand} · <time datetime={p.date}>{new Date(p.date).toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'})}</time></div>
+<img src={p.img} alt={p.title} width="1200" height="675" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin-top:18px">
 <div style="margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--gold-l);border-left:5px solid var(--gold)"><b>Respuesta corta</b><p style="margin-top:4px">{p.answer}</p></div>
 {p.body.map(([h, t]) => <><h2>{h}</h2><p>{t}</p></>)}
 <h2>Preguntas frecuentes</h2>

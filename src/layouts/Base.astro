@@ -46,7 +46,9 @@ const plist = products.map((p) => ({ n: p.name, h: p.href, k: (p.kw + ' ' + p.ca
 <link rel="canonical" href={canonical}>
 {noindex && <meta name="robots" content="noindex, follow">}
 <meta name="theme-color" content="#101820">
-<link rel="icon" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="text/plain" title="Resumen para asistentes de IA" href="/llms.txt">
 <meta property="og:type" content={ogType}>
 <meta property="og:site_name" content="El Bronx">
