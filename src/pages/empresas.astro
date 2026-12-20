@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Mayoristas y fabricación a medida · TU MARCA" back>
+<section style="background:#0A2540;color:#fff">
+<div class="wrap" style="padding-top:28px;padding-bottom:32px;max-width:860px">
+<p class="eb" style="color:#5EEAD4">Para empresas</p>
+<h1 style="font-size:clamp(34px,5vw,52px);line-height:1.04;font-weight:800;letter-spacing:-.03em;margin:0 0 12px">Precio de fábrica para tu negocio. O tu propia marca.</h1>
+<p style="color:#C9D7E3;font-size:16px;line-height:1.55;margin:0">Abastecemos comercios, gastronomía, consorcios, lavaderos y distribuidores. Y desarrollamos productos con tu etiqueta.</p>
+</div>
+</section>
+<section class="wrap sec" style="max-width:860px">
+<p class="eb">Venta mayorista</p>
+<h2 class="h2">Lista por volumen</h2>
+<div style="margin-top:14px;border:1px solid var(--line);border-radius:18px;overflow:auto;font-size:14px">
+<div style="min-width:520px">
+<div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;padding:12px;background:#0A2540;color:#fff;font-weight:700;font-size:11.5px;letter-spacing:.04em"><span>PRODUCTO</span><span>CAJA x12</span><span>BIDÓN 5 L</span><span>BIDÓN 20 L</span></div>
+{[['Detergente para ropa','$[X]','$[X]','$[X]'],['Lavavajillas concentrado','$[X]','$[X]','$[X]'],['Suavizante','$[X]','$[X]','$[X]'],['Desengrasante multiuso','$4.420','$15.900','$54.000']].map((r) => <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;padding:12px;border-top:1px solid var(--line)">{r.map((c, i) => i ? <span>{c}</span> : <b>{c}</b>)}</div>)}
+</div>
+</div>
+<div class="muted" style="font-size:12.5px;margin-top:8px">Precios sin IVA. Pedido mínimo [X]. Factura A y B. Despacho propio en [zona].</div>
+</section>
+<section id="medida" class="wrap" style="max-width:860px;padding-bottom:48px">
+<div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))">
+<div>
+<p class="eb">Fabricación a medida</p>
+<h2 class="h2">Tu producto, hecho en nuestra planta.</h2>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;font-size:14.5px;line-height:1.45">
+<div><b>1. Fórmula.</b> <span class="muted">Ajustamos concentración, aroma y color.</span></div>
+<div><b>2. Envase y etiqueta.</b> <span class="muted">Con tu marca y los datos regulatorios.</span></div>
+<div><b>3. Producción.</b> <span class="muted">Lotes desde [X] litros, con control de calidad.</span></div>
+</div>
+</div>
+<form id="q" style="border-radius:22px;background:#E6FFFB;padding:18px">
+<div style="font-weight:800;font-size:19px;margin-bottom:12px">Pedí tu cotización</div>
+<label class="f">Nombre y empresa<input class="input" required></label>
+<label class="f">WhatsApp<input class="input" type="tel" required></label>
+<label class="f">Me interesa<select class="input"><option>Compra mayorista</option><option>Fabricación con mi marca</option><option>Ser distribuidor</option></select></label>
+<label class="f">Contanos qué necesitás<textarea class="input" rows="3" style="height:auto;padding:12px"></textarea></label>
+<button class="btn block" style="background:#0F766E">Enviar consulta</button>
+<div id="qOk" hidden style="margin-top:10px;font-weight:700;color:#0F766E">¡Recibido! Te contactamos en menos de 24 h hábiles (demo).</div>
+</form>
+</div>
+</section>
+<script is:inline>document.getElementById('q').addEventListener('submit',(e)=>{e.preventDefault();document.getElementById('qOk').hidden=false;});</script>
+</Base>

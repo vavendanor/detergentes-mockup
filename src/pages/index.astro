@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import Bottle from '../components/Bottle.astro';
+import { products, fmt } from '../data/products.js';
+const reviews = [
+  { t:'Rinde muchísimo', x:'El bidón de 3 litros me dura más de un mes y la ropa queda con muy buen perfume.', w:'Laura M.' },
+  { t:'Precio de verdad', x:'Comparado con el súper es otra cosa. Llegó en dos días y bien embalado.', w:'Diego R.' },
+  { t:'El de vajilla, un golazo', x:'Con muy poquito lavo todo. Ya hice la segunda compra con el combo.', w:'Carla S.' },
+  { t:'Atención de fábrica', x:'Les escribí por WhatsApp y me asesoraron con las dosis. Excelente.', w:'Marcelo F.' }
+];
+const faqs = [
+  ['¿Cuánto tarda en llegar?', 'Despachamos en 24 a 72 h hábiles. En el carrito ves el plazo exacto con tu código postal.'],
+  ['¿Qué medios de pago aceptan?', 'Tarjetas en hasta 6 cuotas sin interés, Mercado Pago y transferencia con 10% OFF.'],
+  ['¿Son productos concentrados?', 'Sí. Cada etiqueta indica la dosis recomendada para que rinda al máximo.'],
+  ['¿Puedo retirar en fábrica?', 'Sí, elegí "Retiro en planta" al finalizar la compra y es gratis.'],
+  ['¿Venden por mayor?', 'Sí, tenemos lista mayorista y fabricación a medida para empresas.']
+];
+---
+<Base>
+<section style="background:var(--soft)">
+<div class="wrap" style="display:grid;gap:20px;padding-top:24px;padding-bottom:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center">
+<div>
+<div class="chip" style="background:#fff;border:1px solid #DCE8EC;font-weight:600"><span class="stars">★★★★★</span>[4,9/5] · [+X] clientes</div>
+<h1 style="font-size:clamp(40px,6vw,62px);line-height:1.02;font-weight:800;letter-spacing:-.035em;margin:14px 0 12px">Limpieza de fábrica,<br><span style="color:#0F766E">directo a tu casa.</span></h1>
+<p class="muted" style="font-size:16px;line-height:1.55;margin:0 0 20px;max-width:460px">Detergentes concentrados que hacemos en nuestra planta. Sin intermediarios: pagás precio de fábrica.</p>
+<a href="#productos" class="btn" style="min-width:220px">Comprar ahora <span aria-hidden="true">→</span></a>
+<div class="grid3" style="margin-top:16px;max-width:460px">
+<div class="card" style="text-align:center;padding:10px;border:0"><b>Fábrica</b><div style="font-size:11.5px" class="muted">propia desde [AÑO]</div></div>
+<div class="card" style="text-align:center;padding:10px;border:0"><b>6 cuotas</b><div style="font-size:11.5px" class="muted">sin interés</div></div>
+<div class="card" style="text-align:center;padding:10px;border:0"><b>24-72 h</b><div style="font-size:11.5px" class="muted">despacho</div></div>
+</div>
+</div>
+<div style="border-radius:28px;background:linear-gradient(160deg,#D5ECEA,#EAF6F5);display:flex;justify-content:center;align-items:flex-end;gap:0;padding:28px 10px 18px;min-height:300px">
+{products.map((p, i) => <div style={`margin:0 -14px;transform:translateY(${i % 2 ? 0 : 12}px)`}><Bottle shape={p.shape} color={p.color} size={i === 0 || i === 2 ? 130 : 105} sub={p.short} /></div>)}
+</div>
+</div>
+</section>
+
+<section class="wrap" style="margin-top:16px">
+<div style="background:#0F766E;color:#fff;border-radius:22px;padding:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
+<div><div style="font-size:11px;font-weight:700;letter-spacing:.14em;color:#99F6E4">PROMO DEL MES</div>
+<div style="font-size:22px;font-weight:800;line-height:1.15;margin:4px 0">Combo Casa Completa: los 4 productos con 25% OFF</div>
+<div><span style="text-decoration:line-through;color:#99F6E4">{fmt(36540)}</span> <b style="font-size:24px">{fmt(27405)}</b></div></div>
+<button class="btn light" data-add data-id="combo" data-name="Combo Casa Completa" data-variant="Ropa + Vajilla + Suavizante + Multiuso" data-price="27405" data-color="#0F766E">Sumar combo al carrito</button>
+</div>
+</section>
+
+<section id="productos" class="wrap sec">
+<p class="eb">Nuestra línea</p>
+<h2 class="h2">Pocos productos. Todos rinden.</h2>
+<div class="grid2 wide-4" style="margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px">
+{products.map((p) => (
+<div style={`border-radius:22px;background:${p.bg};padding:12px;display:flex;flex-direction:column`}>
+<a href={p.href} style={`border-radius:16px;background:${p.tint};display:grid;place-items:center;padding:16px 0;position:relative`}>
+<span class="chip" style={`position:absolute;top:10px;left:10px;background:${p.color};color:#fff;font-size:10.5px;padding:4px 9px`}>{p.tag}</span>
+<Bottle shape={p.shape} color={p.color} size={110} sub={p.short} />
+</a>
+<a href={p.href} style="font-weight:800;font-size:16px;line-height:1.2;margin:12px 4px 2px">{p.name}</a>
+<div class="muted" style="font-size:13px;margin:0 4px">{p.claim}</div>
+<div style="display:flex;align-items:baseline;gap:6px;margin:8px 4px 12px"><b style="font-size:20px">{fmt(p.price)}</b><span style={`font-size:11px;font-weight:700;color:${p.color}`}>transferencia</span></div>
+<div style="display:flex;gap:8px;margin-top:auto">
+<a href={p.href} class="btn ghost" style="flex:1;min-height:44px;font-size:14px;padding:0 10px">Ver más</a>
+<button class="btn" style={`flex:1;min-height:44px;font-size:14px;padding:0 10px;background:${p.color}`} data-add data-id={p.id} data-name={p.name} data-variant="1 unidad" data-price={p.price} data-color={p.color}>Agregar</button>
+</div>
+</div>))}
+</div>
+</section>
+
+<section class="wrap">
+<div style="background:#0A2540;border-radius:26px;color:#fff;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
+<div class="slot" style="min-height:240px;border-radius:0;background:linear-gradient(135deg,#16365A,#0F2A47);color:#9FB6CC">[Foto o video de la planta]</div>
+<div style="padding:24px">
+<p class="eb" style="color:#5EEAD4">Somos fábrica</p>
+<h2 class="h2" style="color:#fff">Lo hacemos nosotros. Lo controlamos nosotros.</h2>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:16px;font-size:14.5px;line-height:1.45;color:#C9D7E3">
+<div style="display:flex;gap:10px"><b style="color:#5EEAD4">01</b><span><b style="color:#fff">Precio sin intermediarios.</b> Del tanque de producción a tu puerta.</span></div>
+<div style="display:flex;gap:10px"><b style="color:#5EEAD4">02</b><span><b style="color:#fff">Fórmulas concentradas.</b> Rinden más por litro que las de góndola.</span></div>
+<div style="display:flex;gap:10px"><b style="color:#5EEAD4">03</b><span><b style="color:#fff">Calidad por lote.</b> Cada partida pasa control antes de salir.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap"><p class="eb">Reseñas</p><h2 class="h2">Lo que dicen en casa.</h2></div>
+<div class="wrap"><div class="hscroll" style="margin-top:16px">
+{reviews.map((r) => <div class="card" style="width:270px"><div class="stars">★★★★★</div><div style="font-weight:800;margin:8px 0 4px">{r.t}</div><div class="muted" style="font-size:14px;line-height:1.5">«{r.x}»</div><div style="font-size:12px;font-weight:600;margin-top:10px">{r.w} · Compra verificada</div></div>)}
+</div>
+<div style="font-size:12px;color:#5A7184;margin-top:6px">Deslizá para ver más · Reseñas de ejemplo</div></div>
+</section>
+
+<section style="background:var(--soft)" class="sec">
+<div class="wrap">
+<p class="eb">Cómo comprar</p>
+<h2 class="h2">De la fábrica a tu puerta en 4 pasos.</h2>
+<div class="grid2 wide-4" style="margin-top:16px">
+{[['Elegís','Producto o pack, con el ahorro a la vista.'],['Pagás','Transferencia con 10% OFF, tarjeta o Mercado Pago.'],['Despachamos','Sale de planta en 24 a 72 h hábiles.'],['Recibís','Con seguimiento por WhatsApp hasta tu casa.']].map(([t, d], i) => (
+<div class="card" style="border:0"><div style="width:32px;height:32px;border-radius:50%;background:#14B8A6;font-weight:800;display:grid;place-items:center">{i + 1}</div><div style="font-weight:800;margin:10px 0 4px">{t}</div><div class="muted" style="font-size:13px;line-height:1.45">{d}</div></div>))}
+</div>
+</div>
+</section>
+
+<section class="wrap sec">
+<p class="eb">Para empresas</p>
+<h2 class="h2">¿Comprás por volumen o querés tu propia marca?</h2>
+<div style="display:grid;gap:12px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+<div style="border:2px solid #0A2540;border-radius:22px;padding:20px"><div style="font-weight:800;font-size:19px">Venta mayorista</div><p class="muted" style="font-size:14px;line-height:1.5">Precios por bidón y por pallet para comercios, consorcios, lavaderos y distribuidores.</p><a href="/empresas" class="btn" style="min-height:46px;font-size:14px">Ver lista mayorista</a></div>
+<div style="border-radius:22px;padding:20px;background:#E6FFFB"><div style="font-weight:800;font-size:19px">Fabricación a medida</div><p class="muted" style="font-size:14px;line-height:1.5">Desarrollamos tu fórmula, aroma y etiqueta. Contanos qué producto necesitás.</p><a href="/empresas#medida" class="btn" style="min-height:46px;font-size:14px;background:#0F766E">Pedir cotización</a></div>
+</div>
+</section>
+
+<section class="wrap">
+<div style="padding:22px;border-radius:22px;background:#FFF7E6;display:flex;gap:16px;align-items:center">
+<div style="font-size:44px;font-weight:800;line-height:1;color:#B45309;text-align:center">30<div style="font-size:12px">días</div></div>
+<div><div style="font-weight:800;font-size:17px">Probalo sin riesgo.</div><div style="font-size:14px;color:#5B4A2E;line-height:1.45">Si no te convence, te devolvemos el dinero. Si llega dañado, lo reponemos sin costo.</div></div>
+</div>
+</section>
+
+<section id="faq" class="wrap sec narrow" style="max-width:760px">
+<p class="eb">Preguntas frecuentes</p>
+<h2 class="h2" style="margin-bottom:8px">Antes de comprar.</h2>
+{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+</section>
+
+<section class="wrap" style="padding-bottom:40px">
+<form id="nl" style="padding:22px;border-radius:22px;background:var(--soft);max-width:760px;margin:0 auto">
+<div style="font-weight:800;font-size:19px">10% OFF en tu primera compra</div>
+<div class="muted" style="font-size:14px;margin:4px 0 12px">Sumate y recibí promos y recordatorios de reposición.</div>
+<label for="mail" style="font-size:12.5px;font-weight:700">Tu email</label>
+<div style="display:flex;gap:8px;margin-top:6px"><input id="mail" class="input" type="email" required placeholder="nombre@email.com" style="flex:1;min-width:0"><button class="btn" style="min-height:50px">Quiero</button></div>
+<div id="nlOk" hidden style="margin-top:10px;font-weight:700;color:#0F766E">¡Listo! Tu código es BIENVENIDA10 (demo).</div>
+</form>
+</section>
+<script is:inline>
+document.getElementById('nl').addEventListener('submit',(e)=>{e.preventDefault();document.getElementById('nlOk').hidden=false;});
+</script>
+</Base>

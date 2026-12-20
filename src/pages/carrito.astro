@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Tu carrito · TU MARCA" back>
+<section class="wrap narrow" style="padding-top:16px;padding-bottom:40px">
+<h1 style="font-size:26px;font-weight:800;margin:0 0 12px">Tu carrito <span id="cnt" style="color:#5A7184;font-size:16px;font-weight:600"></span></h1>
+<div id="empty" hidden style="text-align:center;padding:40px 0">
+<div style="font-weight:800;font-size:18px">Tu carrito está vacío</div>
+<p class="muted">Sumá productos para ver el ahorro de fábrica.</p>
+<a href="/#productos" class="btn">Ver productos</a>
+</div>
+<div id="full">
+<div style="padding:14px;border-radius:16px;background:var(--soft)">
+<div id="shipMsg" style="font-size:14px;font-weight:600"></div>
+<div style="height:8px;border-radius:9px;background:#DCE8EC;margin-top:8px"><div id="shipBar" style="height:8px;border-radius:9px;background:#14B8A6;width:0;transition:width .3s"></div></div>
+</div>
+<div id="items"></div>
+<div style="margin-top:16px">
+<div style="font-weight:800;font-size:14.5px;margin-bottom:8px">Sumalo antes de pagar</div>
+<div class="card" style="display:flex;gap:10px;align-items:center;padding:10px">
+<div style="width:56px;height:56px;flex:none;border-radius:12px;background:#D9F2CF"></div>
+<div style="flex:1"><b style="font-size:14px">Lavavajillas 1,5 L</b><div style="font-size:13px"><span style="text-decoration:line-through;color:#5A7184">$6.210</span> <b>$4.970</b> · solo en el carrito</div></div>
+<button class="btn" style="min-height:42px;font-size:13px;padding:0 14px" data-add data-id="vajilla" data-name="Lavavajillas Concentrado" data-variant="1,5 L · oferta carrito" data-price="4970" data-color="#3F7D20">Sumar</button>
+</div>
+</div>
+<label for="cp" style="display:block;font-size:12.5px;font-weight:700;margin-top:18px">Calculá el envío</label>
+<div style="display:flex;gap:8px;margin-top:6px"><input id="cp" class="input" inputmode="numeric" maxlength="4" placeholder="Código postal" style="flex:1;min-width:0"><button id="cpBtn" class="btn ghost" style="min-height:50px">Calcular</button></div>
+<div id="cpRes" class="muted" style="font-size:13px;margin-top:6px"></div>
+<div style="margin-top:16px;padding:16px;border-radius:18px;background:var(--soft);font-size:14.5px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between"><span>Subtotal</span><b id="sub"></b></div>
+<div style="display:flex;justify-content:space-between"><span>Envío</span><b id="ship" style="color:#0F766E"></b></div>
+<div style="display:flex;justify-content:space-between;border-top:1px solid #DCE8EC;padding-top:8px"><b>Total</b><b id="tot" style="font-size:21px"></b></div>
+<div style="display:flex;justify-content:space-between;color:#0F766E;font-weight:700;font-size:13.5px"><span>Pagando con transferencia</span><span id="tr"></span></div>
+<div class="muted" style="font-size:12.5px">o 6 cuotas sin interés de <span id="cu"></span></div>
+</div>
+<a href="/checkout" class="btn block" style="margin-top:16px;min-height:58px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Finalizar compra</a>
+<div style="display:flex;justify-content:center;gap:6px;margin-top:12px;font-size:11px;font-weight:700;flex-wrap:wrap" class="muted">
+<span style="padding:6px 10px;border-radius:8px;background:var(--soft)">VISA</span><span style="padding:6px 10px;border-radius:8px;background:var(--soft)">MASTER</span><span style="padding:6px 10px;border-radius:8px;background:var(--soft)">MERCADO PAGO</span><span style="padding:6px 10px;border-radius:8px;background:var(--soft)">TRANSFERENCIA</span>
+</div>
+<div style="text-align:center;font-size:12.5px;color:#5A7184;margin-top:12px">Compra protegida · 30 días para devolver · Factura A y B</div>
+<a href="/#productos" style="display:block;text-align:center;margin-top:14px;font-weight:700;text-decoration:underline">Seguir comprando</a>
+</div>
+</section>
+<script is:inline>
+(function(){
+const C=window.TMCart,fm=C.fmt;
+function el(tag,css,txt){const e=document.createElement(tag);if(css)e.style.cssText=css;if(txt!=null)e.textContent=txt;return e;}
+function render(){
+ const items=C.get(),t=C.totals();
+ document.getElementById('empty').hidden=items.length>0;document.getElementById('full').hidden=items.length===0;
+ const n=items.reduce((s,i)=>s+i.qty,0);document.getElementById('cnt').textContent='('+n+')';
+ const box=document.getElementById('items');box.replaceChildren();
+ items.forEach((it)=>{
+  const row=el('div','display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #E5EDF1');
+  const th=el('div','width:72px;height:84px;flex:none;border-radius:14px;background:'+it.color+'22;display:grid;place-items:center');
+  th.appendChild(el('div','width:26px;height:40px;border-radius:6px;background:'+it.color));
+  const mid=el('div','flex:1;min-width:0;display:flex;flex-direction:column;gap:6px');
+  const top=el('div','display:flex;justify-content:space-between;gap:8px');
+  top.append(el('b','font-size:14.5px;line-height:1.25',it.name),el('b','font-size:15px;white-space:nowrap',fm(it.price*it.qty)));
+  const step=el('div','display:flex;align-items:center;gap:10px');
+  const q=el('div','display:flex;align-items:center;border:1px solid #DCE3EA;border-radius:12px');
+  const mk=(lbl,aria,d)=>{const b=el('button','width:40px;height:40px;border:0;background:none;font-size:18px;font-weight:700;cursor:pointer',lbl);b.setAttribute('aria-label',aria);b.onclick=()=>{C.setQty(it.key,it.qty+d);render();};return b;};
+  q.append(mk('−','Restar uno',-1),el('span','width:22px;text-align:center;font-weight:800',it.qty),mk('+','Sumar uno',1));
+  const rm=el('button','border:0;background:none;color:#5A7184;font-size:12.5px;text-decoration:underline;cursor:pointer;min-height:40px','Quitar');rm.onclick=()=>{C.setQty(it.key,0);render();};
+  step.append(q,rm);
+  mid.append(top,el('div','font-size:12.5px;color:#5A7184',it.variant),step);
+  row.append(th,mid);box.appendChild(row);
+ });
+ document.getElementById('shipMsg').textContent=t.left>0?'Te faltan '+fm(t.left)+' para el envío gratis':'¡Tenés envío gratis!';
+ document.getElementById('shipBar').style.width=Math.min(100,t.sub/t.free*100)+'%';
+ document.getElementById('sub').textContent=fm(t.sub);document.getElementById('tot').textContent=fm(t.sub);
+ document.getElementById('ship').textContent=t.left>0?'Se calcula en el checkout':'Gratis';
+ document.getElementById('tr').textContent=fm(t.transfer);document.getElementById('cu').textContent=fm(t.cuota);
+}
+document.addEventListener('click',(e)=>{if(e.target.closest('[data-add]'))setTimeout(render,0);});
+document.getElementById('cpBtn').onclick=()=>{const v=document.getElementById('cp').value.trim();document.getElementById('cpRes').textContent=v.length<4?'Ingresá un código postal de 4 dígitos.':'Envío a domicilio: llega entre 2 y 4 días hábiles · Retiro en planta: gratis.';};
+render();
+})();
+</script>
+</Base>

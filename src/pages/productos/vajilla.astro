@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import Bottle from '../../components/Bottle.astro';
+const C = '#3F7D20';
+const uses = [{ l:'10', d:60, c:20 }, { l:'20', d:30, c:10 }, { l:'40+', d:15, c:5 }];
+const sizes = [{ s:'500 ml', p:2610, pl:'$5.220/L' }, { s:'1,5 L', p:6210, pl:'$4.140/L' }, { s:'5 L', p:17900, pl:'$3.580/L' }];
+const f = (n) => '$' + n.toLocaleString('es-AR');
+---
+<Base title="Lavavajillas Concentrado · TU MARCA" promo="Nuevo bidón 5 L · El precio por litro más bajo" promoBg="#14290A" promoInk="#D9F99D" accent={C} back>
+<div style="--tint:#F4FBEA;color:#14290A">
+<section style="background:#F4FBEA">
+<div class="wrap pd-top" style="padding-top:14px;padding-bottom:28px">
+<div class="gal">
+<h1 style="font-size:clamp(44px,7vw,68px);line-height:.98;font-weight:800;letter-spacing:-.04em;margin:6px 0 0">Una gota.<br><span style="color:#3F7D20">Toda la pila.</span></h1>
+<div style="display:flex;gap:14px;align-items:flex-end;margin-top:18px">
+<div style="width:180px;height:240px;flex:none;border-radius:24px;background:linear-gradient(170deg,#D9F2CF,#EEF9E7);display:grid;place-items:center"><Bottle shape="botella" color={C} size={140} sub="Limón 1,5 L" /></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="card" style="border:0;padding:10px 12px"><b style="font-size:21px;color:#3F7D20">x3</b><div style="font-size:12px">rinde más que uno común</div></div>
+<div class="card" style="border:0;padding:10px 12px"><b style="font-size:21px;color:#3F7D20">pH neutro</b><div style="font-size:12px">cuida tus manos</div></div>
+<div style="font-size:12.5px;font-weight:600"><span class="stars">★★★★★</span> [XXX] reseñas</div>
+</div>
+</div>
+<div style="font-size:16px;font-weight:700;margin-top:16px">Lavavajillas Concentrado · Limón</div>
+</div>
+<div>
+<p class="eb">Calculá cuánto te dura</p>
+<h2 class="h2">¿Cuántos platos lavás por día?</h2>
+<div style="display:flex;gap:8px;margin-top:14px" id="uses">
+{uses.map((u, i) => <button class="pill" aria-pressed={i === 1 ? 'true' : 'false'} data-d={u.d} data-c={u.c}>{u.l}</button>)}
+</div>
+<div style="margin-top:14px;border-radius:20px;background:#14290A;color:#fff;padding:18px;display:flex;align-items:center;gap:14px">
+<div id="days" style="font-size:54px;font-weight:800;line-height:1;color:#BEF264">30</div>
+<div><b style="font-size:16px">días con 1 botella de 1,5 L</b><div style="font-size:13px;color:#C7D8BA;margin-top:2px">Un lavavajillas común te dura <span id="cdays">10</span> días.</div></div>
+</div>
+<p class="eb" style="margin-top:22px">Elegí el tamaño</p>
+<div class="grid3" id="sizes">
+{sizes.map((z, i) => <button class="pill" style="padding:12px 6px;min-height:auto" aria-pressed={i === 1 ? 'true' : 'false'} data-p={z.p} data-s={z.s}><span style="display:block;font-size:17px">{z.s}</span><span style="display:block;font-size:14px;margin-top:4px">{f(z.p)}</span><span style="display:block;font-size:11px;color:#3F7D20;margin-top:2px">{z.pl}</span></button>)}
+</div>
+<button id="addBtn" class="btn block" style="margin-top:14px;min-height:56px;background:#3F7D20" data-add data-id="vajilla" data-name="Lavavajillas Concentrado" data-variant="1,5 L" data-price="6210" data-color="#3F7D20">Agregar al carrito · <span class="bp">$6.210</span></button>
+<div style="text-align:center;font-size:12.5px;color:#4B5E3F;margin-top:8px">Precio con transferencia · 6 cuotas sin interés con tarjeta</div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec" style="display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))">
+<div>
+<p class="eb">La comparación</p>
+<h2 class="h2">Concentrado vs. común de góndola.</h2>
+<div style="margin-top:14px;border-radius:18px;overflow:hidden;font-size:13.5px;border:1px solid #E4EEDC">
+<div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;padding:12px;font-weight:800;font-size:11.5px;letter-spacing:.04em;background:#14290A;color:#fff"><span></span><span style="color:#BEF264">TU MARCA</span><span>COMÚN</span></div>
+{[['Dosis por pileta','1 gota','Un chorro'],['Grasa en frío','Sí','Cuesta'],['Cuidado de manos','pH neutro','Reseca'],['Costo por lavado','$[X]','$[X]']].map(([a, b, c]) => <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;padding:12px;border-top:1px solid #E4EEDC"><span style="font-weight:600">{a}</span><b>{b}</b><span>{c}</span></div>)}
+</div>
+</div>
+<div>
+<p class="eb">Antes y después</p>
+<div class="grid2">
+<div class="slot" style="aspect-ratio:3/4;background:#E9EFE4;color:#4B5E3F">[Sartén con grasa]</div>
+<div class="slot" style="aspect-ratio:3/4;background:#D9F2CF;color:#3F7D20">[Sartén limpia]</div>
+</div>
+<div style="font-size:12.5px;color:#4B5E3F;margin-top:8px">Video corto de 10 s para reels y para esta ficha.</div>
+</div>
+</section>
+
+<section class="wrap">
+<div style="padding:24px;border-radius:24px;background:#14290A;color:#fff;max-width:760px;margin:0 auto">
+<div style="font-size:46px;line-height:.6;color:#BEF264;font-weight:800">“</div>
+<div style="font-size:20px;font-weight:700;line-height:1.35">Con una botella lavé todo el mes, y somos cinco en casa.</div>
+<div style="font-size:13px;color:#C7D8BA;margin-top:10px">Sofía L. · Compra verificada · Reseña de ejemplo</div>
+</div>
+</section>
+
+<section class="wrap sec" style="max-width:760px">
+<div style="font-weight:800;font-size:17px;margin-bottom:10px">Usalo con</div>
+<div class="grid2">
+<div style="border-radius:16px;background:#FFF3EC;padding:10px"><a href="/productos/multiuso" style="aspect-ratio:1/1;border-radius:12px;background:#FFDCC7;display:grid;place-items:center"><Bottle shape="gatillo" color="#C2410C" size={80} label="" /></a><b style="display:block;font-size:13.5px;margin-top:8px">Desengrasante Multiuso</b><div style="font-size:13px">$5.310</div><button class="btn block" style="min-height:40px;font-size:13px;margin-top:8px;background:#C2410C" data-add data-id="multiuso" data-name="Desengrasante Multiuso 900 ml" data-variant="1 unidad" data-price="5310" data-color="#C2410C">Sumar</button></div>
+<div style="border-radius:16px;background:var(--soft);padding:10px"><div style="aspect-ratio:1/1;border-radius:12px;background:#E1EAEF" class="slot">[Esponjas]</div><b style="display:block;font-size:13.5px;margin-top:8px">Esponjas x3</b><div style="font-size:13px">$1.900</div><button class="btn block" style="min-height:40px;font-size:13px;margin-top:8px" data-add data-id="esponjas" data-name="Esponjas x3" data-variant="Pack x3" data-price="1900">Sumar</button></div>
+</div>
+</section>
+
+<div class="sticky-buy"><div style="flex:1"><div id="sbT" style="font-size:12px;color:#4B5E3F">Lavavajillas 1,5 L</div><b id="sbP" style="font-size:19px">$6.210</b></div><button class="btn" id="sbBtn" style="background:#3F7D20" data-add data-id="vajilla" data-name="Lavavajillas Concentrado" data-variant="1,5 L" data-price="6210" data-color="#3F7D20">Agregar</button></div>
+</div>
+<script is:inline>
+const fm=(n)=>'$'+Number(n).toLocaleString('es-AR');
+function group(sel,fn){const bs=document.querySelectorAll(sel+' .pill');bs.forEach((b)=>b.addEventListener('click',()=>{bs.forEach((x)=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');fn(b);}));}
+group('#uses',(b)=>{document.getElementById('days').textContent=b.dataset.d;document.getElementById('cdays').textContent=b.dataset.c;});
+group('#sizes',(b)=>{['addBtn','sbBtn'].forEach((id)=>{const e=document.getElementById(id);e.dataset.price=b.dataset.p;e.dataset.variant=b.dataset.s;});document.querySelector('#addBtn .bp').textContent=fm(b.dataset.p);document.getElementById('sbP').textContent=fm(b.dataset.p);document.getElementById('sbT').textContent='Lavavajillas '+b.dataset.s;});
+</script>
+</Base>

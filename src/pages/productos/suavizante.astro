@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+import Bottle from '../../components/Bottle.astro';
+const aromas = [
+  { n:'Lavanda', w:'lavanda', sw:'#A78BFA', t:'#F3EEFF', d:'#6D28D9', notes:'Salida de lavanda fresca, corazón floral y un fondo suave de almizcle.' },
+  { n:'Bebé', w:'recién bañado', sw:'#93C5FD', t:'#EEF5FF', d:'#1D4ED8', notes:'Talco suave y algodón limpio. Delicado, ideal para toda la familia.' },
+  { n:'Primavera', w:'flores', sw:'#F9A8D4', t:'#FFF0F7', d:'#BE185D', notes:'Flores blancas y un toque cítrico. Fresco y alegre.' }
+];
+---
+<Base title="Suavizante 3 L · TU MARCA" promo="Suscribite y ahorrá 15% en cada envío" promoBg="#2A1550" promoInk="#E9D5FF" accent="#6D28D9" back>
+<div id="pg" style="--tint:#FAF7FF;color:#2A1550">
+<section id="hero" style="background:#F3EEFF;border-radius:0 0 36px 36px;transition:background .3s">
+<div class="wrap" style="text-align:center;padding-top:16px;padding-bottom:30px">
+<div id="eyebrow" style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#6D28D9">SUAVIZANTE CONCENTRADO 3 L</div>
+<h1 style="font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.03em;margin:8px 0 16px">Ropa suave que<br>huele a <span id="aw">lavanda</span>.</h1>
+<div style="width:230px;height:270px;margin:0 auto;border-radius:115px 115px 26px 26px;background:#fff;display:grid;place-items:center" id="bwrap">
+<div data-b="0"><Bottle shape="bidon" color="#6D28D9" size={160} sub="Lavanda" /></div>
+<div data-b="1" hidden><Bottle shape="bidon" color="#1D4ED8" size={160} sub="Bebé" /></div>
+<div data-b="2" hidden><Bottle shape="bidon" color="#BE185D" size={160} sub="Primavera" /></div>
+</div>
+<div style="font-size:13px;font-weight:600;margin-top:14px"><span class="stars">★★★★★</span> [4,8] · [XXX] reseñas</div>
+</div>
+</section>
+
+<section class="wrap narrow" style="padding-top:24px">
+<div style="font-weight:800;margin-bottom:10px">Aroma: <span id="an" style="color:#6D28D9">Lavanda</span></div>
+<div style="display:flex;gap:10px" id="aromas">
+{aromas.map((a, i) => <button class="opt" style="flex-direction:column;justify-content:center;padding:12px 6px" aria-pressed={i === 0 ? 'true' : 'false'} data-i={i} data-n={a.n} data-w={a.w} data-sw={a.sw} data-t={a.t} data-d={a.d} data-notes={a.notes}><span style={`width:42px;height:42px;border-radius:50%;background:${a.sw}`}></span><b style="font-size:13px">{a.n}</b></button>)}
+</div>
+<div id="notes" style="margin-top:12px;border-radius:16px;background:#FAF7FF;padding:12px 14px;font-size:14px;line-height:1.5;color:#4A3B66">{aromas[0].notes}</div>
+
+<div style="font-weight:800;margin:20px 0 10px">¿Cómo lo querés?</div>
+<div style="display:flex;flex-direction:column;gap:8px" id="modes">
+<button class="opt" aria-pressed="false" data-p="10710" data-m="Compra única"><span style="flex:1"><b style="display:block">Compra única</b><span class="muted" style="font-size:13px">Pagás una vez</span></span><b style="font-size:18px">$10.710</b></button>
+<button class="opt" aria-pressed="true" data-p="9100" data-m="Suscripción mensual"><span style="flex:1"><b style="display:block">Suscribite y ahorrá 15%</b><span class="muted" style="font-size:13px">Te llega cada 30 días · cancelás cuando quieras</span></span><b style="font-size:18px;color:#6D28D9">$9.100</b></button>
+</div>
+<button id="addBtn" class="btn block" style="margin-top:14px;min-height:56px;border-radius:28px;background:#2A1550" data-add data-id="suavizante" data-name="Suavizante 3 L" data-variant="Lavanda · Suscripción mensual" data-price="9100" data-color="#6D28D9">Agregar al carrito · <span class="bp">$9.100</span></button>
+<div style="text-align:center;font-size:12.5px;color:#4A3B66;margin-top:8px">Precio con transferencia · Envío gratis desde $40.000</div>
+</section>
+
+<section class="wrap sec" style="display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
+<div>
+<p class="eb">Perfume que dura</p>
+<h2 class="h2">Lavás el lunes. Sigue el domingo.</h2>
+<div style="position:relative;margin-top:22px;padding-left:30px">
+<div style="position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:#E6DBFF"></div>
+{[['#6D28D9','Día 1','Al sacar del lavarropas: perfume intenso.'],['#A78BFA','Día 3','En el placard: aroma suave y limpio.'],['#DDD6FE','Día 7','Al usarla: todavía se siente.']].map(([c, t, d]) => <div style="position:relative;margin-bottom:18px"><span style={`position:absolute;left:-28px;top:2px;width:16px;height:16px;border-radius:50%;background:${c}`}></span><b>{t}</b><div style="font-size:14px;color:#4A3B66">{d}</div></div>)}
+</div>
+</div>
+<div class="grid2" style="align-content:start">
+{[['Antiarrugas','Planchás menos.'],['Hipoalergénico','[Confirmar con el fabricante]'],['60 lavados','Con media tapa por carga.'],['Secado rápido','La fibra queda abierta.']].map(([t, d]) => <div style="border-radius:18px;background:#FAF7FF;padding:16px"><b>{t}</b><div style="font-size:13px;color:#4A3B66;margin-top:4px">{d}</div></div>)}
+</div>
+</section>
+
+<section class="wrap">
+<div style="border-radius:26px;background:#2A1550;color:#fff;padding:22px;max-width:760px;margin:0 auto">
+<div style="font-size:11px;font-weight:700;letter-spacing:.14em;color:#C4B5FD">RUTINA COMPLETA</div>
+<div style="font-size:22px;font-weight:800;line-height:1.2;margin:6px 0 14px">Detergente + Suavizante con 20% OFF</div>
+<div style="display:flex;gap:10px;align-items:center;justify-content:center">
+<div style="flex:1;max-width:160px;aspect-ratio:1/1;border-radius:16px;background:#3B2470;display:grid;place-items:center"><Bottle shape="bidon" color="#1D4ED8" size={80} label="" /></div>
+<b style="font-size:24px;color:#C4B5FD">+</b>
+<div style="flex:1;max-width:160px;aspect-ratio:1/1;border-radius:16px;background:#3B2470;display:grid;place-items:center"><Bottle shape="bidon" color="#A78BFA" size={80} label="" /></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap">
+<div><span style="text-decoration:line-through;color:#C4B5FD">$25.020</span> <b style="font-size:22px">$20.016</b></div>
+<button class="btn light" style="border-radius:24px;min-height:46px" data-add data-id="rutina" data-name="Rutina Detergente + Suavizante" data-variant="Ropa 3 L + Suavizante 3 L" data-price="20016" data-color="#6D28D9">Sumar rutina</button>
+</div>
+</div>
+</section>
+
+<section class="wrap sec narrow">
+<p class="eb">Reseñas por aroma</p>
+<div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap" id="rf">
+{['Todas','Lavanda','Bebé','Primavera'].map((n, i) => <button class="chip" style={`border:0;cursor:pointer;min-height:36px;padding:0 14px;${i === 0 ? 'background:#2A1550;color:#fff' : 'background:#FAF7FF'}`} data-f={n}>{n}</button>)}
+</div>
+{[['Lavanda','«El de lavanda es mi favorito, las sábanas quedan increíbles.»','Romina P.'],['Bebé','«Me suscribí y me olvidé de comprar. Llega puntual.»','Hernán V.'],['Primavera','«Fresco y nada empalagoso. Lo usamos para todo.»','Julieta A.']].map(([a, t, w]) => <div class="card rv" data-a={a} style="margin-bottom:8px;border-color:#EDE7F8"><div class="stars" style="font-size:13px">★★★★★</div><div style="font-size:14px;line-height:1.5;margin-top:6px">{t}</div><div style="font-size:12px;font-weight:600;margin-top:8px;color:#4A3B66">{w} · {a}</div></div>)}
+<div style="font-size:12px;color:#6B5C86">Reseñas de ejemplo</div>
+</section>
+
+<div class="sticky-buy"><span id="sbSw" style="width:36px;height:36px;border-radius:50%;background:#A78BFA;flex:none"></span><div style="flex:1"><div id="sbT" style="font-size:12px;color:#4A3B66">Lavanda · Suscripción mensual</div><b id="sbP" style="font-size:19px">$9.100</b></div><button class="btn" id="sbBtn" style="border-radius:25px;background:#6D28D9" data-add data-id="suavizante" data-name="Suavizante 3 L" data-variant="Lavanda · Suscripción mensual" data-price="9100" data-color="#6D28D9">Agregar</button></div>
+</div>
+<script is:inline>
+const fm=(n)=>'$'+Number(n).toLocaleString('es-AR');
+let aroma='Lavanda',mode='Suscripción mensual',price='9100';
+function sync(){const v=aroma+' · '+mode;['addBtn','sbBtn'].forEach((id)=>{const e=document.getElementById(id);e.dataset.variant=v;e.dataset.price=price;});document.querySelector('#addBtn .bp').textContent=fm(price);document.getElementById('sbP').textContent=fm(price);document.getElementById('sbT').textContent=v;}
+const ab=document.querySelectorAll('#aromas .opt');
+ab.forEach((b)=>b.addEventListener('click',()=>{ab.forEach((x)=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');
+ const d=b.dataset;aroma=d.n;document.getElementById('hero').style.background=d.t;document.getElementById('eyebrow').style.color=d.d;document.getElementById('an').style.color=d.d;document.getElementById('an').textContent=d.n;document.getElementById('aw').textContent=d.w;document.getElementById('notes').textContent=d.notes;document.getElementById('sbSw').style.background=d.sw;
+ document.querySelectorAll('[data-b]').forEach((x)=>x.hidden=x.dataset.b!==d.i);document.getElementById('pg').style.setProperty('--accent',d.d);sync();}));
+const mb=document.querySelectorAll('#modes .opt');
+mb.forEach((b)=>b.addEventListener('click',()=>{mb.forEach((x)=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');mode=b.dataset.m;price=b.dataset.p;sync();}));
+const rf=document.querySelectorAll('#rf button');
+rf.forEach((b)=>b.addEventListener('click',()=>{rf.forEach((x)=>{x.style.background='#FAF7FF';x.style.color='#2A1550';});b.style.background='#2A1550';b.style.color='#fff';document.querySelectorAll('.rv').forEach((r)=>r.hidden=!(b.dataset.f==='Todas'||r.dataset.a===b.dataset.f));}));
+</script>
+</Base>

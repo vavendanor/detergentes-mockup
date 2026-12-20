@@ -1,0 +1,25 @@
+---
+// Ilustración simple del envase (reemplazar por foto real)
+const { shape = 'bidon', color = '#1D4ED8', size = 160, label = 'TU MARCA', sub = '' } = Astro.props;
+---
+<svg width={size} height={size * 1.25} viewBox="0 0 160 200" role="img" aria-label={`Envase ${sub}`}>
+  {shape === 'bidon' && (<g>
+    <rect x="62" y="8" width="36" height="22" rx="6" fill={color} opacity=".85"/>
+    <path d="M30 52c0-14 12-22 26-22h48c14 0 26 8 26 22v126c0 8-6 14-14 14H44c-8 0-14-6-14-14z" fill="#FFFFFF" stroke={color} stroke-width="4"/>
+    <path d="M104 40h14a12 12 0 0 1 12 12v30h-14V58a6 6 0 0 0-6-6h-6z" fill={color} opacity=".25"/>
+    <rect x="42" y="90" width="76" height="70" rx="10" fill={color}/>
+  </g>)}
+  {shape === 'botella' && (<g>
+    <rect x="68" y="6" width="24" height="20" rx="5" fill={color} opacity=".85"/>
+    <path d="M64 26h32v18c16 8 24 22 24 40v100c0 6-5 10-10 10H50c-5 0-10-4-10-10V84c0-18 8-32 24-40z" fill="#FFFFFF" stroke={color} stroke-width="4"/>
+    <rect x="46" y="92" width="68" height="74" rx="10" fill={color}/>
+  </g>)}
+  {shape === 'gatillo' && (<g>
+    <path d="M58 10h44l12 14H86v14H66V24H46z" fill={color} opacity=".9"/>
+    <path d="M100 24l26 10-4 8-26-8z" fill={color} opacity=".6"/>
+    <path d="M60 38h40v14c14 6 20 18 20 32v100c0 6-5 10-10 10H50c-5 0-10-4-10-10V84c0-14 6-26 20-32z" fill="#FFFFFF" stroke={color} stroke-width="4"/>
+    <rect x="46" y="92" width="68" height="74" rx="10" fill={color}/>
+  </g>)}
+  <text x="80" y="122" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="#FFFFFF">{label}</text>
+  <text x="80" y="142" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="10" fill="#FFFFFF" opacity=".9">{sub}</text>
+</svg>

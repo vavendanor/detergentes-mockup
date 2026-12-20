@@ -1,0 +1,116 @@
+---
+import Base from '../../layouts/Base.astro';
+import Bottle from '../../components/Bottle.astro';
+const C = '#1D4ED8';
+const packs = [
+  { t:'1 bidón', s:'60 lavados', old:'', p:14310, c:'6 cuotas de $2.650' },
+  { t:'2 bidones', s:'120 lavados · 10% OFF', old:'$28.620', p:25760, c:'6 cuotas de $4.770' },
+  { t:'3x2 · Llevá 3, pagá 2', s:'180 lavados + dosificador de regalo', old:'$42.930', p:28620, c:'6 cuotas de $5.300' }
+];
+const f = (n) => '$' + n.toLocaleString('es-AR');
+---
+<Base title="Detergente para Ropa 3 L · TU MARCA" promo="Llevá 3 y pagá 2 · Solo esta semana" promoBg={C} promoInk="#fff" accent={C} back>
+<div style="--tint:#EEF4FF">
+<section class="wrap pd-top" style="padding-top:14px">
+<div class="gal">
+<div style="position:relative;border-radius:26px;background:linear-gradient(160deg,#DCE7FF,#F1F5FF);aspect-ratio:1/1;display:grid;place-items:center">
+<span class="chip" style="position:absolute;top:14px;left:14px;background:#fff;color:#1D4ED8">HASTA 60 LAVADOS</span>
+<Bottle shape="bidon" color={C} size={210} sub="Ropa 3 L" />
+</div>
+<div style="display:flex;gap:8px;margin-top:10px">
+<div style="flex:1;aspect-ratio:1/1;border-radius:12px;background:#DCE7FF;border:2px solid #1D4ED8"></div>
+<div style="flex:1;aspect-ratio:1/1;border-radius:12px;background:#EEF4FF"></div>
+<div style="flex:1;aspect-ratio:1/1;border-radius:12px;background:#EEF4FF"></div>
+<div style="flex:1;aspect-ratio:1/1;border-radius:12px;background:#EEF4FF;display:grid;place-items:center;font-size:12px;font-weight:700;color:#1D4ED8">▶ Video</div>
+</div>
+</div>
+<div>
+<div style="font-size:13px;font-weight:600"><span class="stars">★★★★★</span> [4,9] · [XXX] reseñas</div>
+<h1 style="font-size:clamp(28px,4vw,38px);line-height:1.08;font-weight:800;letter-spacing:-.03em;margin:8px 0 6px">Detergente Líquido para Ropa 3 L</h1>
+<p class="muted" style="font-size:15px;line-height:1.55;margin:0 0 18px">Limpieza profunda en agua fría, cuida los colores y deja perfume fresco. Apto lavarropas automático y a mano.</p>
+<div style="font-weight:800;margin-bottom:10px">Elegí tu pack</div>
+<div role="radiogroup" aria-label="Pack" style="display:flex;flex-direction:column;gap:12px" id="packs">
+{packs.map((k, i) => (
+<button class="opt" role="radio" aria-checked={i === 2 ? 'true' : 'false'} data-i={i} data-p={k.p} data-t={k.t} data-c={k.c}>
+<span style="flex:1;min-width:0"><b style="display:block;font-size:15px">{k.t}</b><span class="muted" style="font-size:12.5px">{k.s}</span></span>
+<span style="text-align:right">{k.old && <span style="display:block;font-size:12px;color:#5A7184;text-decoration:line-through">{k.old}</span>}<b style="display:block;font-size:19px">{f(k.p)}</b><span style="font-size:11px;color:#1D4ED8;font-weight:700">transferencia</span></span>
+{i === 2 && <span style="position:absolute;top:-10px;right:14px;background:#F59E0B;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px">MÁS ELEGIDO</span>}
+</button>))}
+</div>
+<div class="muted" style="margin-top:10px;font-size:13px">o <b id="cuotas" style="color:#0A2540">6 cuotas de $5.300</b> con tarjeta</div>
+<button id="addBtn" class="btn block" style="margin-top:14px;min-height:56px;background:#1D4ED8" data-add data-id="ropa" data-name="Detergente para Ropa 3 L" data-variant="3x2 · Llevá 3, pagá 2" data-price="28620" data-color="#1D4ED8">Agregar al carrito · <span class="bp">$28.620</span></button>
+<button class="btn block ghost" style="margin-top:8px" data-add data-id="ropa" data-name="Detergente para Ropa 3 L" data-variant="3x2 · Llevá 3, pagá 2" data-price="28620" data-color="#1D4ED8" data-go="/checkout" id="buyNow">Comprar ahora</button>
+<div class="grid3" style="margin-top:12px;text-align:center;font-size:11.5px;font-weight:600">
+<div style="background:var(--soft);border-radius:12px;padding:10px 4px" class="muted">Envío gratis<br>desde $40.000</div>
+<div style="background:var(--soft);border-radius:12px;padding:10px 4px" class="muted">6 cuotas<br>sin interés</div>
+<div style="background:var(--soft);border-radius:12px;padding:10px 4px" class="muted">30 días<br>de garantía</div>
+</div>
+</div>
+</section>
+
+<section class="sec" style="background:#EEF4FF;margin-top:28px">
+<div class="wrap">
+<p class="eb">Por qué rinde más</p>
+<h2 class="h2">Un bidón, dos meses de ropa limpia.</h2>
+<div class="grid2 wide-4" style="margin-top:16px">
+<div class="card" style="border:0"><div style="font-size:26px;font-weight:800;color:#1D4ED8">60</div><div class="muted" style="font-size:13px">lavados por bidón con dosis recomendada</div></div>
+<div class="card" style="border:0"><div style="font-size:26px;font-weight:800;color:#1D4ED8">$159</div><div class="muted" style="font-size:13px">por lavado comprando el pack 3x2</div></div>
+<div class="card" style="border:0"><div style="font-size:26px;font-weight:800;color:#1D4ED8">Frío</div><div class="muted" style="font-size:13px">activo desde 20 °C, ahorrás luz</div></div>
+<div class="card" style="border:0"><div style="font-size:26px;font-weight:800;color:#1D4ED8">Colores</div><div class="muted" style="font-size:13px">no destiñe ni deja residuos</div></div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec" style="display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))">
+<div>
+<p class="eb">Cómo usarlo</p>
+<h2 class="h2">La dosis justa.</h2>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
+{[['½','Carga liviana','Media tapa (25 ml)'],['1','Carga normal','Una tapa (50 ml)'],['1½','Ropa muy sucia','Tapa y media (75 ml)']].map(([n, t, d]) => (
+<div class="card" style="display:flex;gap:12px;align-items:center;padding:12px"><div style="width:52px;height:52px;flex:none;border-radius:14px;background:#DCE7FF;display:grid;place-items:center;font-weight:800;color:#1D4ED8">{n}</div><div><b style="font-size:14.5px">{t}</b><div class="muted" style="font-size:13px">{d}</div></div></div>))}
+</div>
+</div>
+<div>
+<p class="eb">Opiniones</p>
+<div style="display:flex;gap:16px;align-items:center;margin-bottom:14px">
+<div><div style="font-size:46px;font-weight:800;line-height:1">4,9</div><div class="stars" style="font-size:13px">★★★★★</div><div style="font-size:12px;color:#5A7184">[XXX] reseñas</div></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;font-size:11px;color:#5A7184">
+{[88, 9, 3].map((w, i) => <div style="display:flex;align-items:center;gap:6px">{5 - i}<div style="flex:1;height:6px;border-radius:9px;background:var(--line)"><div style={`width:${w}%;height:6px;border-radius:9px;background:#1D4ED8`}></div></div></div>)}
+</div>
+</div>
+<div class="card" style="margin-bottom:10px"><b>Perfume que dura</b><div class="muted" style="font-size:13.5px;line-height:1.5;margin-top:4px">«Las toallas quedan suaves y con olor a limpio días después.»</div><div style="font-size:12px;font-weight:600;margin-top:8px">Mariana G. · Compra verificada</div></div>
+<div class="card"><b>Ya no compro en el súper</b><div class="muted" style="font-size:13.5px;line-height:1.5;margin-top:4px">«Pedí el pack de 3 y me sale la mitad que la marca que usaba.»</div><div style="font-size:12px;font-weight:600;margin-top:8px">Pablo T. · Compra verificada</div></div>
+<div style="font-size:12px;color:#5A7184;margin-top:8px">Reseñas de ejemplo</div>
+</div>
+</section>
+
+<section class="wrap" style="max-width:760px;padding-bottom:20px">
+<details><summary>Ingredientes y seguridad</summary><p>[Composición y advertencias del rótulo]</p></details>
+<details><summary>Envíos y devoluciones</summary><p>Despacho en 24 a 72 h hábiles. Tenés 30 días para devolverlo.</p></details>
+<details><summary>¿Sirve para ropa de bebé?</summary><p>[Respuesta del fabricante]</p></details>
+</section>
+
+<section class="wrap" style="max-width:760px;padding:20px 16px 40px">
+<div style="font-weight:800;font-size:17px;margin-bottom:10px">Completá el lavado</div>
+<div style="display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;background:#F6F1FF">
+<a href="/productos/suavizante" style="width:72px;height:72px;flex:none;border-radius:12px;background:#E6DBFF;display:grid;place-items:center"><Bottle shape="bidon" color="#6D28D9" size={52} label="" /></a>
+<a href="/productos/suavizante" style="flex:1"><b style="font-size:14.5px">Suavizante 3 L</b><div class="muted" style="font-size:13px">Sumalo y llevate 15% OFF</div><b>$9.100</b></a>
+<button class="btn" style="min-height:44px;font-size:14px;background:#6D28D9" data-add data-id="suavizante" data-name="Suavizante 3 L" data-variant="Lavanda · 15% OFF combo" data-price="9100" data-color="#6D28D9">Sumar</button>
+</div>
+</section>
+
+<div class="sticky-buy"><div style="flex:1"><div id="sbT" style="font-size:12px;color:#5A7184">3x2 · Llevá 3, pagá 2</div><b id="sbP" style="font-size:19px">$28.620</b></div><button class="btn" id="sbBtn" style="background:#1D4ED8" data-add data-id="ropa" data-name="Detergente para Ropa 3 L" data-variant="3x2 · Llevá 3, pagá 2" data-price="28620" data-color="#1D4ED8">Agregar</button></div>
+</div>
+<script is:inline>
+const fm=(n)=>'$'+Number(n).toLocaleString('es-AR');
+document.querySelectorAll('#packs .opt').forEach((b)=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#packs .opt').forEach((x)=>x.setAttribute('aria-checked','false'));
+  b.setAttribute('aria-checked','true');
+  const p=b.dataset.p,t=b.dataset.t;
+  ['addBtn','buyNow','sbBtn'].forEach((id)=>{const e=document.getElementById(id);e.dataset.price=p;e.dataset.variant=t;});
+  document.querySelector('#addBtn .bp').textContent=fm(p);
+  document.getElementById('sbP').textContent=fm(p);document.getElementById('sbT').textContent=t;
+  document.getElementById('cuotas').textContent=b.dataset.c;
+}));
+</script>
+</Base>

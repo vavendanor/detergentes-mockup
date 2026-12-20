@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Finalizar compra · TU MARCA" promo="" back>
+<section class="wrap" style="max-width:980px;padding-top:16px;padding-bottom:40px;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:start">
+<form id="co">
+<h1 style="font-size:26px;font-weight:800;margin:0 0 4px">Finalizar compra</h1>
+<div class="muted" style="font-size:13px;margin-bottom:16px">Paso único · Demo sin cobro real</div>
+<div style="font-weight:800;margin-bottom:10px">1. Tus datos</div>
+<label class="f">Email<input class="input" type="email" required placeholder="nombre@email.com"></label>
+<div class="grid2"><label class="f">Nombre<input class="input" required></label><label class="f">Teléfono<input class="input" type="tel" required></label></div>
+<div style="font-weight:800;margin:8px 0 10px">2. Entrega</div>
+<div style="display:flex;flex-direction:column;gap:8px" id="ship">
+<button type="button" class="opt" aria-pressed="true" data-c="4500" data-n="Envío a domicilio"><span style="flex:1"><b style="display:block">Envío a domicilio</b><span class="muted" style="font-size:13px">2 a 4 días hábiles</span></span><b class="sc">$4.500</b></button>
+<button type="button" class="opt" aria-pressed="false" data-c="0" data-n="Retiro en planta"><span style="flex:1"><b style="display:block">Retiro en planta</b><span class="muted" style="font-size:13px">[Dirección] · Lun a Vie 8 a 17 h</span></span><b style="color:#0F766E">Gratis</b></button>
+</div>
+<div id="addr" style="margin-top:12px">
+<label class="f">Dirección<input class="input" placeholder="Calle y número"></label>
+<div class="grid2"><label class="f">Ciudad<input class="input"></label><label class="f">Código postal<input class="input" inputmode="numeric" maxlength="4"></label></div>
+</div>
+<div style="font-weight:800;margin:8px 0 10px">3. Pago</div>
+<div style="display:flex;flex-direction:column;gap:8px" id="pay">
+<button type="button" class="opt" aria-pressed="true" data-p="transfer"><span style="flex:1"><b style="display:block">Transferencia bancaria</b><span class="muted" style="font-size:13px">10% OFF · te mostramos el CBU al confirmar</span></span><span class="chip" style="background:#CCFBF1;color:#0F766E">-10%</span></button>
+<button type="button" class="opt" aria-pressed="false" data-p="card"><span style="flex:1"><b style="display:block">Tarjeta de crédito o débito</b><span class="muted" style="font-size:13px">Hasta 6 cuotas sin interés</span></span></button>
+<button type="button" class="opt" aria-pressed="false" data-p="mp"><span style="flex:1"><b style="display:block">Mercado Pago</b><span class="muted" style="font-size:13px">Dinero en cuenta o tarjetas guardadas</span></span></button>
+</div>
+<div id="cardNote" hidden class="muted" style="font-size:13px;margin-top:10px;padding:12px;border-radius:12px;background:var(--soft)">En la tienda real, acá se abre el formulario seguro de pago de Shopify / Mercado Pago. En esta demo no se piden datos de tarjeta.</div>
+<button class="btn block" style="margin-top:18px;min-height:58px">Confirmar pedido · <span id="btnTot"></span></button>
+</form>
+<aside style="border-radius:22px;background:var(--soft);padding:18px">
+<div style="font-weight:800;margin-bottom:10px">Resumen</div>
+<div id="sum"></div>
+<label class="f" style="margin-top:12px">Cupón de descuento<div style="display:flex;gap:8px;margin-top:6px"><input id="cup" class="input" placeholder="BIENVENIDA10" style="flex:1;min-width:0"><button type="button" id="cupBtn" class="btn ghost" style="min-height:50px">Aplicar</button></div></label>
+<div id="cupMsg" style="font-size:12.5px;font-weight:600;margin:-6px 0 8px"></div>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:14px;border-top:1px solid #DCE8EC;padding-top:10px">
+<div style="display:flex;justify-content:space-between"><span>Subtotal</span><b id="sSub"></b></div>
+<div style="display:flex;justify-content:space-between"><span>Envío</span><b id="sShip"></b></div>
+<div id="rowDisc" style="display:flex;justify-content:space-between;color:#0F766E"><span id="discL">Descuento transferencia</span><b id="sDisc"></b></div>
+<div style="display:flex;justify-content:space-between;font-size:17px;margin-top:4px"><b>Total</b><b id="sTot" style="font-size:21px"></b></div>
+</div>
+</aside>
+</section>
+<script is:inline>
+(function(){
+const C=window.TMCart,fm=C.fmt;let ship=4500,shipN='Envío a domicilio',pay='transfer',cup=0;
+if(!C.get().length){location.replace('/carrito');return;}
+function calc(){const sub=C.totals().sub;const s=sub>=40000&&ship>0?0:ship;const d=(pay==='transfer'?sub*0.1:0)+(cup?sub*0.1:0);return {sub,s,d,tot:sub+s-d};}
+function render(){
+ const box=document.getElementById('sum');box.replaceChildren();
+ C.get().forEach((i)=>{const r=document.createElement('div');r.style.cssText='display:flex;justify-content:space-between;gap:10px;font-size:13.5px;margin-bottom:8px';const a=document.createElement('span');a.textContent=i.qty+' × '+i.name+(i.variant?' ('+i.variant+')':'');const b=document.createElement('b');b.textContent=fm(i.price*i.qty);r.append(a,b);box.appendChild(r);});
+ const c=calc();document.getElementById('sSub').textContent=fm(c.sub);document.getElementById('sShip').textContent=c.s?fm(c.s):'Gratis';
+ document.getElementById('rowDisc').style.display=c.d?'flex':'none';document.getElementById('sDisc').textContent='−'+fm(c.d);
+ document.getElementById('discL').textContent=[pay==='transfer'?'Transferencia 10%':'',cup?'Cupón 10%':''].filter(Boolean).join(' + ');
+ document.getElementById('sTot').textContent=fm(c.tot);document.getElementById('btnTot').textContent=fm(c.tot);
+ document.querySelector('#ship .sc').textContent=c.sub>=40000?'Gratis':'$4.500';
+}
+function grp(id,fn){const bs=document.querySelectorAll('#'+id+' .opt');bs.forEach((b)=>b.addEventListener('click',()=>{bs.forEach((x)=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');fn(b);render();}));}
+grp('ship',(b)=>{ship=Number(b.dataset.c);shipN=b.dataset.n;document.getElementById('addr').hidden=ship===0;});
+grp('pay',(b)=>{pay=b.dataset.p;document.getElementById('cardNote').hidden=pay==='transfer';});
+document.getElementById('cupBtn').onclick=()=>{const ok=document.getElementById('cup').value.trim().toUpperCase()==='BIENVENIDA10';cup=ok?1:0;const m=document.getElementById('cupMsg');m.textContent=ok?'Cupón aplicado: 10% OFF':'Cupón inválido. Probá BIENVENIDA10';m.style.color=ok?'#0F766E':'#B91C1C';render();};
+document.getElementById('co').addEventListener('submit',(e)=>{e.preventDefault();const c=calc();
+ const order={n:'TM-'+Math.floor(10000+Math.random()*89999),items:C.get(),total:c.tot,pay,ship:shipN};
+ sessionStorage.setItem('tm_order',JSON.stringify(order));C.clear();location.href='/gracias';});
+render();
+})();
+</script>
+</Base>
