@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { posts } from '../../data/blog.js';
+---
+<Base title="Blog de limpieza · El Bronx" description="Guías prácticas de limpieza del hogar: dosis de detergente, cómo desengrasar la cocina, cuidado de la ropa y más." current="/blog">
+<section class="wrap" style="padding-top:24px">
+<nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a> › <span>Blog</span></nav>
+<h1 class="pd-title" style="font-size:clamp(26px,3.4vw,34px)">Blog de limpieza</h1>
+<p class="muted">Consejos de fábrica para limpiar mejor y gastar menos.</p>
+<div style="display:grid;gap:14px;margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">
+{posts.map((p) => <a class="card" href={`/blog/${p.slug}`} style="display:block;transition:transform .5s var(--ease),box-shadow .5s var(--ease)"><div class="slot" style="aspect-ratio:16/9;background:var(--soft);color:var(--muted)">[Imagen del artículo]</div><div class="sinimp" style="margin-top:12px">{new Date(p.date).toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'})}</div><h2 style="font-size:17px;margin:4px 0 6px">{p.title}</h2><p class="muted" style="font-size:14px;margin:0;line-height:1.5">{p.desc}</p></a>)}
+</div>
+</section>
+</Base>

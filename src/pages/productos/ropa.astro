@@ -4,21 +4,21 @@ import Pdp from '../../components/Pdp.astro';
 import { products, fmt, cuota } from '../../data/products.js';
 const p = products.find((x) => x.id === 'ropa');
 const packs = [
-  { t:'1 bidón', s:'60 lavados', old:0, p:15900 },
-  { t:'2 bidones', s:'120 lavados · 10% OFF', old:31800, p:28620 },
-  { t:'3x2 · Llevá 3, pagá 2', s:'180 lavados + dosificador de regalo', old:47700, p:31800 }
+  { t:'1 bidón', s:'60 lavados', old:0, p:15900, l:3 },
+  { t:'2 bidones', s:'120 lavados · 10% OFF', old:31800, p:28620, l:6 },
+  { t:'3x2 · Llevá 3, pagá 2', s:'180 lavados + dosificador de regalo', old:47700, p:31800, l:9 }
 ];
 const def = packs[2];
 ---
-<Base title="Detergente Líquido para Ropa 3 L · El Bronx" current="/productos/ropa">
-<Pdp p={p} price={def.p} old={def.old} variant={def.t} badge="3x2 ESTA SEMANA"
+<Base title="Detergente Líquido para Ropa 3 L · El Bronx" current="/productos/ropa" description="Detergente líquido concentrado 3 L, hasta 60 lavados. Packs 2 y 3x2 directo de fábrica, 6 cuotas sin interés y envío gratis desde $40.000.">
+<Pdp p={p} liters={def.l} price={def.p} old={def.old} variant={def.t} badge="3x2 ESTA SEMANA"
   intro="Limpieza profunda en agua fría, cuida los colores y deja perfume fresco. Apto lavarropas automático y a mano."
   descr={['Detergente líquido concentrado elaborado en nuestra planta. Rinde hasta 60 lavados por bidón con la dosis recomendada.', ['Características', 'Bidón de 3 L · Activo desde 20 °C · No destiñe ni deja residuos · Perfume fresco.'], ['Uso recomendado', 'Carga liviana: media tapa (25 ml). Carga normal: una tapa (50 ml). Ropa muy sucia: tapa y media (75 ml).']]}>
 <Fragment slot="options">
 <div style="font-weight:800;margin-bottom:10px">Elegí tu pack</div>
 <div role="radiogroup" aria-label="Pack" style="display:flex;flex-direction:column;gap:10px" id="packs">
 {packs.map((k, i) => (
-<button class="opt" role="radio" aria-checked={i === 2 ? 'true' : 'false'} data-p={k.p} data-o={k.old} data-t={k.t}>
+<button class="opt" role="radio" aria-checked={i === 2 ? 'true' : 'false'} data-p={k.p} data-o={k.old} data-t={k.t} data-l={k.l}>
 <span style="flex:1;min-width:0"><b style="display:block;font-size:15px">{k.t}</b><span class="muted" style="font-size:12.5px">{k.s}</span></span>
 <span style="text-align:right">{k.old > 0 && <span class="old" style="display:block;font-size:12px">{fmt(k.old)}</span>}<b style="display:block;font-size:18px">{fmt(k.p)}</b><span class="cuo">6 x {fmt(cuota(k.p))}</span></span>
 {i === 2 && <span class="lbl g" style="position:absolute;top:-10px;right:14px">MÁS ELEGIDO</span>}
@@ -63,7 +63,7 @@ const def = packs[2];
 document.querySelectorAll('#packs .opt').forEach((b)=>b.addEventListener('click',()=>{
   document.querySelectorAll('#packs .opt').forEach((x)=>x.setAttribute('aria-checked','false'));
   b.setAttribute('aria-checked','true');
-  PDP.set({price:+b.dataset.p,old:+b.dataset.o,variant:b.dataset.t});
+  PDP.set({price:+b.dataset.p,old:+b.dataset.o,variant:b.dataset.t,liters:+b.dataset.l});
 }));
 </script>
 </Base>

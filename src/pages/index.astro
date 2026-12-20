@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Bottle from '../components/Bottle.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { products, combos, fmt } from '../data/products.js';
+import { BIZ } from '../data/site.js';
 const cats = [['Detergentes', '/productos/ropa'], ['Lavavajillas', '/productos/vajilla'], ['Suavizantes', '/productos/suavizante'], ['Desengrasantes', '/productos/multiuso'], ['Combos', '#combos'], ['Bidones 5 L', '/empresas'], ['Mayoristas', '/empresas'], ['A medida', '/empresas#medida']];
 const banners = [
   { k:'Ropa', t:'Lavado\ny cuidado', s:'Detergente y suavizante 3 L', h:'/productos/ropa', shape:'bidon', c:'#002B55' },
@@ -35,19 +36,22 @@ const perks = [
   ['10% OFF transferencia', 'Se aplica al pagar', '<path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/>'],
   ['Compra segura', 'Devoluciones hasta 30 días', '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>']
 ];
+const faqLd = { '@context':'https://schema.org','@type':'FAQPage', mainEntity: faqs.map(([q,a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) };
+const listLd = { '@context':'https://schema.org','@type':'ItemList', name:'Productos El Bronx', itemListElement: products.map((p,i) => ({ '@type':'ListItem', position:i+1, url:'https://detergentes-mockup.vercel.app'+p.href, name:p.name })) };
 ---
-<Base>
+<Base jsonld={[faqLd, listLd]}>
 <section class="wrap" style="padding-top:16px">
 <div class="slider" id="slider" aria-roledescription="carrusel">
 <div class="slides" id="slides">
 {slides.map((s, i) => (
-<div class="slide" style={`background:${s.bg}`} aria-label={`${i + 1} de ${slides.length}`}>
+<div class={`slide${i === 0 ? ' on' : ''}`} style={`background:${s.bg}`} aria-label={`${i + 1} de ${slides.length}`}>
 <div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center">
 <div style="max-width:520px">
 <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)">{s.k}</div>
 <h1 style="font-size:clamp(28px,4.4vw,48px);line-height:1.05;font-weight:800;letter-spacing:-.03em;margin:10px 0;white-space:pre-line">{s.t}</h1>
 <p style="color:#C9CED4;font-size:15px;line-height:1.5;margin:0 0 18px">{s.s}</p>
 <a href={s.h} class="btn gold">{s.cta} <span aria-hidden="true">→</span></a>
+{i > 0 && <div style="font-size:10px;color:#8C96A0;margin-top:12px;letter-spacing:.02em">PARA MÁS INFORMACIÓN O LIMITACIONES APLICABLES CONSULTE EN {BIZ.domain}/legales/promociones</div>}
 </div>
 <div style="display:flex;justify-content:center;align-items:flex-end;filter:drop-shadow(0 18px 22px rgba(0,0,0,.5))">
 {i === 2
@@ -96,6 +100,7 @@ const perks = [
 <div><span style="text-decoration:line-through;color:#8C96A0">{fmt(combos[0].old)}</span><div style="font-size:30px;font-weight:800">{fmt(combos[0].price)}</div><div style="font-size:12.5px;color:var(--gold)">{fmt(combos[0].price * 0.9)} con transferencia</div></div>
 <button class="btn gold" data-add data-id="combo" data-name={combos[0].name} data-variant={combos[0].variant} data-price={combos[0].price} data-color="#101820">Sumar combo</button>
 </div>
+<div style="font-size:10px;color:#8C96A0">Vigencia: [DD/MM al DD/MM/AAAA] · Stock: [X] unidades · PARA MÁS INFORMACIÓN O LIMITACIONES APLICABLES CONSULTE EN {BIZ.domain}/legales/promociones</div>
 </div>
 <div class="pgrid" style="grid-template-columns:repeat(2,minmax(0,1fr))">{combos.map((c) => <ProductCard p={c} />)}</div>
 </div>
@@ -140,7 +145,7 @@ const perks = [
 <script is:inline>
 (function(){
   const s=document.getElementById('slides'),ds=[...document.querySelectorAll('#dots button')];let i=0,t;
-  const go=(n)=>{i=(n+ds.length)%ds.length;s.style.transform='translateX(-'+(i*100)+'%)';ds.forEach((d,k)=>d.setAttribute('aria-current',String(k===i)));};
+  const go=(n)=>{i=(n+ds.length)%ds.length;s.style.transform='translateX(-'+(i*100)+'%)';ds.forEach((d,k)=>d.setAttribute('aria-current',String(k===i)));s.querySelectorAll('.slide').forEach((x,k)=>x.classList.toggle('on',k===i));};
   const auto=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(i+1),5500);};
   ds.forEach((d)=>d.addEventListener('click',()=>{go(+d.dataset.i);auto();}));
   const sl=document.getElementById('slider');sl.addEventListener('mouseenter',()=>clearInterval(t));sl.addEventListener('mouseleave',auto);

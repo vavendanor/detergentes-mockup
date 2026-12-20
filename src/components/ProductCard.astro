@@ -1,6 +1,7 @@
 ---
 import Bottle from './Bottle.astro';
 import { fmt, trf, cuota } from '../data/products.js';
+import { sinImp } from '../data/site.js';
 const { p } = Astro.props;
 const off = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
 ---
@@ -16,6 +17,7 @@ const off = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
 <div style="margin-top:8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span class="price">{fmt(p.price)}</span>{p.old > 0 && <span class="old">{fmt(p.old)}</span>}</div>
 <div class="cuo">6 x {fmt(cuota(p.price))} sin interés</div>
 <div class="trf" style="margin-top:2px">{fmt(trf(p.price))} <span>con Transferencia</span></div>
+<div class="sinimp">Precio sin impuestos nacionales: {fmt(sinImp(p.price))}</div>
 <div style="margin-top:12px;display:flex;gap:8px">
 <button class="btn sm" style="flex:1" data-add data-id={p.id} data-name={p.name} data-variant={p.variant} data-price={p.price} data-color={p.color || '#101820'}>Comprar</button>
 </div>

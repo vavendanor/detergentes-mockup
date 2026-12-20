@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { posts } from '../../data/blog.js';
+import { SITE, BIZ } from '../../data/site.js';
+export function getStaticPaths() { return posts.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+const url = `${SITE}/blog/${p.slug}`;
+const art = { '@context':'https://schema.org','@type':'Article', headline:p.title, description:p.desc, datePublished:p.date, dateModified:p.date, inLanguage:'es-AR', mainEntityOfPage:url, image:SITE + '/og.png', author:{ '@type':'Organization', name:BIZ.brand, url:SITE }, publisher:{ '@id':SITE + '/#org' } };
+const faq = { '@context':'https://schema.org','@type':'FAQPage', mainEntity:p.faq.map(([q, a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) };
+---
+<Base title={`${p.title} · El Bronx`} description={p.desc} ogType="article" jsonld={[art, faq]} current="/blog">
+<article class="wrap doc" style="max-width:760px;padding-top:24px">
+<nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/blog">Blog</a> › <span>{p.title}</span></nav>
+<h1 class="pd-title" style="font-size:clamp(26px,3.6vw,36px)">{p.title}</h1>
+<div class="sinimp">Por el equipo técnico de {BIZ.brand} · <time datetime={p.date}>{new Date(p.date).toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'})}</time></div>
+<div style="margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--gold-l);border-left:5px solid var(--gold)"><b>Respuesta corta</b><p style="margin-top:4px">{p.answer}</p></div>
+{p.body.map(([h, t]) => <><h2>{h}</h2><p>{t}</p></>)}
+<h2>Preguntas frecuentes</h2>
+{p.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+<div style="margin-top:26px;padding:18px;border-radius:14px;background:var(--ink);color:#fff;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+<b>Probalo con nuestro producto de fábrica</b><a class="btn gold sm" href={p.product}>Ver producto</a>
+</div>
+</article>
+</Base>

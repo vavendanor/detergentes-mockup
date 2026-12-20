@@ -1,14 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Finalizar compra · El Bronx" promo="" back>
+<Base noindex title="Finalizar compra · El Bronx" promo="" back>
 <section class="wrap" style="max-width:980px;padding-top:16px;padding-bottom:40px;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:start">
 <form id="co">
 <h1 style="font-size:26px;font-weight:800;margin:0 0 4px">Finalizar compra</h1>
 <div class="muted" style="font-size:13px;margin-bottom:16px">Paso único · Demo sin cobro real</div>
 <div style="font-weight:800;margin-bottom:10px">1. Tus datos</div>
-<label class="f">Email<input class="input" type="email" required placeholder="nombre@email.com"></label>
-<div class="grid2"><label class="f">Nombre<input class="input" required></label><label class="f">Teléfono<input class="input" type="tel" required></label></div>
+<label class="f">Email<input class="input" type="email" required autocomplete="email" maxlength="120" placeholder="nombre@email.com"></label>
+<div class="grid2"><label class="f">Nombre y apellido<input class="input" required autocomplete="name" maxlength="80"></label><label class="f">Teléfono<input class="input" type="tel" required autocomplete="tel" maxlength="20" pattern="[0-9 +]{8,20}"></label></div>
+<label class="f">DNI o CUIT (para la factura)<input class="input" inputmode="numeric" maxlength="11" pattern="[0-9]{7,11}" placeholder="Opcional"></label>
 <div style="font-weight:800;margin:8px 0 10px">2. Entrega</div>
 <div style="display:flex;flex-direction:column;gap:8px" id="ship">
 <button type="button" class="opt" aria-pressed="true" data-c="4500" data-n="Envío a domicilio"><span style="flex:1"><b style="display:block">Envío a domicilio</b><span class="muted" style="font-size:13px">2 a 4 días hábiles</span></span><b class="sc">$4.500</b></button>
@@ -25,7 +26,11 @@ import Base from '../layouts/Base.astro';
 <button type="button" class="opt" aria-pressed="false" data-p="mp"><span style="flex:1"><b style="display:block">Mercado Pago</b><span class="muted" style="font-size:13px">Dinero en cuenta o tarjetas guardadas</span></span></button>
 </div>
 <div id="cardNote" hidden class="muted" style="font-size:13px;margin-top:10px;padding:12px;border-radius:12px;background:var(--soft)">En la tienda real, acá se abre el formulario seguro de pago de Shopify / Mercado Pago. En esta demo no se piden datos de tarjeta.</div>
-<button class="btn block gold" style="margin-top:18px;min-height:58px">Confirmar pedido · <span id="btnTot"></span></button>
+<label class="terms" style="margin-top:18px"><input type="checkbox" data-terms required id="coTerms"> <span>Leí y acepto los <a href="/legales/terminos" target="_blank" rel="noopener">Términos y Condiciones</a> y la <a href="/legales/privacidad" target="_blank" rel="noopener">Política de Privacidad</a>.</span></label>
+<div id="pgWarn" hidden role="alert" style="font-size:12.5px;font-weight:700;color:#B42318;margin-top:8px">Para confirmar tenés que aceptar los Términos y Condiciones.</div>
+<button class="btn block gold" id="pgGo" data-needs-terms style="margin-top:12px;min-height:58px">Confirmar pedido · <span id="btnTot"></span></button>
+<p class="muted" style="font-size:11.5px;line-height:1.5;margin:10px 0 0">Tus datos se usan solo para procesar, facturar y entregar este pedido (Ley 25.326). Son obligatorios nombre, email, teléfono y, si elegís envío, la dirección. Podés acceder, rectificar o suprimir tus datos según nuestra <a href="/legales/privacidad" style="text-decoration:underline">Política de Privacidad</a>. Tenés 10 días corridos para arrepentirte de la compra desde el <a href="/arrepentimiento" style="text-decoration:underline">BOTÓN DE ARREPENTIMIENTO</a>.</p>
+<input type="text" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 </form>
 <aside style="border-radius:22px;background:var(--soft);padding:18px">
 <div style="font-weight:800;margin-bottom:10px">Resumen</div>
@@ -58,7 +63,7 @@ function grp(id,fn){const bs=document.querySelectorAll('#'+id+' .opt');bs.forEac
 grp('ship',(b)=>{ship=Number(b.dataset.c);shipN=b.dataset.n;document.getElementById('addr').hidden=ship===0;});
 grp('pay',(b)=>{pay=b.dataset.p;document.getElementById('cardNote').hidden=pay==='transfer';});
 document.getElementById('cupBtn').onclick=()=>{const ok=document.getElementById('cup').value.trim().toUpperCase()==='BIENVENIDA10';cup=ok?1:0;const m=document.getElementById('cupMsg');m.textContent=ok?'Cupón aplicado: 10% OFF':'Cupón inválido. Probá BIENVENIDA10';m.style.color=ok?'#002B55':'#B91C1C';render();};
-document.getElementById('co').addEventListener('submit',(e)=>{e.preventDefault();const c=calc();
+document.getElementById('co').addEventListener('submit',(e)=>{e.preventDefault();if(!C.termsOk()||e.target.empresa_web.value){document.getElementById('pgWarn').hidden=false;return;}const c=calc();
  const order={n:'TM-'+Math.floor(10000+Math.random()*89999),items:C.get(),total:c.tot,pay,ship:shipN};
  sessionStorage.setItem('tm_order',JSON.stringify(order));C.clear();location.href='/gracias';});
 render();

@@ -1,0 +1,28 @@
+# El Bronx
+
+> Fábrica argentina de productos de limpieza concentrados (detergente para ropa, lavavajillas, suavizante y desengrasante multiuso) con venta online directa al consumidor, venta mayorista y fabricación a medida.
+
+Datos clave:
+- Precios en pesos argentinos con IVA incluido. 10% de descuento pagando por transferencia. 6 cuotas sin interés con tarjeta.
+- Envío a todo el país en 24 a 72 h hábiles. Envío gratis en compras superiores a $40.000. Retiro en planta sin cargo.
+- Derecho de arrepentimiento de 10 días corridos (Ley 24.240) desde el botón de arrepentimiento, sin registración.
+- Venta mayorista en cajas x12, bidones de 5 y 20 L y pallets. Factura A y B.
+
+## Productos
+- [Detergente Líquido para Ropa 3 L](https://detergentes-mockup.vercel.app/productos/ropa): hasta 60 lavados por bidón, packs de 2 y 3x2.
+- [Lavavajillas Concentrado Limón](https://detergentes-mockup.vercel.app/productos/vajilla): 500 ml, 1,5 L y 5 L; rinde x3; pH neutro.
+- [Suavizante Concentrado 3 L](https://detergentes-mockup.vercel.app/productos/suavizante): aromas Lavanda, Bebé y Primavera; suscripción con 15% OFF.
+- [Desengrasante Multiuso 900 ml](https://detergentes-mockup.vercel.app/productos/multiuso): cocina, baño, pisos y taller; 15% OFF llevando 4.
+
+## Empresas
+- [Mayoristas y fabricación a medida](https://detergentes-mockup.vercel.app/empresas)
+
+## Guías
+- [¿Cuánto detergente usar por lavado?](https://detergentes-mockup.vercel.app/blog/cuanto-detergente-usar-por-lavado)
+- [Cómo desengrasar la cocina](https://detergentes-mockup.vercel.app/blog/como-desengrasar-la-cocina)
+- [¿Cuánto dura el perfume del suavizante?](https://detergentes-mockup.vercel.app/blog/suavizante-cuanto-dura-el-perfume)
+
+## Políticas
+- [Términos y Condiciones](https://detergentes-mockup.vercel.app/legales/terminos)
+- [Envíos, cambios y devoluciones](https://detergentes-mockup.vercel.app/legales/envios)
+- [Política de Privacidad](https://detergentes-mockup.vercel.app/legales/privacidad)

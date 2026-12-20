@@ -5,16 +5,16 @@ import Bottle from '../../components/Bottle.astro';
 import { products, fmt } from '../../data/products.js';
 const p = products.find((x) => x.id === 'vajilla');
 const uses = [{ l:'10', d:60, c:20 }, { l:'20', d:30, c:10 }, { l:'40+', d:15, c:5 }];
-const sizes = [{ s:'500 ml', p:2900, pl:'$5.800/L' }, { s:'1,5 L', p:6900, pl:'$4.600/L' }, { s:'5 L', p:19900, pl:'$3.980/L' }];
+const sizes = [{ s:'500 ml', l:0.5, p:2900, pl:'$5.800/L' }, { s:'1,5 L', l:1.5, p:6900, pl:'$4.600/L' }, { s:'5 L', l:5, p:19900, pl:'$3.980/L' }];
 ---
-<Base title="Lavavajillas Concentrado · El Bronx" current="/productos/vajilla">
+<Base title="Lavavajillas Concentrado · El Bronx" current="/productos/vajilla" description="Lavavajillas concentrado aroma limón en 500 ml, 1,5 L y bidón 5 L. Rinde x3, pH neutro. Precio de fábrica y envíos a todo el país.">
 <Pdp p={p} price={6900} variant="1,5 L"
   intro="Una gota corta la grasa de toda la pila. pH neutro, cuida tus manos. Aroma limón."
   descr={['Lavavajillas concentrado que rinde tres veces más que uno común de góndola.', ['Características', 'Aroma limón · pH neutro · Desengrasa en agua fría · Presentaciones de 500 ml, 1,5 L y bidón de 5 L.'], ['Uso recomendado', 'Aplicá una gota sobre la esponja húmeda. Para remojo, 1 tapita cada 5 litros de agua.']]}>
 <Fragment slot="options">
 <div style="font-weight:800;margin-bottom:10px">Tamaño</div>
 <div class="grid3" id="sizes">
-{sizes.map((z, i) => <button class="pill" style="padding:12px 6px;min-height:auto" aria-pressed={i === 1 ? 'true' : 'false'} data-p={z.p} data-s={z.s}><span style="display:block;font-size:16px">{z.s}</span><span style="display:block;font-size:14px;margin-top:4px">{fmt(z.p)}</span><span style="display:block;font-size:11px;color:var(--navy);margin-top:2px">{z.pl}</span></button>)}
+{sizes.map((z, i) => <button class="pill" style="padding:12px 6px;min-height:auto" aria-pressed={i === 1 ? 'true' : 'false'} data-p={z.p} data-s={z.s} data-l={z.l}><span style="display:block;font-size:16px">{z.s}</span><span style="display:block;font-size:14px;margin-top:4px">{fmt(z.p)}</span><span style="display:block;font-size:11px;color:var(--navy);margin-top:2px">{z.pl}</span></button>)}
 </div>
 <div style="margin-top:18px;border-radius:14px;background:var(--ink);color:#fff;padding:16px">
 <div style="font-size:13px;font-weight:700;margin-bottom:10px">¿Cuántos platos lavás por día?</div>
@@ -58,6 +58,6 @@ const sizes = [{ s:'500 ml', p:2900, pl:'$5.800/L' }, { s:'1,5 L', p:6900, pl:'$
 <script is:inline>
 function group(sel,fn){const bs=document.querySelectorAll(sel+' .pill');bs.forEach((b)=>b.addEventListener('click',()=>{bs.forEach((x)=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');fn(b);}));}
 group('#uses',(b)=>{document.getElementById('days').textContent=b.dataset.d;document.getElementById('cdays').textContent=b.dataset.c;});
-group('#sizes',(b)=>PDP.set({price:+b.dataset.p,variant:b.dataset.s}));
+group('#sizes',(b)=>PDP.set({price:+b.dataset.p,variant:b.dataset.s,liters:+b.dataset.l}));
 </script>
 </Base>

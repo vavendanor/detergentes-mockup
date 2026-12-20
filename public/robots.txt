@@ -1,0 +1,19 @@
+# Buscadores y asistentes de IA son bienvenidos (SEO + GEO).
+User-agent: *
+Allow: /
+Disallow: /carrito
+Disallow: /checkout
+Disallow: /gracias
+
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://detergentes-mockup.vercel.app/sitemap.xml

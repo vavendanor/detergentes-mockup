@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { legal } from '../../data/legal.js';
+export function getStaticPaths() { return Object.keys(legal).map((slug) => ({ params: { slug } })); }
+const { slug } = Astro.params;
+const doc = legal[slug];
+---
+<Base title={`${doc.t} · El Bronx`} description={doc.d}>
+<section class="wrap doc" style="max-width:800px;padding-top:24px;padding-bottom:20px">
+<nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a> › <span>{doc.t}</span></nav>
+<h1 class="pd-title" style="font-size:clamp(26px,3.4vw,34px)">{doc.t}</h1>
+<p class="muted" style="font-size:13px">Vigente desde: [DD/MM/AAAA] · Texto modelo para el mockup, a validar por el asesor legal del cliente.</p>
+{doc.s.map(([h, t]) => <><h2>{h}</h2><p>{t}</p></>)}
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:28px">
+<button class="btn ghost sm" type="button" id="print">Descargar / imprimir</button>
+<a href="/arrepentimiento" class="btn sm">BOTÓN DE ARREPENTIMIENTO</a>
+</div>
+</section>
+<script is:inline>document.getElementById('print').addEventListener('click',()=>window.print());</script>
+</Base>

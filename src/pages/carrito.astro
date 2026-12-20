@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Tu carrito · El Bronx" back>
+<Base noindex title="Tu carrito · El Bronx" back>
 <section class="wrap narrow" style="padding-top:16px;padding-bottom:40px">
 <h1 style="font-size:26px;font-weight:800;margin:0 0 12px">Tu carrito <span id="cnt" style="color:var(--muted);font-size:16px;font-weight:600"></span></h1>
 <div id="empty" hidden style="text-align:center;padding:40px 0">
@@ -33,7 +33,9 @@ import Base from '../layouts/Base.astro';
 <div style="display:flex;justify-content:space-between;color:#002B55;font-weight:700;font-size:13.5px"><span>Pagando con transferencia</span><span id="tr"></span></div>
 <div class="muted" style="font-size:12.5px">o 6 cuotas sin interés de <span id="cu"></span></div>
 </div>
-<a href="/checkout" class="btn block gold" style="margin-top:16px;min-height:58px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Finalizar compra</a>
+<label class="terms" style="margin-top:16px"><input type="checkbox" data-terms> <span>Leí y acepto los <a href="/legales/terminos" target="_blank" rel="noopener">Términos y Condiciones</a> y la <a href="/legales/privacidad" target="_blank" rel="noopener">Política de Privacidad</a>.</span></label>
+<div id="pgWarn" hidden role="alert" style="font-size:12.5px;font-weight:700;color:#B42318;margin-top:8px">Para continuar tenés que aceptar los Términos y Condiciones.</div>
+<a href="/checkout" id="pgGo" data-needs-terms class="btn block gold" style="margin-top:12px;min-height:58px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Finalizar compra</a>
 <div style="display:flex;justify-content:center;gap:6px;margin-top:12px;font-size:11px;font-weight:700;flex-wrap:wrap" class="muted">
 <span style="padding:6px 10px;border-radius:8px;background:var(--soft)">VISA</span><span style="padding:6px 10px;border-radius:8px;background:var(--soft)">MASTER</span><span style="padding:6px 10px;border-radius:8px;background:var(--soft)">MERCADO PAGO</span><span style="padding:6px 10px;border-radius:8px;background:var(--soft)">TRANSFERENCIA</span>
 </div>

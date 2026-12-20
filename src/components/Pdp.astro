@@ -3,11 +3,22 @@
 // su selector propio (slot "options") y sus secciones exclusivas (slot por defecto).
 import Bottle from './Bottle.astro';
 import ProductCard from './ProductCard.astro';
-import { products, fmt, trf, cuota } from '../data/products.js';
-const { p, price = p.price, old = p.old, variant = p.variant, badge = p.tag, intro = '', descr = [], thumbs = ['Frente', 'Dorso', 'En uso', '▶ Video'], qty = 1 } = Astro.props;
+import { products, fmt, trf, cuota, LOGO } from '../data/products.js';
+import { SITE, BIZ, sinImp } from '../data/site.js';
+const { p, liters = p.liters, price = p.price, old = p.old, variant = p.variant, badge = p.tag, intro = '', descr = [], thumbs = ['Frente', 'Dorso', 'En uso', '▶ Video'], qty = 1 } = Astro.props;
 const others = products.filter((x) => x.id !== p.id);
+const url = SITE + p.href;
+const productLd = { '@context':'https://schema.org','@type':'Product', name:p.name, sku:p.sku, image:[SITE + '/og.png'], description:intro || p.claim,
+  brand:{ '@type':'Brand', name:BIZ.brand }, manufacturer:{ '@id':SITE + '/#org' }, category:p.cat,
+  offers:{ '@type':'Offer', url, priceCurrency:'ARS', price:String(price), availability:'https://schema.org/InStock', itemCondition:'https://schema.org/NewCondition', seller:{ '@id':SITE + '/#org' },
+    shippingDetails:{ '@type':'OfferShippingDetails', shippingDestination:{ '@type':'DefinedRegion', addressCountry:'AR' }, shippingRate:{ '@type':'MonetaryAmount', value:'4500', currency:'ARS' } },
+    hasMerchantReturnPolicy:{ '@type':'MerchantReturnPolicy', applicableCountry:'AR', returnPolicyCategory:'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays:10, returnFees:'https://schema.org/FreeReturn' } } };
+const crumbLd = { '@context':'https://schema.org','@type':'BreadcrumbList', itemListElement:[{ '@type':'ListItem', position:1, name:'Inicio', item:SITE + '/' },{ '@type':'ListItem', position:2, name:p.cat, item:SITE + '/#productos' },{ '@type':'ListItem', position:3, name:p.name, item:url }] };
+
 const common = { 'data-id': p.id, 'data-name': p.name, 'data-variant': variant, 'data-price': price, 'data-qty': qty, 'data-color': p.color };
 ---
+<script type="application/ld+json" set:html={JSON.stringify(productLd)} />
+<script type="application/ld+json" set:html={JSON.stringify(crumbLd)} />
 <div class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/#productos">{p.cat}</a> › <span>{p.name}</span></nav>
 <section class="pd-top">
@@ -26,13 +37,14 @@ const common = { 'data-id': p.id, 'data-name': p.name, 'data-variant': variant, 
 <div>
 <div style="font-size:13px"><span class="stars">★★★★★</span> <b>[4,9]</b> <a href="#resenas" class="muted" style="text-decoration:underline">[XXX] reseñas</a></div>
 <h1 class="pd-title">{p.name}</h1>
-<div class="sku">SKU: {p.sku}</div>
+<div class="sku">SKU: {p.sku} · Producto domisanitario · {BIZ.rnpe} · RNPUD N° [000-000000]</div>
 {intro && <p class="muted" style="font-size:14.5px;line-height:1.55;margin:10px 0 0">{intro}</p>}
 
 <div style="margin-top:14px">
 <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="price" style="font-size:32px" id="pPrice">{fmt(price)}</span><span class="old" id="pOld" hidden={!old}>{old ? fmt(old) : ''}</span></div>
 <div class="trf" style="font-size:17px;margin-top:2px"><span id="pTrf" style="font-weight:800">{fmt(trf(price))}</span> <span>con Transferencia</span></div>
-<div style="font-size:13.5px;margin-top:6px"><b>6 cuotas sin interés</b> de <span id="pCuo">{fmt(cuota(price))}</span></div>
+<div class="sinimp" style="margin-top:4px">Precio sin impuestos nacionales: <span id="pSin">{fmt(sinImp(price))}</span>{liters && <> · Precio por litro: <span id="pLt">{fmt(price / liters)}</span></>}</div>
+<div style="font-size:13.5px;margin-top:6px"><b>6 cuotas sin interés</b> de <span id="pCuo">{fmt(cuota(price))}</span> <span class="sinimp">· CFT 0,00% · TNA 0,00% · Precio contado {fmt(price)}</span></div>
 <div style="font-size:13px;color:var(--gold-d);font-weight:700;margin-top:2px">10% de descuento pagando con Transferencia</div>
 <details style="padding:8px 0;border:0"><summary style="font-size:13px;font-weight:600;justify-content:flex-start"><span style="text-decoration:underline">Ver medios de pago</span></summary><p style="font-size:13px">Visa, Mastercard y Amex en 6 cuotas sin interés · Mercado Pago · Transferencia bancaria con 10% OFF · Efectivo al retirar en planta.</p></details>
 </div>
@@ -88,14 +100,14 @@ const common = { 'data-id': p.id, 'data-name': p.name, 'data-variant': variant, 
 
 <div class="sticky-buy"><div style="flex:1;min-width:0"><div id="sbT" style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{variant}</div><b id="sbP" style="font-size:19px">{fmt(price * qty)}</b></div><button class="btn" id="sbBtn" data-add {...common}>Agregar</button></div>
 
-<script is:inline define:vars={{ init: { price, old, variant, qty } }}>
+<script is:inline define:vars={{ init: { price, old, variant, qty, liters } }}>
 (function(){
   const fm=(n)=>'$'+Math.round(n).toLocaleString('es-AR');
   const $=(id)=>document.getElementById(id);
   const P=window.PDP={...init,onQty:null,
     set(o){Object.assign(P,o);P.render();},
     render(){
-      $('pPrice').textContent=fm(P.price);$('pTrf').textContent=fm(P.price*0.9);$('pCuo').textContent=fm(P.price/6);
+      $('pPrice').textContent=fm(P.price);$('pSin').textContent=fm(P.price/1.21);if($('pLt')&&P.liters)$('pLt').textContent=fm(P.price/P.liters);$('pTrf').textContent=fm(P.price*0.9);$('pCuo').textContent=fm(P.price/6);
       const po=$('pOld');po.hidden=!P.old;po.textContent=P.old?fm(P.old):'';
       $('qv').textContent=P.qty;$('sbP').textContent=fm(P.price*P.qty);$('sbT').textContent=P.variant+(P.qty>1?' · x'+P.qty:'');
       ['addBtn','buyNow','sbBtn'].forEach((id)=>{const e=$(id);e.dataset.price=P.price;e.dataset.variant=P.variant;e.dataset.qty=P.qty;});
