@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+const steps = [['Pedido confirmado', '14/12 · 10:24'], ['Preparando en planta', '14/12 · 15:10'], ['Despachado', '15/12 · 09:02'], ['En camino', 'Llega mañana'], ['Entregado', '']];
+---
+<Base title="Rastrear mi pedido · El Bronx" description="Seguí el estado de tu pedido con tu número de orden y email." noindex>
+<div class="wrap" style="padding:40px 16px 64px;max-width:720px">
+<nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a> › <span>Rastrear pedido</span></nav>
+<h1 class="mid" style="font-size:clamp(30px,4.6vw,46px)">Rastrear mi pedido</h1>
+<p class="muted">Ingresá el número de pedido que te llegó por email.</p>
+<form id="tf" novalidate style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));align-items:end;margin-top:18px">
+<label class="f" style="margin:0">Número de pedido<input class="input" id="tn" required maxlength="8" placeholder="#1042"></label>
+<label class="f" style="margin:0">Email<input class="input" type="email" required maxlength="120" autocomplete="email"></label>
+<button class="btn">Buscar</button>
+</form>
+<p class="muted" style="font-size:12.5px">Demo: probá con cualquier número.</p>
+<div id="tr" hidden class="card" style="margin-top:20px;padding:24px">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b style="font-family:var(--head);font-size:20px">Pedido <span id="tnum"></span></b><span class="lbl" style="background:var(--navy)">En camino</span></div>
+<ol class="trk">{steps.map(([t, d], i) => <li class={i < 4 ? 'done' : ''}><b>{t}</b>{d && <span class="muted">{d}</span>}</li>)}</ol>
+<div class="muted" style="font-size:13px">Transporte: [Empresa de logística] · Código de seguimiento: [AR000000000]</div>
+</div>
+</div>
+<script is:inline>document.getElementById('tf').addEventListener('submit',(e)=>{e.preventDefault();const f=e.target;if(!f.checkValidity()){f.reportValidity();return;}const n=document.getElementById('tn').value.trim();document.getElementById('tnum').textContent=n.startsWith('#')?n:'#'+n;document.getElementById('tr').hidden=false;});</script>
+</Base>

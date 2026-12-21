@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { IMG } from '../data/products.js';
+---
+<Base title="Nosotros · El Bronx" description="Somos una fábrica argentina de productos de limpieza concentrados. Conocé nuestra planta y cómo trabajamos." current="/nosotros">
+<section class="hero">
+<div class="wrap hero-g">
+<div class="hero-t">
+<span class="pillk"><b>Desde [año]</b> Fábrica argentina</span>
+<h1 class="big">Hacemos limpieza<br><span class="hl">que rinde.</span></h1>
+<p class="lead">Somos una fábrica familiar de productos de limpieza. Formulamos, envasamos y despachamos desde nuestra planta en [localidad].</p>
+</div>
+<div class="hero-i"><img src={IMG.planta} alt="Nuestra planta de envasado" width="1600" height="900" fetchpriority="high"></div>
+</div>
+</section>
+<section class="s">
+<div class="wrap">
+<div class="shead"><div><p class="ey">Nuestra historia</p><h2 class="mid">De la planta<br>a tu casa.</h2></div><div><p class="lead">[Historia de la empresa: cómo empezó, quiénes la fundaron y por qué decidieron vender directo al público. Este texto lo completa el cliente.]</p></div></div>
+<div class="btiles">
+{[['Fórmulas propias', 'Desarrolladas y ajustadas en nuestro laboratorio.', IMG.medida], ['Control por lote', 'Cada partida se prueba antes de salir.', IMG.planta], ['Despacho propio', 'Preparamos y enviamos desde la planta.', IMG.mayorista]].map(([t, d, src]) => <div class="btile"><img src={src} alt="" width="800" height="600" loading="lazy"><div><b>{t}</b><span>{d}</span></div></div>)}
+</div>
+</div>
+</section>
+<section class="s dark">
+<div class="wrap split">
+<div><p class="ey">En números</p><h2 class="mid">Lo que hacemos<br><span class="hl">todos los días.</span></h2></div>
+<div class="stats">
+<div class="stat"><b>[X] L</b><span>producidos por mes</span></div>
+<div class="stat"><b>[X]+</b><span>clientes en todo el país</span></div>
+<div class="stat"><b>16</b><span>productos en catálogo</span></div>
+</div>
+</div>
+</section>
+<section class="s cream closer">
+<div class="wrap"><h2 class="mid">¿Querés conocer la planta?</h2><p class="lead">Coordiná una visita o pasá a retirar tu pedido.</p><a href="/contacto" class="btn" style="margin-top:24px">Contactanos</a></div>
+</section>
+</Base>

@@ -1,0 +1,40 @@
+---
+// Tarjeta de producto estilo Shopify (colecciones, búsqueda, recomendados).
+import { fmt } from '../data/products.js';
+import { sinImp } from '../data/site.js';
+const { p, eager = false } = Astro.props;
+const off = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
+const sizes = p.v.map((v) => v.label).join('|');
+const varies = new Set(p.v.map((v) => v.price)).size > 1;
+const d = p.v[p.def];
+---
+<article class="pc" data-id={p.id} data-type={p.type} data-sizes={sizes} data-price={p.price} data-stock={p.stock ? '1' : '0'} data-sold={p.sold} data-new={p.isNew} data-name={p.title} data-off={off}>
+<a class="pc-im" href={p.href} aria-label={p.title}>
+<img src={p.img} alt={p.title} width="500" height="500" loading={eager ? 'eager' : 'lazy'} decoding="async" class="a">
+{p.hover && <img src={p.hover} alt="" width="500" height="500" loading="lazy" decoding="async" class="b">}
+<span class="pc-bdg">
+{!p.stock && <span class="lbl" style="background:#5B6570">Agotado</span>}
+{p.stock && p.tag && <span class="lbl g">{p.tag}</span>}
+{p.stock && p.isNew === 1 && !p.tag && <span class="lbl n">Nuevo</span>}
+</span>
+{off > 0 && <span class={varies ? "pc-off t" : "pc-off"}>{varies ? 'Oferta' : `-${off}%`}</span>}
+</a>
+<div class="pc-bd">
+<span class="pc-ven">El Bronx · {p.type}</span>
+<a href={p.href} class="pc-nm">{p.title}{!p.multi && d.label && d.liters ? ` ${d.label}` : ''}</a>
+<span class="pc-cl">{p.claim}</span>
+{p.multi && <span class="pc-vs">{p.v.length > 1 ? p.v.map((v) => v.label).join(' · ') : ''}{p.opt2 ? `${p.v.length > 1 ? ' · ' : ''}${p.opt2[1].length} aromas` : ''}</span>}
+<div class="pc-pr">{varies && <span class="pc-from">Desde</span>}<span class={off > 0 && !varies ? 'now sale' : 'now'}>{fmt(varies ? p.from : p.price)}</span>{off > 0 && !varies && <s>{fmt(p.old)}</s>}</div>
+<div class="pc-tr"><b>{fmt((varies ? p.from : p.price) * 0.9)}</b> con transferencia</div>
+<div class="sinimp">Sin imp. nac.: {fmt(sinImp(varies ? p.from : p.price))}</div>
+<div class="pc-ac">
+{!p.stock ? <a class="pc-btn ghost" href={p.href}>Avisame cuando llegue</a>
+ : p.multi ? <button type="button" class="pc-btn" data-qv={p.id}>Elegí tu opción</button>
+ : <div class="pc-step" data-step data-key={`${p.id}|${d.label}`}>
+   <button type="button" data-dec aria-label={`Quitar una unidad de ${p.title}`}>−</button>
+   <output data-n aria-live="polite">0</output>
+   <button type="button" data-add data-silent data-id={p.id} data-name={p.title} data-variant={d.label} data-price={d.price} data-img={p.img} aria-label={`Agregar una unidad de ${p.title}`}>+</button>
+ </div>}
+</div>
+</div>
+</article>

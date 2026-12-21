@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import CollectionCard from '../components/CollectionCard.astro';
+import { CATALOG, COLLECTIONS } from '../data/catalog.js';
+const popular = ['detergente', 'grasa', 'suavizante', 'pisos', 'bidón 5 L', 'pack'];
+---
+<Base title="Buscar · El Bronx" description="Buscá productos de limpieza El Bronx." noindex>
+<div class="wrap" style="padding:28px 16px 48px">
+<nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a> › <span>Búsqueda</span></nav>
+<h1 class="mid" style="font-size:clamp(28px,4vw,42px)">Resultados de búsqueda</h1>
+<form id="sf" role="search" style="display:flex;gap:8px;max-width:640px;margin-top:18px">
+<label class="vh" for="sq">Buscar</label>
+<input id="sq" class="input" type="search" maxlength="60" placeholder="Buscá un producto" style="border-radius:99px;padding:0 18px">
+<label class="vh" for="sc">Colección</label>
+<select id="sc" class="input" style="width:auto;border-radius:99px"><option value="">Todo</option>{COLLECTIONS.filter((c) => c.slug !== 'todos').map((c) => <option value={c.slug}>{c.short}</option>)}</select>
+<button class="btn">Buscar</button>
+</form>
+<p id="sinfo" class="muted" aria-live="polite" style="margin:16px 0 20px"></p>
+<div class="pgrid2" id="sgrid">{CATALOG.map((p) => <CollectionCard p={p} />)}</div>
+<div class="empty" id="snone" hidden>
+<b style="font-family:var(--head);font-size:20px">No encontramos productos</b>
+<p class="muted">Revisá la ortografía o probá con otra palabra.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">{popular.map((w) => <button type="button" class="sw" data-pop={w}>{w}</button>)}</div>
+</div>
+</div>
+<script is:inline>
+(function(){
+  const $=(id)=>document.getElementById(id);const cards=[...$('sgrid').children];
+  const ps=new URLSearchParams(location.search);let q=ps.get('q'),c=ps.get('c')||'';
+  if(q==null){try{const s=JSON.parse(sessionStorage.getItem('tm_q')||'null');if(s){q=s.q;c=s.c||'';}}catch{}}
+  q=q||'';$('sq').value=q;$('sc').value=c;
+  function run(){const v=$('sq').value.trim(),col=$('sc').value;const ids=new Set(TMFind(v,col).map((p)=>p.id));let n=0;cards.forEach((k)=>{const ok=ids.has(k.dataset.id);k.hidden=!ok;if(ok)n++;});
+    $('sinfo').textContent=v?n+' resultado'+(n===1?'':'s')+' para «'+v+'»':'Mostrando todo el catálogo ('+n+' productos)';$('snone').hidden=n>0;}
+  $('sf').addEventListener('submit',(e)=>{e.preventDefault();try{sessionStorage.setItem('tm_q',JSON.stringify({q:$('sq').value.trim(),c:$('sc').value}));}catch{}run();});
+  $('sq').addEventListener('input',run);$('sc').addEventListener('change',run);
+  document.querySelectorAll('[data-pop]').forEach((b)=>b.addEventListener('click',()=>{$('sq').value=b.dataset.pop;run();}));
+  run();
+})();
+</script>
+</Base>

@@ -1,0 +1,110 @@
+---
+// Plantilla de colección (equivalente a collection.liquid): círculos de categorías, banner,
+// barra con filtros, orden y vista, grilla de productos y filtros laterales.
+import Base from '../../layouts/Base.astro';
+import CollectionCard from '../../components/CollectionCard.astro';
+import { COLLECTIONS, inCol } from '../../data/catalog.js';
+import { SITE } from '../../data/site.js';
+export function getStaticPaths() {
+  return COLLECTIONS.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const items = [...inCol(c.slug)].sort((a, b) => a.sold - b.sold);
+const types = [...new Set(items.map((p) => p.type))].map((t) => [t, items.filter((p) => p.type === t).length]);
+const sizes = [...new Set(items.flatMap((p) => p.v.map((v) => v.label)))].filter((s) => /\d/.test(s) && !/producto|bidones/.test(s));
+const maxP = Math.max(...items.map((p) => Math.max(...p.v.map((v) => v.price))));
+const inStock = items.filter((p) => p.stock).length;
+const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: c.title, description: c.desc, url: `${SITE}/colecciones/${c.slug}`,
+  mainEntity: { '@type': 'ItemList', itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + p.href, name: p.title })) } };
+---
+<Base title={`${c.title} · El Bronx`} description={c.desc} current={`/colecciones/${c.slug}`} jsonld={[ld]}>
+<div class="wrap">
+<nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a> › {c.slug !== 'todos' && <><a href="/colecciones/todos">Todos los productos</a> › </>}<span>{c.title}</span></nav>
+<div class="ccirc" aria-label="Colecciones">
+{COLLECTIONS.map((x) => <a href={`/colecciones/${x.slug}`} aria-current={x.slug === c.slug ? 'page' : undefined}><span class="c"><img src={x.img} alt="" width="76" height="76" loading="lazy"></span>{x.short}</a>)}
+</div>
+<header class="cban">
+<h1>{c.title}</h1>
+<p>{c.desc}</p>
+<img src={c.img} alt="" width="260" height="200">
+</header>
+
+<div class="ctool" id="ctool">
+<button class="fbtn" id="fOpen" aria-controls="fpanel" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Filtrar <b id="fN" hidden>0</b></button>
+<span class="cnt" id="cnt" aria-live="polite">{items.length} productos</span>
+<span class="sp"></span>
+<label for="sort"><span>Ordenar por</span>
+<select id="sort">
+<option value="sold">Más vendidos</option>
+<option value="feat">Destacados</option>
+<option value="az">Alfabéticamente, A-Z</option>
+<option value="za">Alfabéticamente, Z-A</option>
+<option value="pa">Precio, menor a mayor</option>
+<option value="pd">Precio, mayor a menor</option>
+<option value="new">Más nuevos</option>
+</select></label>
+<span class="vlab" style="font-size:13.5px;font-weight:700">Ver como:</span>
+<button class="vbtn" data-view="grid" aria-pressed="true" aria-label="Vista en grilla"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></button>
+<button class="vbtn" data-view="list" aria-pressed="false" aria-label="Vista en lista"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg></button>
+</div>
+<div class="chips" id="chips" hidden></div>
+
+<div class="clay">
+<div class="fov" id="fov"></div>
+<aside class="fpanel" id="fpanel" aria-label="Filtros">
+<div class="fhead"><b style="font-family:var(--head);font-size:20px">Filtrar</b><button class="ibtn" id="fClose" aria-label="Cerrar filtros">✕</button></div>
+<h3>Filtrar por</h3>
+<details open><summary>Disponibilidad</summary><div class="fl">
+<label class="fck"><input type="checkbox" data-f="stock" value="1"> En stock <em>({inStock})</em></label>
+<label class="fck"><input type="checkbox" data-f="stock" value="0"> Agotado <em>({items.length - inStock})</em></label>
+</div></details>
+<details open><summary>Tipo de producto</summary><div class="fl">
+{types.map(([t, n]) => <label class="fck"><input type="checkbox" data-f="type" value={t}> {t} <em>({n})</em></label>)}
+</div></details>
+{sizes.length > 0 && <details open><summary>Tamaño</summary><div class="szs">{sizes.map((s) => <button type="button" class="sw" data-size={s} aria-pressed="false">{s}</button>)}</div></details>}
+<details open><summary>Precio</summary>
+<div class="muted" style="font-size:12.5px;padding-top:10px">El precio más alto es ${maxP.toLocaleString('es-AR')}</div>
+<div class="rng"><span>$</span><label class="vh" for="pmin">Desde</label><input id="pmin" type="number" inputmode="numeric" min="0" placeholder="Desde"><span>–</span><label class="vh" for="pmax">Hasta</label><input id="pmax" type="number" inputmode="numeric" min="0" placeholder="Hasta"></div>
+</details>
+<details><summary>Ofertas</summary><div class="fl"><label class="fck"><input type="checkbox" id="fOff"> Solo productos con descuento</label></div></details>
+<button class="btn block fdone" id="fDone" style="margin-top:16px">Ver <span id="fDoneN">{items.length}</span> productos</button>
+</aside>
+
+<div>
+<div class="pgrid2" id="grid">{items.map((p, i) => <CollectionCard p={p} eager={i < 4} />)}</div>
+<div class="empty" id="empty" hidden><b style="font-family:var(--head);font-size:20px">No hay productos con esos filtros</b><p class="muted">Probá quitar alguno o <button class="lnk" id="clr2" style="background:none;border:0;cursor:pointer">limpiá todos los filtros</button>.</p></div>
+<div class="pager" aria-label="Páginas"><span class="on">1</span></div>
+</div>
+</div>
+</div>
+
+<script is:inline>
+(function(){
+  const $=(id)=>document.getElementById(id);
+  const grid=$('grid'),cards=[...grid.children],panel=$('fpanel'),ov=$('fov');
+  const st={stock:new Set(),type:new Set(),size:new Set(),min:null,max:null,off:false};
+  const fm=(n)=>'$'+Math.round(n).toLocaleString('es-AR');
+  function apply(){
+    st.min=parseFloat($('pmin').value)||null;st.max=parseFloat($('pmax').value)||null;st.off=$('fOff').checked;
+    let n=0;cards.forEach((c)=>{const d=c.dataset,price=+d.price;const ok=(!st.stock.size||st.stock.has(d.stock))&&(!st.type.size||st.type.has(d.type))&&(!st.size.size||d.sizes.split('|').some((s)=>st.size.has(s)))&&(st.min==null||price>=st.min)&&(st.max==null||price<=st.max)&&(!st.off||+d.off>0);c.hidden=!ok;if(ok)n++;});
+    $('cnt').textContent=n+' producto'+(n===1?'':'s');$('fDoneN').textContent=n;$('empty').hidden=n>0;
+    const act=[...[...st.stock].map((v)=>['stock',v,v==='1'?'En stock':'Agotado']),...[...st.type].map((v)=>['type',v,v]),...[...st.size].map((v)=>['size',v,v])];
+    if(st.min!=null||st.max!=null)act.push(['price','',(st.min!=null?fm(st.min):'$0')+' – '+(st.max!=null?fm(st.max):'máx.')]);
+    if(st.off)act.push(['off','','Con descuento']);
+    const ch=$('chips');ch.replaceChildren();ch.hidden=!act.length;$('fN').hidden=!act.length;$('fN').textContent=act.length;
+    act.forEach(([k,v,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l+' ✕';b.setAttribute('aria-label','Quitar filtro '+l);b.addEventListener('click',()=>{if(k==='price'){$('pmin').value='';$('pmax').value='';}else if(k==='off'){$('fOff').checked=false;}else{st[k].delete(v);const i=document.querySelector(k==='size'?'[data-size="'+CSS.escape(v)+'"]':'[data-f="'+k+'"][value="'+CSS.escape(v)+'"]');if(i){if(k==='size')i.setAttribute('aria-pressed','false');else i.checked=false;}}apply();});ch.append(b);});
+    if(act.length){const c=document.createElement('button');c.type='button';c.className='clr';c.textContent='Quitar todo';c.addEventListener('click',clear);ch.append(c);}
+  }
+  function clear(){st.stock.clear();st.type.clear();st.size.clear();document.querySelectorAll('[data-f]').forEach((i)=>i.checked=false);document.querySelectorAll('[data-size]').forEach((b)=>b.setAttribute('aria-pressed','false'));$('pmin').value='';$('pmax').value='';$('fOff').checked=false;apply();}
+  document.querySelectorAll('[data-f]').forEach((i)=>i.addEventListener('change',()=>{const s=st[i.dataset.f];i.checked?s.add(i.value):s.delete(i.value);apply();}));
+  document.querySelectorAll('[data-size]').forEach((b)=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));on?st.size.add(b.dataset.size):st.size.delete(b.dataset.size);apply();}));
+  ['pmin','pmax'].forEach((id)=>$(id).addEventListener('input',apply));$('fOff').addEventListener('change',apply);$('clr2').addEventListener('click',clear);
+  const sorters={sold:(a,b)=>a.dataset.sold-b.dataset.sold,feat:(a,b)=>(b.dataset.off-a.dataset.off)||(a.dataset.sold-b.dataset.sold),az:(a,b)=>a.dataset.name.localeCompare(b.dataset.name,'es'),za:(a,b)=>b.dataset.name.localeCompare(a.dataset.name,'es'),pa:(a,b)=>a.dataset.price-b.dataset.price,pd:(a,b)=>b.dataset.price-a.dataset.price,new:(a,b)=>(b.dataset.new-a.dataset.new)||(a.dataset.sold-b.dataset.sold)};
+  $('sort').addEventListener('change',(e)=>{cards.sort(sorters[e.target.value]).forEach((c)=>grid.append(c));});
+  document.querySelectorAll('[data-view]').forEach((b)=>b.addEventListener('click',()=>{document.querySelectorAll('[data-view]').forEach((x)=>x.setAttribute('aria-pressed',String(x===b)));grid.classList.toggle('list',b.dataset.view==='list');}));
+  const open=(o)=>{panel.classList.toggle('open',o);ov.classList.toggle('open',o);$('fOpen').setAttribute('aria-expanded',String(o));document.documentElement.classList.toggle('cd-lock',o);if(o)setTimeout(()=>$('fClose').focus(),50);};
+  $('fOpen').addEventListener('click',()=>open(true));$('fClose').addEventListener('click',()=>open(false));$('fDone').addEventListener('click',()=>open(false));ov.addEventListener('click',()=>open(false));
+  document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&panel.classList.contains('open'))open(false);});
+})();
+</script>
+</Base>

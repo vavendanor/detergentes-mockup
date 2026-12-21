@@ -1,6 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProductCard from '../components/ProductCard.astro';
+import CollectionCard from '../components/CollectionCard.astro';
+import { CATALOG, COLLECTIONS, inCol } from '../data/catalog.js';
+const top = [...CATALOG].sort((a, b) => a.sold - b.sold).slice(0, 8);
+const offers = inCol('ofertas').filter((p) => p.cols[0] !== 'packs').slice(0, 4);
+const packs = inCol('packs');
 import { products, combos, fmt, IMG } from '../data/products.js';
 import { BIZ } from '../data/site.js';
 const cats = [['Detergentes', '/productos/ropa'], ['Lavavajillas', '/productos/vajilla'], ['Suavizantes', '/productos/suavizante'], ['Desengrasantes', '/productos/multiuso'], ['Combos', '#combos'], ['Bidones 5 L', '/empresas'], ['Mayoristas', '/empresas'], ['A medida', '/empresas#medida']];
@@ -41,9 +45,12 @@ const needs = [
   { e:'👕', t:'Ropa más limpia', id:'ropa', x:'Detergente concentrado: hasta 60 lavados por bidón de 3 L.' },
   { e:'🍳', t:'Grasa de la cocina', id:'multiuso', x:'Desengrasante con gatillo para hornallas, campanas y azulejos.' },
   { e:'🍽️', t:'Platos y ollas', id:'vajilla', x:'Lavavajillas que rinde x3: con una gota alcanza.' },
-  { e:'🌸', t:'Perfume en la ropa', id:'suavizante', x:'Suavizante con 3 aromas que duran días.' }
+  { e:'🌸', t:'Perfume en la ropa', id:'suavizante', x:'Suavizante con 3 aromas que duran días.' },
+  { e:'🚿', t:'Baño y sarro', id:'antisarro', x:'Saca sarro y restos de jabón en un solo paso.' },
+  { e:'🧹', t:'Pisos perfumados', id:'limpiapisos', x:'Limpiapisos concentrado: la botella de 2 L rinde 40 baldes.' },
+  { e:'🔥', t:'Horno y parrilla', id:'limpiahornos', x:'Espuma que afloja la grasa quemada sin rasquetear.' }
 ];
-const pickData = Object.fromEntries(products.map((p) => [p.id, { n: p.name, h: p.href, i: p.img, p: fmt(p.price), t: fmt(p.price * 0.9), v: p.variant, pr: p.price, c: p.color }]));
+const pickData = Object.fromEntries(CATALOG.map((p) => [p.id, { n: p.title + (p.v.length > 1 || p.opt2 ? '' : ' ' + p.v[p.def].label), h: p.href, i: p.img, p: fmt(p.price), t: fmt(p.price * 0.9), v: p.v[p.def].label + (p.opt2 ? ' · ' + p.opt2[1][0] : ''), pr: p.price, c: '#101820' }]));
 ---
 <Base jsonld={[faqLd, listLd]}>
 
@@ -64,6 +71,10 @@ const pickData = Object.fromEntries(products.map((p) => [p.id, { n: p.name, h: p
 </div>
 </section>
 
+<section class="wrap" aria-label="Comprá por categoría" style="padding-top:8px">
+<div class="ccirc">{COLLECTIONS.map((x) => <a href={`/colecciones/${x.slug}`}><span class="c"><img src={x.img} alt="" width="76" height="76" loading="lazy"></span>{x.short}</a>)}</div>
+</section>
+
 <section id="necesidad" class="s cream">
 <div class="wrap center">
 <p class="ey">Tu producto en 10 segundos</p>
@@ -81,9 +92,20 @@ const pickData = Object.fromEntries(products.map((p) => [p.id, { n: p.name, h: p
 <div class="wrap">
 <div class="shead">
 <div><p class="ey">Los más vendidos</p><h2 class="mid">Los favoritos<br>de la fábrica.</h2></div>
-<div><p class="lead">Cuatro productos, fórmulas concentradas y el precio sin intermediarios. Elegí el tuyo y sumalo al carrito.</p></div>
+<div><p class="lead">Fórmulas concentradas y el precio sin intermediarios. Elegí el tuyo y sumalo al carrito.</p><a href="/colecciones/todos" class="lnk">Ver catálogo completo →</a></div>
 </div>
-<div class="rail">{products.map((p) => <ProductCard p={p} />)}</div>
+<div class="pgrid2">{top.map((p) => <CollectionCard p={p} />)}</div>
+<div style="text-align:center;margin-top:28px"><a href="/colecciones/todos" class="btn">Ver todos los productos</a></div>
+</div>
+</section>
+
+<section class="s">
+<div class="wrap">
+<div class="shead">
+<div><p class="ey" style="color:#C0392B">Ofertas</p><h2 class="mid">Precios rebajados<br>esta semana.</h2></div>
+<div><p class="lead">Descuentos de fábrica por tiempo limitado o hasta agotar stock.</p><a href="/colecciones/ofertas" class="lnk">Ver todas las ofertas →</a></div>
+</div>
+<div class="pgrid2">{offers.map((p) => <CollectionCard p={p} />)}</div>
 </div>
 </section>
 
@@ -123,9 +145,8 @@ const pickData = Object.fromEntries(products.map((p) => [p.id, { n: p.name, h: p
 <div style="font-size:10px;color:var(--muted);margin-top:16px">Vigencia: [DD/MM al DD/MM/AAAA] · Stock: [X] unidades · PARA MÁS INFORMACIÓN O LIMITACIONES APLICABLES CONSULTE EN {BIZ.domain}/legales/promociones</div>
 </div>
 </div>
-<div class="mini">
-<a href="/productos/suavizante"><img src={IMG.rutina} alt="" width="96" height="96" loading="lazy"><div><b>Rutina Lavado</b><span class="muted" style="font-size:13.5px">Detergente + suavizante · {fmt(combos[1].price)} <s>{fmt(combos[1].old)}</s></span></div><span class="ar" aria-hidden="true">→</span></a>
-<a href="/empresas"><img src={IMG.mayorista} alt="" width="96" height="96" loading="lazy"><div><b>Bidones de 5 y 20 L</b><span class="muted" style="font-size:13.5px">Precio por volumen para negocios</span></div><span class="ar" aria-hidden="true">→</span></a>
+<h3 class="h2" style="font-size:22px;margin:40px 0 16px">Más packs para ahorrar</h3>
+<div class="pgrid2">{packs.filter((p) => p.id !== 'combo').map((p) => <CollectionCard p={p} />)}<a href="/colecciones/packs" class="btile" style="min-height:0"><img src={IMG.mayorista} alt="" width="800" height="600" loading="lazy"><span class="ar" aria-hidden="true">→</span><div><b>Ver todos los packs</b><span>y el formato mayorista</span></div></a></div>
 </div>
 </div>
 </section>

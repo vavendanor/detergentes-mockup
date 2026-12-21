@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { BIZ } from '../data/site.js';
+const ld = { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contacto El Bronx' };
+---
+<Base title="Contacto · El Bronx" description="Escribinos por WhatsApp, email o formulario. Atención de lunes a viernes de 9 a 17 h." current="/contacto" jsonld={[ld]}>
+<section class="s cream" style="padding-bottom:48px">
+<div class="wrap">
+<nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a> › <span>Contacto</span></nav>
+<p class="ey">Estamos para ayudarte</p>
+<h1 class="big" style="font-size:clamp(36px,6vw,64px)">Hablemos.</h1>
+<p class="lead">Respondemos en menos de 24 h hábiles. Para pedidos mayoristas, usá el formulario de <a href="/empresas#q" style="text-decoration:underline">empresas</a>.</p>
+</div>
+</section>
+<section class="s" style="padding-top:48px">
+<div class="wrap split" style="align-items:start">
+<div style="display:grid;gap:12px">
+{[['WhatsApp', BIZ.whatsapp, 'La forma más rápida. Te responde alguien de la fábrica.'], ['Email', BIZ.emailConsumer, 'Consultas, reclamos y facturación.'], ['Teléfono', BIZ.phone, BIZ.hours], ['Retiro en planta', BIZ.address, 'Lunes a viernes de 9 a 17 h, sin cargo.']].map(([t, v, d]) => <div class="card" style="padding:20px"><div class="ey" style="margin-bottom:6px">{t}</div><b style="font-size:17px">{v}</b><div class="muted" style="font-size:13.5px;margin-top:4px">{d}</div></div>)}
+<div class="muted" style="font-size:12.5px">{BIZ.claimsArea} · Libro de quejas disponible en planta · Defensa del Consumidor: <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" style="text-decoration:underline">formulario de reclamo</a>.</div>
+</div>
+<form id="cf" novalidate class="card" style="padding:28px;border-radius:var(--r)">
+<h2 class="h2" style="font-size:24px;margin-bottom:16px">Envianos un mensaje</h2>
+<div class="grid2"><label class="f">Nombre<input class="input" required maxlength="60" autocomplete="name"></label><label class="f">Teléfono<input class="input" type="tel" maxlength="20" autocomplete="tel"></label></div>
+<label class="f">Email<input class="input" type="email" required maxlength="120" autocomplete="email"></label>
+<label class="f">Motivo<select class="input"><option>Consulta sobre un producto</option><option>Estado de mi pedido</option><option>Cambios y devoluciones</option><option>Compras mayoristas</option><option>Otro</option></select></label>
+<label class="f">Número de pedido (opcional)<input class="input" maxlength="12" placeholder="#1042"></label>
+<label class="f">Mensaje<textarea class="input" required rows="4" maxlength="1000" style="height:auto;padding:12px"></textarea></label>
+<input type="text" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<label style="display:flex;gap:8px;font-size:12.5px;margin-bottom:14px"><input type="checkbox" required id="cpv"> <span>Acepto la <a href="/legales/privacidad" style="text-decoration:underline">Política de Privacidad</a>.</span></label>
+<button class="btn block">Enviar mensaje</button>
+<div id="cOk" hidden role="status" style="margin-top:10px;font-weight:700;color:var(--navy)">¡Gracias! Te respondemos en menos de 24 h hábiles (demo).</div>
+</form>
+</div>
+</section>
+<script is:inline>document.getElementById('cf').addEventListener('submit',(e)=>{e.preventDefault();const f=e.target;if(f.empresa_web.value)return;if(!f.checkValidity()){f.reportValidity();return;}document.getElementById('cOk').hidden=false;f.reset();});</script>
+</Base>

@@ -2,25 +2,31 @@
 // Plantilla de ficha de producto (estructura tipo catálogo). Cada producto inyecta
 // su selector propio (slot "options") y sus secciones exclusivas (slot por defecto).
 import Bottle from './Bottle.astro';
-import ProductCard from './ProductCard.astro';
+import CollectionCard from './CollectionCard.astro';
+import { CATALOG, COLLECTIONS } from '../data/catalog.js';
 import { products, fmt, trf, cuota, LOGO } from '../data/products.js';
 import { SITE, BIZ, sinImp } from '../data/site.js';
 const { p, liters = p.liters, price = p.price, old = p.old, variant = p.variant, badge = p.tag, intro = '', descr = [], thumbs = ['Frente', 'Dorso', 'En uso', '▶ Video'], qty = 1 } = Astro.props;
-const others = products.filter((x) => x.id !== p.id);
+const me = CATALOG.find((x) => x.id === p.id);
+const mainCol = COLLECTIONS.find((c) => c.slug === (me ? me.cols.find((k) => k !== 'ofertas') || me.cols[0] : 'todos')) || COLLECTIONS[0];
+const related = CATALOG.filter((x) => x.id !== p.id && x.stock && me && x.cols.some((k) => me.cols.includes(k) && k !== 'ofertas')).slice(0, 4);
+const fill = CATALOG.filter((x) => x.id !== p.id && x.stock && !related.includes(x)).sort((a, b) => a.sold - b.sold);
+while (related.length < 4) related.push(fill.shift());
+const fbt = related.filter((x) => !x.multi).slice(0, 2);
 const url = SITE + p.href;
 const productLd = { '@context':'https://schema.org','@type':'Product', name:p.name, sku:p.sku, image:[SITE + (p.img || '/og.jpg')], description:intro || p.claim,
   brand:{ '@type':'Brand', name:BIZ.brand }, manufacturer:{ '@id':SITE + '/#org' }, category:p.cat,
   offers:{ '@type':'Offer', url, priceCurrency:'ARS', price:String(price), availability:'https://schema.org/InStock', itemCondition:'https://schema.org/NewCondition', seller:{ '@id':SITE + '/#org' },
     shippingDetails:{ '@type':'OfferShippingDetails', shippingDestination:{ '@type':'DefinedRegion', addressCountry:'AR' }, shippingRate:{ '@type':'MonetaryAmount', value:'4500', currency:'ARS' } },
     hasMerchantReturnPolicy:{ '@type':'MerchantReturnPolicy', applicableCountry:'AR', returnPolicyCategory:'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays:10, returnFees:'https://schema.org/FreeReturn' } } };
-const crumbLd = { '@context':'https://schema.org','@type':'BreadcrumbList', itemListElement:[{ '@type':'ListItem', position:1, name:'Inicio', item:SITE + '/' },{ '@type':'ListItem', position:2, name:p.cat, item:SITE + '/#productos' },{ '@type':'ListItem', position:3, name:p.name, item:url }] };
+const crumbLd = { '@context':'https://schema.org','@type':'BreadcrumbList', itemListElement:[{ '@type':'ListItem', position:1, name:'Inicio', item:SITE + '/' },{ '@type':'ListItem', position:2, name:p.cat, item:SITE + '/colecciones/' + (me ? me.cols[0] : 'todos') },{ '@type':'ListItem', position:3, name:p.name, item:url }] };
 
 const common = { 'data-img': p.img || '', 'data-id': p.id, 'data-name': p.name, 'data-variant': variant, 'data-price': price, 'data-qty': qty, 'data-color': p.color };
 ---
 <script type="application/ld+json" set:html={JSON.stringify(productLd)} />
 <script type="application/ld+json" set:html={JSON.stringify(crumbLd)} />
 <div class="wrap">
-<nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/#productos">{p.cat}</a> › <span>{p.name}</span></nav>
+<nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a> › <a href={`/colecciones/${mainCol.slug}`}>{mainCol.title}</a> › <span>{p.name}</span></nav>
 <section class="pd-top">
 <div class="gal">
 <div class="thumbs" role="group" aria-label="Imágenes">
@@ -95,9 +101,18 @@ const common = { 'data-img': p.img || '', 'data-id': p.id, 'data-name': p.name, 
 
 <slot />
 
+{fbt.length === 2 && me && me.stock && <section class="wrap sec" style="max-width:980px">
+<p class="eb">Comprá junto y ahorrá 10%</p>
+<h2 class="h2">Se suele llevar con</h2>
+<div class="fbt" id="fbt">
+{[me, ...fbt].map((x, i) => <label class="fbt-i"><input type="checkbox" checked data-fbt data-id={x.id} data-name={x.title} data-variant={i === 0 ? '' : x.v[x.def].label} data-price={x.v[x.def].price} data-img={x.v[x.def].img} disabled={i === 0}><img src={x.img} alt="" width="120" height="120" loading="lazy"><span><b>{i === 0 ? 'Este producto' : x.title}</b><span class="muted">{i === 0 ? x.title : x.v[x.def].label} · {fmt(x.v[x.def].price)}</span></span></label>)}
+<div class="fbt-t"><span class="muted" style="font-size:13px">Total con 10% OFF</span><b id="fbtT" style="font-family:var(--head);font-size:26px"></b><s id="fbtO" class="muted"></s><button class="btn" id="fbtB" type="button">Agregar seleccionados</button></div>
+</div>
+</section>}
+
 <section class="wrap sec">
-<h2 class="sec-title">Productos similares</h2>
-<div class="pgrid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))">{others.map((o) => <ProductCard p={o} />)}</div>
+<div style="display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px"><div><p class="eb">También te puede gustar</p><h2 class="h2">Productos recomendados</h2></div><a class="lnk" href={`/colecciones/${mainCol.slug}`}>Ver colección →</a></div>
+<div class="pgrid2">{related.map((o) => <CollectionCard p={o} />)}</div>
 </section>
 
 <div class="sticky-buy"><div style="flex:1;min-width:0"><div id="sbT" style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{variant}</div><b id="sbP" style="font-size:19px">{fmt(price * qty)}</b></div><button class="btn" id="sbBtn" data-add {...common}>Agregar</button></div>
@@ -122,6 +137,11 @@ const common = { 'data-img': p.img || '', 'data-id': p.id, 'data-name': p.name, 
     const i=+b.dataset.thumb,src=b.dataset.src;$('gArt').hidden=i!==0;$('gUse').hidden=!src;if(src)$('gUse').src=src;$('gAlt').hidden=i===0||!!src;$('gAlt').textContent='['+b.getAttribute('aria-label')+' del producto]';$('gCount').textContent=(i+1)+' / '+th.length;}));
   const tb=document.querySelectorAll('[data-tab]');
   tb.forEach((b)=>b.addEventListener('click',()=>{tb.forEach((x)=>x.setAttribute('aria-selected','false'));b.setAttribute('aria-selected','true');document.querySelectorAll('[data-panel]').forEach((p)=>p.hidden=p.dataset.panel!==b.dataset.tab);}));
+  const fb=document.getElementById('fbt');
+  if(fb){const boxes=[...fb.querySelectorAll('[data-fbt]')];const calc=()=>{const sel=boxes.filter((b)=>b.checked);const raw=sel.reduce((s,b,i)=>s+(i===0&&b===boxes[0]?P.price:+b.dataset.price),0);$('fbtT').textContent=fm(raw*0.9);$('fbtO').textContent=fm(raw);return sel;};
+    boxes.forEach((b)=>b.addEventListener('change',calc));calc();
+    $('fbtB').addEventListener('click',()=>{calc().forEach((b,i)=>{const first=b===boxes[0];TMCart.add({id:b.dataset.id,name:b.dataset.name+(first?'':' (combo -10%)'),variant:first?P.variant:b.dataset.variant,price:Math.round((first?P.price:+b.dataset.price)*0.9),qty:1,img:b.dataset.img});});TMCart.open();});
+    const r0=P.render;P.render=function(){r0.apply(P,arguments);calc();};}
   $('cpF').addEventListener('submit',(e)=>{e.preventDefault();const v=$('cp').value.trim();const r=$('cpR');r.hidden=false;r.innerHTML='';
     const add=(a,b)=>{const d=document.createElement('div');d.style.cssText='display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px';const s1=document.createElement('span');s1.textContent=a;const s2=document.createElement('b');s2.textContent=b;d.append(s1,s2);r.append(d);};
     if(!/^\d{4}$/.test(v)){add('Ingresá un código postal de 4 números','');return;}

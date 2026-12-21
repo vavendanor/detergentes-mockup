@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+const groups = [
+  ['Pedidos y envíos', [['¿Cuánto tarda en llegar mi pedido?', 'Despachamos en 24 a 72 h hábiles. En el carrito ves el plazo exacto con tu código postal.'], ['¿Cuánto cuesta el envío?', 'Es gratis superando $40.000. Si no, el costo se calcula según tu código postal (desde $4.500).'], ['¿Puedo retirar en la fábrica?', 'Sí, elegí "Retiro en planta" al finalizar la compra. Es gratis.'], ['¿Cómo sigo mi pedido?', 'Desde "Rastrear mi pedido" con tu número de orden y email, o desde tu cuenta.']]],
+  ['Pagos', [['¿Qué medios de pago aceptan?', 'Tarjetas de crédito y débito, Mercado Pago y transferencia bancaria.'], ['¿Hay cuotas sin interés?', 'Sí, 6 cuotas sin interés con todas las tarjetas de crédito.'], ['¿Cómo funciona el descuento por transferencia?', 'Al elegir transferencia se aplica automáticamente un 10% OFF sobre el total.']]],
+  ['Productos', [['¿Son productos concentrados?', 'Sí. Cada etiqueta indica la dosis recomendada para que rinda al máximo.'], ['¿Están registrados?', 'Sí, son productos domisanitarios inscriptos ante ANMAT (RNPE/RNPUD en cada ficha).'], ['¿Qué pasa si un producto está agotado?', 'Dejá tu email en la ficha y te avisamos apenas vuelva a entrar.']]],
+  ['Cambios y devoluciones', [['¿Puedo arrepentirme de la compra?', 'Sí, tenés 10 días corridos desde la entrega. Usá el Botón de arrepentimiento, sin registrarte.'], ['¿Qué hago si llegó algo dañado?', 'Escribinos por WhatsApp con una foto dentro de las 48 h y lo reponemos sin costo.']]],
+  ['Empresas', [['¿Venden por mayor?', 'Sí, tenemos lista mayorista en bidones de 5 y 20 L y pallets. Factura A y B.'], ['¿Fabrican con mi marca?', 'Sí, desarrollamos fórmula, aroma y etiqueta. Pedí tu cotización en la sección Empresas.']]]
+];
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: groups.flatMap(([, qs]) => qs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))) };
+---
+<Base title="Preguntas frecuentes · El Bronx" description="Envíos, pagos, cuotas, devoluciones y compras mayoristas: todas las respuestas." current="/preguntas-frecuentes" jsonld={[ld]}>
+<section class="s cream" style="padding-bottom:40px"><div class="wrap">
+<nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a> › <span>Preguntas frecuentes</span></nav>
+<p class="ey">Centro de ayuda</p><h1 class="big" style="font-size:clamp(36px,6vw,64px)">Preguntas<br>frecuentes.</h1>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:22px">{groups.map(([g], i) => <a class="sw" style="display:inline-flex;align-items:center" href={`#g${i}`}>{g}</a>)}</div>
+</div></section>
+<section class="s" style="padding-top:40px"><div class="wrap" style="max-width:860px">
+{groups.map(([g, qs], i) => <div id={`g${i}`} style="margin-bottom:36px;scroll-margin-top:140px"><h2 class="h2" style="font-size:22px">{g}</h2>{qs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>)}
+<div class="card" style="background:var(--stone);border:0;padding:24px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b style="font-family:var(--head);font-size:19px">¿No encontraste tu respuesta?</b><div class="muted" style="font-size:14px">Escribinos y te ayudamos.</div></div><a class="btn" href="/contacto">Contactanos</a></div>
+</div></section>
+</Base>

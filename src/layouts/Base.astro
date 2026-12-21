@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import { LOGO, products, fmt } from '../data/products.js';
+import { LOGO, fmt } from '../data/products.js';
+import { CATALOG, COLLECTIONS } from '../data/catalog.js';
 import { SITE, BIZ } from '../data/site.js';
 const {
   title = 'El Bronx · Productos de limpieza directo de fábrica',
@@ -19,7 +20,6 @@ const nav = [
   ['/empresas#medida', 'Fabricación a medida'],
   ['/blog', 'Blog']
 ];
-const main = [['/#productos','Productos'],['/#combos','Combos'],['/empresas','Empresas'],['/empresas#medida','Tu marca'],['/blog','Blog']];
 const org = {
   '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#org',
   name: BIZ.brand, legalName: BIZ.legalName, url: SITE, logo: LOGO, email: BIZ.email, telephone: BIZ.phone,
@@ -35,7 +35,18 @@ const ico = {
   bag: '<path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
 };
-const plist = products.map((p) => ({ n: p.name, h: p.href, k: (p.kw + ' ' + p.cat).toLowerCase(), p: fmt(p.price), c: p.color, i: p.img }));
+const CATJ = CATALOG.map((p) => ({ id: p.id, title: p.title, href: p.href, type: p.type, img: p.img, def: p.def, stock: p.stock, cols: p.cols, kw: (p.kw + ' ' + p.type + ' ' + p.claim).toLowerCase(), opt: p.opt, opt2: p.opt2 || null, v: p.v.map((v) => ({ label: v.label, price: v.price, old: v.old, img: v.img })) }));
+const col = (s) => COLLECTIONS.find((c) => c.slug === s);
+const menu = [
+  { h: '/colecciones/ofertas', t: 'Ofertas', c: 'hot' },
+  { h: '/colecciones/ropa', t: 'Ropa', sub: [['/productos/ropa', 'Detergente líquido', '/img/ropa.webp'], ['/productos/polvo', 'Jabón en polvo', '/img/polvo.webp'], ['/productos/quitamanchas', 'Quitamanchas', '/img/quitamanchas.webp'], ['/colecciones/suavizantes', 'Suavizantes', '/img/suavizante.webp'], ['/colecciones/ropa', 'Ver toda la colección']] },
+  { h: '/colecciones/cocina', t: 'Cocina', sub: [['/productos/vajilla', 'Lavavajillas', '/img/vajilla.webp'], ['/productos/multiuso', 'Desengrasante multiuso', '/img/multiuso.webp'], ['/productos/limpiahornos', 'Limpiahornos', '/img/limpiahornos.webp'], ['/productos/desengrasante-5l', 'Desengrasante profesional', '/img/desengrasante-5l.webp'], ['/colecciones/cocina', 'Ver toda la colección']] },
+  { h: '/colecciones/hogar', t: 'Hogar', sub: [['/productos/limpiapisos', 'Limpiapisos', '/img/limpiapisos.webp'], ['/productos/lavandina', 'Lavandina en gel', '/img/lavandina.webp'], ['/productos/limpiavidrios', 'Limpiavidrios', '/img/limpiavidrios.webp'], ['/productos/antisarro', 'Baño antisarro', '/img/antisarro.webp'], ['/colecciones/hogar', 'Ver toda la colección']] },
+  { h: '/colecciones/packs', t: 'Packs y ahorro', c: 'pk' },
+  { h: '/empresas', t: 'Mayorista' },
+  { h: '/colecciones/todos', t: 'Todos los productos' },
+  { h: '/blog', t: 'Blog' }
+];
 ---
 <!doctype html>
 <html lang="es-AR">
@@ -66,39 +77,46 @@ const plist = products.map((p) => ({ n: p.name, h: p.href, k: (p.kw + ' ' + p.ca
 {ld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 <script is:inline>document.documentElement.classList.add('js');</script>
 <script src="/cart.js" is:inline></script>
+<script src="/shop.js" is:inline></script>
+<script is:inline define:vars={{ CATJ }}>window.CAT=CATJ;</script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="topbar"><div class="wrap">
+<button class="tb-ar" id="tPrev" aria-label="Anuncio anterior">‹</button>
 <div class="msg" id="tmsg" aria-live="polite"><i></i><span>10% OFF pagando por transferencia</span></div>
+<button class="tb-ar" id="tNext" aria-label="Anuncio siguiente">›</button>
 <span class="lg"><a href="/arrepentimiento">BOTÓN DE ARREPENTIMIENTO</a><a href="/baja">BOTÓN DE BAJA DE SERVICIO</a></span>
 </div></div>
 <header class="hdr" id="hdr">
 <div class="wrap hdr-row">
-<div style="display:flex;gap:2px;align-items:center">
+<div class="h-l">
 <button class="ibtn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" set:html={ico.menu}></svg></button>
-<a href="/" class="brand" aria-label="El Bronx, inicio"><img src={LOGO} alt="El Bronx" width="71" height="40" fetchpriority="high"><small>Fábrica de productos de limpieza</small></a>
+<a href="/" class="brand" aria-label="El Bronx, inicio"><img src={LOGO} alt="El Bronx" width="71" height="40" fetchpriority="high"></a>
 </div>
-<nav class="hnav" aria-label="Principal">{main.map(([h, t]) => <a href={h} aria-current={current === h ? 'page' : undefined}>{t}</a>)}</nav>
-<div style="display:flex;gap:6px;justify-content:flex-end;align-items:center">
-<button class="ibtn" id="searchBtn" aria-label="Buscar productos" aria-expanded="false" aria-controls="search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" set:html={ico.search}></svg></button>
+<form class="hsearch" id="hs" action="/buscar" role="search">
+<label for="hsCat" class="vh">Categoría</label>
+<select id="hsCat" name="c"><option value="">Todo</option>{COLLECTIONS.filter((c) => c.slug !== 'todos').map((c) => <option value={c.slug}>{c.short}</option>)}</select>
+<label for="q" class="vh">Buscar productos</label>
+<input id="q" name="q" type="search" placeholder="¿Qué estás buscando?" autocomplete="off" maxlength="60" aria-controls="qres" aria-autocomplete="list">
+<button aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" set:html={ico.search}></svg></button>
+<div class="sdrop" id="sdrop" hidden><div id="qhint" class="muted" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">Lo más buscado</div><div id="qres" class="sres" role="listbox"></div><a id="qall" class="lnk" href="/buscar" style="margin-top:12px">Ver todos los resultados →</a></div>
+</form>
+<div class="h-r">
+<a class="ibtn" href="/cuenta/login" aria-label="Mi cuenta"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" set:html={ico.user}></svg></a>
 <a class="hcart" href="/carrito" data-open-cart aria-label="Abrir carrito"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ico.bag}></svg><span class="t">Carrito</span><span class="badge" data-cart-count hidden>0</span></a>
 </div>
 </div>
-<div class="searchbar" id="search" hidden role="search">
+<nav class="mnav" aria-label="Principal"><div class="wrap">
+<a href="/" class="mi" aria-label="Inicio" aria-current={current === '/' ? 'page' : undefined}><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg></a>
+{menu.map((m) => m.sub ? <div class="dd"><a href={m.h} class="mi" aria-haspopup="true" aria-current={current === m.h ? 'page' : undefined}>{m.t} <span aria-hidden="true">▾</span></a><div class="ddm">{m.sub.map(([h, t, img]) => <a href={h}>{img && <img src={img} alt="" width="40" height="40" loading="lazy">}<span>{t}</span></a>)}</div></div> : <a href={m.h} class={`mi ${m.c || ''}`} aria-current={current === m.h ? 'page' : undefined}>{m.t}</a>)}
+</div></nav>
+<nav id="menu" hidden aria-label="Menú">
 <div class="wrap">
-<label for="q" style="position:absolute;left:-9999px">Buscar productos</label>
-<input id="q" class="input" type="search" placeholder="¿Qué estás buscando? Ej. jabón para ropa, grasa, perfume…" autocomplete="off" maxlength="60">
-<div id="qhint" class="muted" style="font-size:12.5px;margin-top:8px">Lo más buscado</div>
-<div id="qres" class="sres" aria-live="polite"></div>
+{menu.map((m) => m.sub ? <details><summary>{m.t}</summary>{m.sub.map(([h, t]) => <a href={h} class="sub">{t}</a>)}</details> : <a href={m.h} class={m.c || ''}>{m.t}</a>)}
+<div class="mx">
+<a href="/cuenta/login">Mi cuenta</a><a href="/rastrear-pedido">Rastrear mi pedido</a><a href="/contacto">Contacto</a><a href="/preguntas-frecuentes">Ayuda</a><a href="/arrepentimiento">Botón de arrepentimiento</a>
 </div>
-</div>
-
-<nav id="menu" hidden aria-label="Menú" style="border-top:1px solid var(--line);background:#fff">
-<div class="wrap" style="display:flex;flex-direction:column;padding:8px 16px 16px;font-weight:700;font-size:16px">
-{nav.map(([h, t]) => <a href={h} style="padding:12px 0;border-bottom:1px solid var(--line)">{t}</a>)}
-<a href="/carrito" style="padding:12px 0;border-bottom:1px solid var(--line)">Mi carrito</a>
-<a href="/arrepentimiento" style="padding:12px 0">Botón de arrepentimiento</a>
 </div>
 </nav>
 </header>
@@ -114,9 +132,15 @@ const plist = products.map((p) => ({ n: p.name, h: p.href, k: (p.kw + ' ' + p.ca
 <div style="display:flex;flex-direction:column;gap:6px;font-size:13px"><span>{BIZ.claimsArea}</span><span>Tel. {BIZ.phone}</span><span>WhatsApp {BIZ.whatsapp}</span><span>{BIZ.emailConsumer}</span><span>{BIZ.hours}</span></div>
 </div>
 <div>
+<div style="color:#fff;font-weight:800;margin-bottom:10px">Tienda</div>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
+<a href="/colecciones/todos">Todos los productos</a><a href="/colecciones/ofertas">Ofertas</a><a href="/colecciones/packs">Packs y ahorro</a><a href="/empresas">Venta mayorista</a><a href="/nosotros">Nosotros</a><a href="/contacto">Contacto</a><a href="/cuenta/login">Mi cuenta</a><a href="/rastrear-pedido">Rastrear mi pedido</a><a href="/blog">Blog</a>
+</div>
+</div>
+<div>
 <div style="color:#fff;font-weight:800;margin-bottom:10px">Información</div>
 <div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
-<a href="/legales/terminos">Términos y Condiciones</a><a href="/legales/privacidad">Política de Privacidad</a><a href="/legales/cookies">Política de Cookies</a><a href="/legales/envios">Envíos, cambios y devoluciones</a><a href="/legales/promociones">Bases y condiciones de promociones</a><a href="/legales/contratos-de-adhesion">Contratos de adhesión - Ley N° 24.240 de Defensa del Consumidor</a><a href="/#faq">Preguntas frecuentes</a><button type="button" id="ckOpen" style="all:unset;cursor:pointer;text-decoration:underline">Configurar cookies</button>
+<a href="/legales/terminos">Términos y Condiciones</a><a href="/legales/privacidad">Política de Privacidad</a><a href="/legales/cookies">Política de Cookies</a><a href="/legales/envios">Envíos, cambios y devoluciones</a><a href="/legales/promociones">Bases y condiciones de promociones</a><a href="/legales/contratos-de-adhesion">Contratos de adhesión - Ley N° 24.240 de Defensa del Consumidor</a><a href="/preguntas-frecuentes">Preguntas frecuentes</a><button type="button" id="ckOpen" style="all:unset;cursor:pointer;text-decoration:underline">Configurar cookies</button>
 </div>
 </div>
 <form id="fnl" novalidate>
@@ -160,24 +184,23 @@ const plist = products.map((p) => ({ n: p.name, h: p.href, k: (p.kw + ' ' + p.ca
 </div>
 </div>
 
-<script is:inline define:vars={{ plist }}>
+<script is:inline>
 (function(){
   const $=(id)=>document.getElementById(id);
-  const tog=(btn,el,focus)=>{btn.addEventListener('click',()=>{const o=el.hidden;el.hidden=!o;btn.setAttribute('aria-expanded',String(o));if(o&&focus){focus.focus();search();}});};
-  tog($('menuBtn'),$('menu'));
-  const q=$('q'),r=$('qres'),hint=$('qhint');
-  tog($('searchBtn'),$('search'),q);
-  const norm=(s)=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  function card(p){const a=document.createElement('a');a.href=p.h;const t=document.createElement('span');t.className='st';if(p.i){const im=document.createElement('img');im.src=p.i;im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:9px';t.append(im);}else{const b=document.createElement('i');b.style.cssText='width:18px;height:28px;border-radius:5px;background:'+p.c;t.append(b);}
-    const tx=document.createElement('span');const n=document.createElement('b');n.style.cssText='display:block;font-size:13.5px;line-height:1.3';n.textContent=p.n;const pr=document.createElement('span');pr.style.cssText='font-size:13px;color:var(--muted)';pr.textContent=p.p;tx.append(n,pr);a.append(t,tx);return a;}
-  function search(){const v=norm(q.value.trim());r.replaceChildren();
-    if(!v){hint.textContent='Lo más buscado';plist.forEach((p)=>r.append(card(p)));return;}
-    const words=v.split(/\s+/);const hits=plist.filter((p)=>{const hay=norm(p.n+' '+p.k);return words.every((w)=>hay.includes(w));});
-    hint.textContent=hits.length?hits.length+' resultado'+(hits.length>1?'s':''):'Sin resultados para "'+q.value.trim()+'". Probá con "ropa", "grasa" o "perfume".';
-    hits.forEach((p)=>r.append(card(p)));}
-  q.addEventListener('input',search);
-  q.addEventListener('keydown',(e)=>{if(e.key==='Enter'){const a=r.querySelector('a');if(a)location.href=a.href;}if(e.key==='Escape'){$('search').hidden=true;$('searchBtn').setAttribute('aria-expanded','false');$('searchBtn').focus();}});
-
+  const mb=$('menuBtn'),mn=$('menu');mb.addEventListener('click',()=>{const o=mn.hidden;mn.hidden=!o;mb.setAttribute('aria-expanded',String(o));});
+  const fm=(n)=>'$'+Math.round(n).toLocaleString('es-AR');
+  // Búsqueda: ignora acentos, busca en nombre, tipo, palabras clave y tamaños; filtra por colección.
+  const q=$('q'),r=$('qres'),hint=$('qhint'),dd=$('sdrop'),cat=$('hsCat'),all=$('qall');
+  function card(p){const a=document.createElement('a');a.href=p.href;a.setAttribute('role','option');const t=document.createElement('span');t.className='st';const im=document.createElement('img');im.src=p.img;im.alt='';t.append(im);
+    const tx=document.createElement('span');const n=document.createElement('b');n.textContent=p.title;const pr=document.createElement('span');const v=p.v[p.def];pr.textContent=(p.v.length>1?'Desde ':'')+fm(Math.min(...p.v.map((x)=>x.price)))+(p.stock?'':' · Agotado');tx.append(n,pr);a.append(t,tx);return a;}
+  function search(){const v=q.value.trim();r.replaceChildren();dd.hidden=false;
+    const hits=v?TMFind(v,cat.value):(window.CAT||[]).slice(0,4);
+    hint.textContent=v?(hits.length?'Productos':'Sin resultados para «'+v+'». Probá con «ropa», «grasa» o «perfume».'):'Lo más buscado';
+    hits.slice(0,6).forEach((p)=>r.append(card(p)));all.hidden=!v||!hits.length;all.href=$('hs').getAttribute('action')+'?q='+encodeURIComponent(v);all.textContent='Ver los '+hits.length+' resultados →';}
+  q.addEventListener('input',search);q.addEventListener('focus',search);
+  document.addEventListener('click',(e)=>{if(!e.target.closest('#hs'))dd.hidden=true;});
+  q.addEventListener('keydown',(e)=>{if(e.key==='Escape'){dd.hidden=true;q.blur();}});
+  $('hs').addEventListener('submit',(e)=>{e.preventDefault();try{sessionStorage.setItem('tm_q',JSON.stringify({q:q.value.trim(),c:cat.value}));}catch{}location.href=$('hs').getAttribute('action')+'?q='+encodeURIComponent(q.value.trim())+(cat.value?'&c='+cat.value:'');});
   const f=$('fnl');f.addEventListener('submit',(e)=>{e.preventDefault();if(f.empresa_web.value)return;const m=$('fmail');if(!m.checkValidity()||!$('fok').checked){(m.checkValidity()?$('fok'):m).reportValidity();return;}$('fnlOk').hidden=false;});
 
   // Consentimiento de cookies: los scripts de analítica/publicidad se cargan solo si se aceptan.
@@ -192,7 +215,7 @@ const plist = products.map((p) => ({ n: p.name, h: p.href, k: (p.kw + ' ' + p.ca
   $('ckOpen').onclick=()=>{const s=JSON.parse(localStorage.getItem(K)||'{}');$('ckA').checked=!!s.a;$('ckM').checked=!!s.m;show();};
 
   const msgs=['10% OFF pagando por transferencia','6 cuotas sin interés con todas las tarjetas','Envío gratis en compras desde $40.000','Demo de diseño: las compras son simuladas'];let mi=0;const tm=$('tmsg').querySelector('span');
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{mi=(mi+1)%msgs.length;tm.animate([{opacity:1},{opacity:0}],{duration:250}).onfinish=()=>{tm.textContent=msgs[mi];tm.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:350,easing:'cubic-bezier(.22,1,.36,1)'});};},3800);
+  const tshow=(d)=>{mi=(mi+d+msgs.length)%msgs.length;tm.animate([{opacity:1},{opacity:0}],{duration:200}).onfinish=()=>{tm.textContent=msgs[mi];tm.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:350,easing:'cubic-bezier(.22,1,.36,1)'});};};let ti;const auto=()=>{clearInterval(ti);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)ti=setInterval(()=>tshow(1),4500);};$('tPrev').onclick=()=>{tshow(-1);auto();};$('tNext').onclick=()=>{tshow(1);auto();};auto();
   const hd=$('hdr');addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>8),{passive:true});
   // Aparición suave de secciones al hacer scroll
   const targets=document.querySelectorAll('main section>.wrap, main .pcard, main .bnr, main .perk, main .card, main .btile, main .rev');

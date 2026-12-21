@@ -2,8 +2,9 @@
 (function () {
   const KEY = 'tm_cart_v1', TERMS = 'tm_terms_ok', FREE = 40000;
   const fmt = (n) => '$' + Math.round(n).toLocaleString('es-AR');
-  const get = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
-  const save = (c) => { localStorage.setItem(KEY, JSON.stringify(c)); badge(); renderDrawer(); };
+  const get = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return mem || []; } };
+  const save = (c) => { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {} mem = c; badge(); renderDrawer(); document.dispatchEvent(new CustomEvent('tmcart')); };
+  let mem = null;
   const count = () => get().reduce((s, i) => s + i.qty, 0);
   function badge() {
     const n = count();
@@ -125,9 +126,16 @@
     if (!b) return;
     e.preventDefault();
     add({ id: b.dataset.id, name: b.dataset.name, variant: b.dataset.variant || '', price: Number(b.dataset.price), color: b.dataset.color || '#101820', img: b.dataset.img || '', qty: Number(b.dataset.qty || 1) });
-    if (b.dataset.go) location.href = b.dataset.go; else open();
+    if (b.dataset.go) location.href = b.dataset.go; else if (b.dataset.silent != null) toast(b.dataset.name); else open();
   });
   document.addEventListener('change', (e) => { if (e.target.matches('main [data-terms]')) { setTerms(e.target.checked); const w = document.getElementById('pgWarn'); if (w) w.hidden = true; } });
-  window.TMCart = { get, add, setQty, totals, fmt, clear: () => save([]), badge, open, close, termsOk };
+  let tt;
+  function toast(name) {
+    let t = document.getElementById('tmToast');
+    if (!t) { t = el('div', 'toast'); t.id = 'tmToast'; t.setAttribute('role', 'status'); const s = el('span'); const a = el('a', '', 'Ver carrito'); a.href = '#'; a.addEventListener('click', (e) => { e.preventDefault(); t.classList.remove('show'); open(); }); t.append(s, a); document.body.append(t); }
+    t.firstChild.textContent = '✓ ' + name + ' agregado';
+    t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+  window.TMCart = { toast, get, add, setQty, totals, fmt, clear: () => save([]), badge, open, close, termsOk };
   document.addEventListener('DOMContentLoaded', () => { badge(); document.querySelectorAll('main [data-terms]').forEach((c) => { c.checked = termsOk(); }); syncPay(); });
 })();

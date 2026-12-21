@@ -1,0 +1,67 @@
+---
+// Plantilla de producto genérica (equivalente a product.liquid) para todo el catálogo.
+// Los 4 productos estrella mantienen su página propia con secciones exclusivas.
+import Base from '../../layouts/Base.astro';
+import Pdp from '../../components/Pdp.astro';
+import { CATALOG } from '../../data/catalog.js';
+import { fmt } from '../../data/products.js';
+export function getStaticPaths() {
+  return CATALOG.filter((p) => !['ropa', 'vajilla', 'suavizante', 'multiuso'].includes(p.id)).map((p) => ({ params: { slug: p.id }, props: { c: p } }));
+}
+const { c } = Astro.props;
+const d = c.v[c.def];
+const variant = d.label + (c.opt2 ? ' · ' + c.opt2[1][0] : '');
+const p = { id: c.id, name: c.title, sku: 'EB-' + c.id.toUpperCase().replace(/-/g, ''), img: c.img, use: c.hover || '', cat: c.type, liters: d.liters || null,
+  price: d.price, old: d.old, variant, tag: c.tag ? c.tag.toUpperCase() : (c.isNew ? 'NUEVO' : ''), color: '#101820', href: c.href, claim: c.claim };
+const descr = c.desc || [c.claim];
+const reviews = [
+  ['Muy rendidor', 'Lo uso hace un mes y todavía me queda más de la mitad.', 'Sofía L.', 5],
+  ['Buen precio', 'Mejor que el que compraba en el súper y llegó rápido.', 'Martín G.', 5],
+  ['Cumple', 'Hace lo que promete. El envase podría ser más grande.', 'Paula D.', 4]
+];
+---
+<Base title={`${c.title} · El Bronx`} description={`${c.title}: ${c.claim}. Directo de fábrica, 10% OFF por transferencia y 6 cuotas sin interés.`} current={c.href}>
+<Pdp p={p} intro={c.claim + '.'} descr={descr}>
+<Fragment slot="options">
+{c.v.length > 1 && <fieldset class="qv-opt" style="margin:0"><legend>{c.opt}: <b id="oL1">{d.label}</b></legend>
+<div class="swatches">{c.v.map((v, i) => <button type="button" class="sw" data-o1={i} aria-pressed={i === c.def ? 'true' : 'false'}>{v.label}<small style="display:block;font-weight:500;font-size:11.5px;opacity:.8">{fmt(v.price)}</small></button>)}</div>
+</fieldset>}
+{c.v.length === 1 && <div style="font-size:14px">{c.opt}: <b>{d.label}</b></div>}
+{c.opt2 && <fieldset class="qv-opt"><legend>{c.opt2[0]}: <b id="oL2">{c.opt2[1][0]}</b></legend>
+<div class="swatches">{c.opt2[1].map((a, i) => <button type="button" class="sw" data-o2={i} aria-pressed={i === 0 ? 'true' : 'false'}>{a}</button>)}</div>
+</fieldset>}
+{c.stock ? <div style="display:flex;gap:8px;align-items:center;font-size:13.5px;margin-top:14px"><i style="width:9px;height:9px;border-radius:50%;background:#2E9E5B;display:inline-block"></i><b>En stock</b><span class="muted">· despacho en 24 a 72 h hábiles</span></div>
+ : <div style="margin-top:14px;padding:16px;border-radius:16px;background:var(--stone)">
+<div style="display:flex;gap:8px;align-items:center;font-size:14px"><i style="width:9px;height:9px;border-radius:50%;background:#C0392B;display:inline-block"></i><b>Agotado temporalmente</b></div>
+<p class="muted" style="font-size:13.5px;margin:6px 0 12px">Dejanos tu email y te avisamos apenas vuelva a entrar.</p>
+<form id="nf" style="display:flex;gap:8px" novalidate><label class="vh" for="nfm">Tu email</label><input id="nfm" class="input" type="email" required maxlength="120" placeholder="nombre@email.com" style="height:46px;flex:1;min-width:0"><button class="btn sm" style="min-height:46px">Avisame</button></form>
+<div id="nfOk" hidden role="status" style="font-weight:700;margin-top:8px;color:var(--navy)">¡Listo! Te escribimos cuando haya stock (demo).</div>
+</div>}
+</Fragment>
+
+<section class="wrap sec" id="resenas" style="max-width:980px">
+<div class="split" style="align-items:start;gap:32px">
+<div><p class="eb">Opiniones</p><h2 class="h2">Lo que dicen los clientes</h2>
+<div style="display:flex;gap:14px;align-items:center;margin-top:14px"><b style="font-family:var(--head);font-size:52px;line-height:1">4,8</b><div><div class="stars">★★★★★</div><div class="muted" style="font-size:13px">[XX] reseñas · de ejemplo</div></div></div>
+<div style="display:grid;gap:6px;margin-top:14px;font-size:12.5px">{[[5, 82], [4, 12], [3, 4], [2, 1], [1, 1]].map(([s, w]) => <div style="display:grid;grid-template-columns:16px 1fr 34px;gap:8px;align-items:center"><span>{s}</span><span style="height:6px;border-radius:9px;background:var(--line)"><i style={`display:block;height:100%;width:${w}%;border-radius:9px;background:var(--gold)`}></i></span><span class="muted">{w}%</span></div>)}</div>
+<button class="btn ghost sm" style="margin-top:16px" type="button" id="wr">Escribir una reseña</button>
+<div id="wrOk" hidden class="muted" style="font-size:13px;margin-top:8px">En la tienda real esto abre el formulario de reseñas (Judge.me / Shopify Product Reviews).</div>
+</div>
+<div style="display:grid;gap:10px">{reviews.map(([t, x, w, s]) => <div class="card"><div class="stars">{'★'.repeat(s)}{'☆'.repeat(5 - s)}</div><b style="display:block;margin-top:6px">{t}</b><p class="muted" style="margin:4px 0 8px;font-size:14px">{x}</p><span style="font-size:12px;font-weight:600">{w} · Compra verificada</span></div>)}</div>
+</div>
+</section>
+</Pdp>
+<script is:inline define:vars={{ V: c.v, A: c.opt2 ? c.opt2[1] : null, base: c.img }}>
+(function(){
+  let i1=V.findIndex((v)=>v.price===PDP.price),i2=0;if(i1<0)i1=0;
+  const img=document.querySelector('#gArt img');
+  function upd(){const v=V[i1];PDP.set({price:v.price,old:v.old,liters:v.liters||null,variant:v.label+(A?' · '+A[i2]:'')});if(img&&v.img){img.src=v.img;}
+    ['addBtn','buyNow','sbBtn'].forEach((id)=>{const e=document.getElementById(id);if(e)e.dataset.img=v.img||base;});}
+  document.querySelectorAll('[data-o1]').forEach((b)=>b.addEventListener('click',()=>{document.querySelectorAll('[data-o1]').forEach((x)=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');i1=+b.dataset.o1;document.getElementById('oL1').textContent=V[i1].label;upd();}));
+  document.querySelectorAll('[data-o2]').forEach((b)=>b.addEventListener('click',()=>{document.querySelectorAll('[data-o2]').forEach((x)=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');i2=+b.dataset.o2;document.getElementById('oL2').textContent=A[i2];upd();}));
+  const nf=document.getElementById('nf');
+  if(nf){document.getElementById('buyBox').hidden=true;document.querySelector('.sticky-buy').hidden=true;nf.addEventListener('submit',(e)=>{e.preventDefault();const m=document.getElementById('nfm');if(!m.checkValidity()){m.reportValidity();return;}document.getElementById('nfOk').hidden=false;});}
+  document.getElementById('wr').addEventListener('click',()=>{document.getElementById('wrOk').hidden=false;});
+})();
+</script>
+</Base>
