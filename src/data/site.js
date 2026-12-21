@@ -14,5 +14,6 @@ export const BIZ = {
   rnpe: '[RNPE N° 00-000000]',
   domain: 'www.[dominio].com.ar'
 };
+export const POLICY = { retDays: 30, regretDays: 10, ship: '24 a 72 h hábiles', freeFrom: 40000, shipCost: 4500 };
 export const IVA = 1.21;
 export const sinImp = (p) => Math.round(p / IVA);

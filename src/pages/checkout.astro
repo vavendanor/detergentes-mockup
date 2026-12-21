@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base noindex title="Finalizar compra · El Bronx" promo="" back>
+<Base noindex title="Finalizar compra · El Bronx">
 <section class="wrap" style="max-width:980px;padding-top:16px;padding-bottom:40px;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:start">
 <form id="co">
 <h1 style="font-size:26px;font-weight:800;margin:0 0 4px">Finalizar compra</h1>
@@ -12,12 +12,12 @@ import Base from '../layouts/Base.astro';
 <label class="f">DNI o CUIT (para la factura)<input class="input" inputmode="numeric" maxlength="11" pattern="[0-9]{7,11}" placeholder="Opcional"></label>
 <div style="font-weight:800;margin:8px 0 10px">2. Entrega</div>
 <div style="display:flex;flex-direction:column;gap:8px" id="ship">
-<button type="button" class="opt" aria-pressed="true" data-c="4500" data-n="Envío a domicilio"><span style="flex:1"><b style="display:block">Envío a domicilio</b><span class="muted" style="font-size:13px">2 a 4 días hábiles</span></span><b class="sc">$4.500</b></button>
+<button type="button" class="opt" aria-pressed="true" data-c="4500" data-n="Envío a domicilio"><span style="flex:1"><b style="display:block">Envío a domicilio</b><span class="muted" style="font-size:13px">24 a 72 h hábiles</span></span><b class="sc">$4.500</b></button>
 <button type="button" class="opt" aria-pressed="false" data-c="0" data-n="Retiro en planta"><span style="flex:1"><b style="display:block">Retiro en planta</b><span class="muted" style="font-size:13px">[Dirección] · Lun a Vie 8 a 17 h</span></span><b style="color:#002B55">Gratis</b></button>
 </div>
 <div id="addr" style="margin-top:12px">
-<label class="f">Dirección<input class="input" placeholder="Calle y número"></label>
-<div class="grid2"><label class="f">Ciudad<input class="input"></label><label class="f">Código postal<input class="input" inputmode="numeric" maxlength="4"></label></div>
+<label class="f">Dirección<input class="input" id="aDir" required autocomplete="street-address" maxlength="120" placeholder="Calle y número"></label>
+<div class="grid2"><label class="f">Ciudad<input class="input" id="aCiu" required autocomplete="address-level2" maxlength="60"></label><label class="f">Código postal<input class="input" id="aCp" required autocomplete="postal-code" inputmode="numeric" maxlength="4" pattern="[0-9]{4}"></label></div>
 </div>
 <div style="font-weight:800;margin:8px 0 10px">3. Pago</div>
 <div style="display:flex;flex-direction:column;gap:8px" id="pay">
@@ -29,7 +29,7 @@ import Base from '../layouts/Base.astro';
 <label class="terms" style="margin-top:18px"><input type="checkbox" data-terms required id="coTerms"> <span>Leí y acepto los <a href="/legales/terminos" target="_blank" rel="noopener">Términos y Condiciones</a> y la <a href="/legales/privacidad" target="_blank" rel="noopener">Política de Privacidad</a>.</span></label>
 <div id="pgWarn" hidden role="alert" style="font-size:12.5px;font-weight:700;color:#B42318;margin-top:8px">Para confirmar tenés que aceptar los Términos y Condiciones.</div>
 <button class="btn block gold" id="pgGo" data-needs-terms style="margin-top:12px;min-height:58px">Confirmar pedido · <span id="btnTot"></span></button>
-<p class="muted" style="font-size:11.5px;line-height:1.5;margin:10px 0 0">Tus datos se usan solo para procesar, facturar y entregar este pedido (Ley 25.326). Son obligatorios nombre, email, teléfono y, si elegís envío, la dirección. Podés acceder, rectificar o suprimir tus datos según nuestra <a href="/legales/privacidad" style="text-decoration:underline">Política de Privacidad</a>. Tenés 10 días corridos para arrepentirte de la compra desde el <a href="/arrepentimiento" style="text-decoration:underline">BOTÓN DE ARREPENTIMIENTO</a>.</p>
+<p class="muted" style="font-size:11.5px;line-height:1.5;margin:10px 0 0">Tus datos se usan solo para procesar, facturar y entregar este pedido (Ley 25.326). Son obligatorios nombre, email, teléfono y, si elegís envío, la dirección. Podés acceder, rectificar o suprimir tus datos según nuestra <a href="/legales/privacidad" style="text-decoration:underline">Política de Privacidad</a>. Tenés 10 días corridos para arrepentirte de la compra escribiéndonos desde <a href="/contacto" style="text-decoration:underline">Contacto</a>.</p>
 <input type="text" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 </form>
 <aside style="border-radius:22px;background:var(--soft);padding:18px">
@@ -49,20 +49,21 @@ import Base from '../layouts/Base.astro';
 (function(){
 const C=window.TMCart,fm=C.fmt;let ship=4500,shipN='Envío a domicilio',pay='transfer',cup=0;
 if(!C.get().length){location.replace('/carrito');return;}
-function calc(){const sub=C.totals().sub;const s=sub>=40000&&ship>0?0:ship;const d=(pay==='transfer'?sub*0.1:0)+(cup?sub*0.1:0);return {sub,s,d,tot:sub+s-d};}
+const PACKS=['combo','rutina','pack-cocina','pack-hogar'];
+function calc(){const sub=C.totals().sub;const s=sub>=40000&&ship>0?0:ship;const base=C.get().filter((i)=>!PACKS.includes(String(i.id).split('|')[0])).reduce((a,i)=>a+i.price*i.qty,0);const tr=pay==='transfer'?sub*0.1:0;const cp=cup?base*0.1:0;const useC=cp>tr;const d=useC?cp:tr;return {sub,s,d,useC,tot:sub+s-d};}
 function render(){
  const box=document.getElementById('sum');box.replaceChildren();
  C.get().forEach((i)=>{const r=document.createElement('div');r.style.cssText='display:flex;justify-content:space-between;gap:10px;font-size:13.5px;margin-bottom:8px';const a=document.createElement('span');a.textContent=i.qty+' × '+i.name+(i.variant?' ('+i.variant+')':'');const b=document.createElement('b');b.textContent=fm(i.price*i.qty);r.append(a,b);box.appendChild(r);});
  const c=calc();document.getElementById('sSub').textContent=fm(c.sub);document.getElementById('sShip').textContent=c.s?fm(c.s):'Gratis';
  document.getElementById('rowDisc').style.display=c.d?'flex':'none';document.getElementById('sDisc').textContent='−'+fm(c.d);
- document.getElementById('discL').textContent=[pay==='transfer'?'Transferencia 10%':'',cup?'Cupón 10%':''].filter(Boolean).join(' + ');
+ document.getElementById('discL').textContent=c.useC?'Cupón BIENVENIDA10':'Transferencia 10%';
  document.getElementById('sTot').textContent=fm(c.tot);document.getElementById('btnTot').textContent=fm(c.tot);
  document.querySelector('#ship .sc').textContent=c.sub>=40000?'Gratis':'$4.500';
 }
 function grp(id,fn){const bs=document.querySelectorAll('#'+id+' .opt');bs.forEach((b)=>b.addEventListener('click',()=>{bs.forEach((x)=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');fn(b);render();}));}
-grp('ship',(b)=>{ship=Number(b.dataset.c);shipN=b.dataset.n;document.getElementById('addr').hidden=ship===0;});
+grp('ship',(b)=>{ship=Number(b.dataset.c);shipN=b.dataset.n;const ad=document.getElementById('addr');ad.hidden=ship===0;ad.querySelectorAll('input').forEach((x)=>{x.required=ship!==0;});});
 grp('pay',(b)=>{pay=b.dataset.p;document.getElementById('cardNote').hidden=pay==='transfer';});
-document.getElementById('cupBtn').onclick=()=>{const ok=document.getElementById('cup').value.trim().toUpperCase()==='BIENVENIDA10';cup=ok?1:0;const m=document.getElementById('cupMsg');m.textContent=ok?'Cupón aplicado: 10% OFF':'Cupón inválido. Probá BIENVENIDA10';m.style.color=ok?'#002B55':'#B91C1C';render();};
+document.getElementById('cupBtn').onclick=()=>{const ok=document.getElementById('cup').value.trim().toUpperCase()==='BIENVENIDA10';cup=ok?1:0;const m=document.getElementById('cupMsg');m.textContent=ok?'Cupón válido: 10% OFF en productos sueltos. No se acumula con la transferencia ni aplica a combos.':'Cupón inválido. Probá BIENVENIDA10';m.style.color=ok?'#002B55':'#B91C1C';render();};
 document.getElementById('co').addEventListener('submit',(e)=>{e.preventDefault();if(!C.termsOk()||e.target.empresa_web.value){document.getElementById('pgWarn').hidden=false;return;}const c=calc();
  const order={n:'TM-'+Math.floor(10000+Math.random()*89999),items:C.get(),total:c.tot,pay,ship:shipN};
  sessionStorage.setItem('tm_order',JSON.stringify(order));C.clear();location.href='/gracias';});

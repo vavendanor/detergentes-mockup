@@ -58,7 +58,7 @@
       '<div class="cd-warn" id="cdWarn" hidden role="alert">Para continuar tenés que aceptar los Términos y Condiciones.</div>' +
       '<a href="/checkout" class="btn gold block" data-needs-terms id="cdGo">Iniciar compra</a>' +
       '<a href="/carrito" class="cd-link">Ver carrito completo</a>' +
-      '<div class="cd-small" style="text-align:center">Tenés 10 días para arrepentirte de la compra · Compra protegida</div>';
+      '<div class="cd-small" style="text-align:center">10 días para arrepentirte · 30 días para devolver · Compra protegida</div>';
     drawer.append(head, ship, list, foot);
     document.body.append(ov, drawer);
     drawer._ov = ov;

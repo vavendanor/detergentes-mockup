@@ -13,7 +13,6 @@ const doc = legal[slug];
 {doc.s.map(([h, t]) => <><h2>{h}</h2><p>{t}</p></>)}
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:28px">
 <button class="btn ghost sm" type="button" id="print">Descargar / imprimir</button>
-<a href="/arrepentimiento" class="btn sm">BOTÓN DE ARREPENTIMIENTO</a>
 </div>
 </section>
 <script is:inline>document.getElementById('print').addEventListener('click',()=>window.print());</script>

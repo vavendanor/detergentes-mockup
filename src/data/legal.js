@@ -13,9 +13,9 @@ export const legal = {
       ['4. Precios', 'Todos los precios están expresados en pesos argentinos (ARS) e incluyen IVA. Junto a cada precio se informa el "Precio sin impuestos nacionales". El precio vigente es el publicado al momento de confirmar la compra.'],
       ['5. Medios de pago', 'Tarjetas de crédito en hasta 6 cuotas sin interés (CFT 0,00% · TNA 0,00%), tarjetas de débito, Mercado Pago y transferencia bancaria con 10% de descuento. Los datos de tarjeta se procesan en la pasarela de pago y nunca quedan almacenados en nuestros servidores.'],
       ['6. Envíos y retiro', 'Despachamos en 24 a 72 h hábiles a todo el país. El envío es sin cargo en compras superiores a $40.000; en el resto, el costo se informa antes de pagar. Podés retirar sin cargo en planta.'],
-      ['7. Derecho de arrepentimiento', 'Podés revocar la compra dentro de los 10 días corridos desde la entrega o la celebración del contrato, lo último que ocurra, sin costo ni responsabilidad (art. 34, Ley 24.240). Usá el BOTÓN DE ARREPENTIMIENTO disponible en todas las páginas; no requiere registración. Te enviamos un código de solicitud dentro de las 24 h. Los gastos de devolución quedan a nuestro cargo.'],
+      ['7. Derecho de arrepentimiento', 'Podés revocar la compra dentro de los 10 días corridos desde la entrega o la celebración del contrato, lo último que ocurra, sin costo ni responsabilidad (art. 34, Ley 24.240). Escribinos desde la página de Contacto con tu número de pedido; no requiere registración. Te enviamos un código de solicitud dentro de las 24 h. Los gastos de devolución quedan a nuestro cargo.'],
       ['8. Garantía y cambios', 'Si un producto llega dañado o con defectos, lo reponemos sin costo. Además, ofrecemos 30 días de satisfacción garantizada para productos cerrados.'],
-      ['9. Suscripciones', 'Las compras con suscripción se renuevan cada 30 días. Podés darte de baja cuando quieras desde el BOTÓN DE BAJA DE SERVICIO, por el mismo medio en que te suscribiste, sin preaviso ni cargos adicionales. Te enviamos la constancia dentro de las 72 h.'],
+      ['9. Suscripciones', 'Las compras con suscripción se renuevan cada 30 días. Podés darte de baja cuando quieras por el mismo medio en que te suscribiste, sin preaviso ni cargos adicionales. Te enviamos la constancia dentro de las 72 h.'],
       ['10. Reseñas', 'Publicamos todas las opiniones de compras verificadas, positivas o negativas, salvo contenido ofensivo o datos personales de terceros.'],
       ['11. Datos personales', 'Tratamos tus datos según nuestra Política de Privacidad y la Ley 25.326.'],
       ['12. Modificaciones', 'Los cambios a estos Términos se aplican solo a compras futuras y se informan en esta página con su fecha de vigencia.'],
@@ -51,7 +51,7 @@ export const legal = {
     s: [
       ['Plazos', 'Despachamos en 24 a 72 h hábiles. El plazo total según tu código postal se informa antes de pagar.'],
       ['Costos', 'Envío sin cargo en compras superiores a $40.000. En el resto, $4.500 a domicilio. Retiro en planta sin cargo.'],
-      ['Arrepentimiento', 'Tenés 10 días corridos para arrepentirte de la compra desde el BOTÓN DE ARREPENTIMIENTO. Retiramos el producto sin costo y te devolvemos el dinero por el mismo medio de pago.'],
+      ['Arrepentimiento', 'Tenés 10 días corridos para arrepentirte de la compra escribiéndonos desde Contacto. Retiramos el producto sin costo y te devolvemos el dinero por el mismo medio de pago.'],
       ['Productos dañados', 'Si el producto llega dañado, escribinos dentro de las 48 h con una foto y lo reponemos sin costo.']
     ]
   },
@@ -63,7 +63,7 @@ export const legal = {
       ['10% OFF por transferencia', 'Descuento sobre el total de productos al elegir transferencia bancaria. Vigencia: [desde DD/MM/AAAA hasta DD/MM/AAAA]. No acumulable con otros medios de pago.'],
       ['Combo Casa Completa 25% OFF', 'Precio especial del combo de 4 productos. Vigencia: [fechas]. Stock disponible: [cantidad] unidades.'],
       ['3x2 Detergente para Ropa', 'Llevando 3 bidones de 3 L se paga el precio de 2. Vigencia: [fechas].'],
-      ['Cupón BIENVENIDA10', '10% de descuento en la primera compra para suscriptos al newsletter. Un uso por persona.'],
+      ['Cupón BIENVENIDA10', '10% de descuento en la primera compra para suscriptos al newsletter. Un uso por persona. No se acumula con el descuento por transferencia ni aplica a combos y packs.'],
       ['Cuotas sin interés', '6 cuotas sin interés con tarjetas de crédito bancarias. CFT 0,00% · TNA 0,00%.']
     ]
   },
@@ -72,7 +72,7 @@ export const legal = {
     d: 'Modelo del contrato de adhesión de compra y suscripción de El Bronx.',
     s: [
       ['Modelo de contrato de compraventa', 'El contrato de compraventa online se rige por los Términos y Condiciones publicados en este sitio, que podés descargar sin cargo antes de comprar.'],
-      ['Modelo de contrato de suscripción', 'Suscripción mensual de productos con 15% de descuento, renovación cada 30 días y baja en cualquier momento desde el BOTÓN DE BAJA DE SERVICIO, sin preaviso ni penalidad.']
+      ['Modelo de contrato de suscripción', 'Suscripción mensual de productos con 15% de descuento, renovación cada 30 días y baja en cualquier momento por el mismo medio de contratación, sin preaviso ni penalidad.']
     ]
   }
 };

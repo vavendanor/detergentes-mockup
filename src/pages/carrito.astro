@@ -54,8 +54,8 @@ function render(){
  const box=document.getElementById('items');box.replaceChildren();
  items.forEach((it)=>{
   const row=el('div','display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #ECE8DF');
-  const th=el('div','width:72px;height:84px;flex:none;border-radius:14px;background:'+it.color+'22;display:grid;place-items:center');
-  th.appendChild(el('div','width:26px;height:40px;border-radius:6px;background:'+it.color));
+  const th=el('div','width:72px;height:84px;flex:none;border-radius:14px;overflow:hidden;background:'+it.color+'22;display:grid;place-items:center');
+  if(it.img){const im=document.createElement('img');im.src=it.img;im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover';th.appendChild(im);}else th.appendChild(el('div','width:26px;height:40px;border-radius:6px;background:'+it.color));
   const mid=el('div','flex:1;min-width:0;display:flex;flex-direction:column;gap:6px');
   const top=el('div','display:flex;justify-content:space-between;gap:8px');
   top.append(el('b','font-size:14.5px;line-height:1.25',it.name),el('b','font-size:15px;white-space:nowrap',fm(it.price*it.qty)));
@@ -75,7 +75,7 @@ function render(){
  document.getElementById('tr').textContent=fm(t.transfer);document.getElementById('cu').textContent=fm(t.cuota);
 }
 document.addEventListener('click',(e)=>{if(e.target.closest('[data-add]'))setTimeout(render,0);});
-document.getElementById('cpBtn').onclick=()=>{const v=document.getElementById('cp').value.trim();document.getElementById('cpRes').textContent=v.length<4?'Ingresá un código postal de 4 dígitos.':'Envío a domicilio: llega entre 2 y 4 días hábiles · Retiro en planta: gratis.';};
+document.getElementById('cpBtn').onclick=()=>{const v=document.getElementById('cp').value.trim();document.getElementById('cpRes').textContent=v.length<4?'Ingresá un código postal de 4 dígitos.':'Envío a domicilio: llega en 24 a 72 h hábiles · Retiro en planta: gratis.';};
 render();
 })();
 </script>

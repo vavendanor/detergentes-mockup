@@ -5,7 +5,7 @@ import Bottle from './Bottle.astro';
 import CollectionCard from './CollectionCard.astro';
 import { CATALOG, COLLECTIONS } from '../data/catalog.js';
 import { products, fmt, trf, cuota, LOGO } from '../data/products.js';
-import { SITE, BIZ, sinImp } from '../data/site.js';
+import { SITE, BIZ, POLICY, sinImp } from '../data/site.js';
 const { p, liters = p.liters, price = p.price, old = p.old, variant = p.variant, badge = p.tag, intro = '', descr = [], thumbs = ['Frente', 'Dorso', 'En uso', '▶ Video'], qty = 1 } = Astro.props;
 const me = CATALOG.find((x) => x.id === p.id);
 const mainCol = COLLECTIONS.find((c) => c.slug === (me ? me.cols.find((k) => k !== 'ofertas') || me.cols[0] : 'todos')) || COLLECTIONS[0];
@@ -14,11 +14,13 @@ const fill = CATALOG.filter((x) => x.id !== p.id && x.stock && !related.includes
 while (related.length < 4) related.push(fill.shift());
 const fbt = related.filter((x) => !x.multi).slice(0, 2);
 const url = SITE + p.href;
+const prices = me && me.v ? me.v.map((v) => v.price ?? v[1]) : [price];
+const lowP = Math.min(...prices), highP = Math.max(...prices);
 const productLd = { '@context':'https://schema.org','@type':'Product', name:p.name, sku:p.sku, image:[SITE + (p.img || '/og.jpg')], description:intro || p.claim,
   brand:{ '@type':'Brand', name:BIZ.brand }, manufacturer:{ '@id':SITE + '/#org' }, category:p.cat,
-  offers:{ '@type':'Offer', url, priceCurrency:'ARS', price:String(price), availability:'https://schema.org/InStock', itemCondition:'https://schema.org/NewCondition', seller:{ '@id':SITE + '/#org' },
-    shippingDetails:{ '@type':'OfferShippingDetails', shippingDestination:{ '@type':'DefinedRegion', addressCountry:'AR' }, shippingRate:{ '@type':'MonetaryAmount', value:'4500', currency:'ARS' } },
-    hasMerchantReturnPolicy:{ '@type':'MerchantReturnPolicy', applicableCountry:'AR', returnPolicyCategory:'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays:10, returnFees:'https://schema.org/FreeReturn' } } };
+  offers:{ '@type':prices.length > 1 && lowP !== highP ? 'AggregateOffer' : 'Offer', url, priceCurrency:'ARS', ...(prices.length > 1 && lowP !== highP ? { lowPrice:String(lowP), highPrice:String(highP), offerCount:prices.length } : { price:String(price) }), availability:'https://schema.org/InStock', itemCondition:'https://schema.org/NewCondition', seller:{ '@id':SITE + '/#org' },
+    shippingDetails:{ '@type':'OfferShippingDetails', shippingDestination:{ '@type':'DefinedRegion', addressCountry:'AR' }, shippingRate:{ '@type':'MonetaryAmount', value:String(lowP >= POLICY.freeFrom ? 0 : POLICY.shipCost), currency:'ARS' } },
+    hasMerchantReturnPolicy:{ '@type':'MerchantReturnPolicy', applicableCountry:'AR', returnPolicyCategory:'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays:POLICY.retDays, returnFees:'https://schema.org/FreeReturn' } } };
 const crumbLd = { '@context':'https://schema.org','@type':'BreadcrumbList', itemListElement:[{ '@type':'ListItem', position:1, name:'Inicio', item:SITE + '/' },{ '@type':'ListItem', position:2, name:p.cat, item:SITE + '/colecciones/' + (me ? me.cols[0] : 'todos') },{ '@type':'ListItem', position:3, name:p.name, item:url }] };
 
 const common = { 'data-img': p.img || '', 'data-id': p.id, 'data-name': p.name, 'data-variant': variant, 'data-price': price, 'data-qty': qty, 'data-color': p.color };
@@ -79,7 +81,7 @@ const common = { 'data-img': p.img || '', 'data-id': p.id, 'data-name': p.name, 
 </div>
 
 <div class="trust box">
-<div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg><span><b>Devoluciones gratis</b>Hasta 30 días</span></div>
+<div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg><span><b>Devoluciones gratis</b>Hasta {POLICY.retDays} días</span></div>
 <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span><b>Compra segura</b>Tus datos protegidos</span></div>
 </div>
 </div>
@@ -94,7 +96,7 @@ const common = { 'data-img': p.img || '', 'data-id': p.id, 'data-name': p.name, 
 <div data-panel="0" style="font-size:14.5px;line-height:1.6;padding-top:14px">
 {descr.map((d) => (Array.isArray(d) ? <div style="margin-top:12px"><b>{d[0]}</b><div class="muted">{d[1]}</div></div> : <p class="muted" style="margin:0 0 10px">{d}</p>))}
 </div>
-<div data-panel="1" hidden class="muted" style="font-size:14.5px;line-height:1.6;padding-top:14px">Despachamos en 24 a 72 h hábiles a todo el país. Envío gratis superando $40.000; si no, $4.500. Retiro en planta sin cargo. Tenés 30 días para devolver el producto cerrado.</div>
+<div data-panel="1" hidden class="muted" style="font-size:14.5px;line-height:1.6;padding-top:14px">Despachamos en {POLICY.ship} a todo el país. Envío gratis superando {fmt(POLICY.freeFrom)}; si no, {fmt(POLICY.shipCost)}. Retiro en planta sin cargo. Tenés {POLICY.retDays} días para devolver el producto cerrado.</div>
 <div data-panel="2" hidden class="muted" style="font-size:14.5px;line-height:1.6;padding-top:14px">Mantener fuera del alcance de los niños. No mezclar con otros productos. [Datos del rótulo, ANMAT/RNPUD]</div>
 </section>
 </div>
@@ -129,7 +131,7 @@ const common = { 'data-img': p.img || '', 'data-id': p.id, 'data-name': p.name, 
       $('qv').textContent=P.qty;$('sbP').textContent=fm(P.price*P.qty);$('sbT').textContent=P.variant+(P.qty>1?' · x'+P.qty:'');
       ['addBtn','buyNow','sbBtn'].forEach((id)=>{const e=$(id);e.dataset.price=P.price;e.dataset.variant=P.variant;e.dataset.qty=P.qty;});
     }};
-  const setQ=(q)=>{P.qty=Math.max(1,q);if(P.onQty)P.onQty(P.qty);P.render();};
+  const setQ=(q)=>{P.qty=Math.min(99,Math.max(1,q));if(P.onQty)P.onQty(P.qty);P.render();};
   const z=document.querySelector('.zoom');if(z&&matchMedia('(hover:hover)').matches){z.addEventListener('mousemove',(e)=>{const r=z.getBoundingClientRect();z.style.setProperty('--zx',((e.clientX-r.left)/r.width*100)+'%');z.style.setProperty('--zy',((e.clientY-r.top)/r.height*100)+'%');z.classList.add('on');});z.addEventListener('mouseleave',()=>z.classList.remove('on'));}
   $('qm').addEventListener('click',()=>setQ(P.qty-1));$('qp').addEventListener('click',()=>setQ(P.qty+1));
   const th=document.querySelectorAll('[data-thumb]');

@@ -86,7 +86,7 @@ const menu = [
 <button class="tb-ar" id="tPrev" aria-label="Anuncio anterior">‹</button>
 <div class="msg" id="tmsg" aria-live="polite"><i></i><span>10% OFF pagando por transferencia</span></div>
 <button class="tb-ar" id="tNext" aria-label="Anuncio siguiente">›</button>
-<span class="lg"><a href="/arrepentimiento">BOTÓN DE ARREPENTIMIENTO</a><a href="/baja">BOTÓN DE BAJA DE SERVICIO</a></span>
+
 </div></div>
 <header class="hdr" id="hdr">
 <div class="wrap hdr-row">
@@ -115,7 +115,7 @@ const menu = [
 <div class="wrap">
 {menu.map((m) => m.sub ? <details><summary>{m.t}</summary>{m.sub.map(([h, t]) => <a href={h} class="sub">{t}</a>)}</details> : <a href={m.h} class={m.c || ''}>{m.t}</a>)}
 <div class="mx">
-<a href="/cuenta/login">Mi cuenta</a><a href="/rastrear-pedido">Rastrear mi pedido</a><a href="/contacto">Contacto</a><a href="/preguntas-frecuentes">Ayuda</a><a href="/arrepentimiento">Botón de arrepentimiento</a>
+<a href="/cuenta/login">Mi cuenta</a><a href="/rastrear-pedido">Rastrear mi pedido</a><a href="/contacto">Contacto</a><a href="/preguntas-frecuentes">Ayuda</a>
 </div>
 </div>
 </nav>
@@ -155,19 +155,17 @@ const menu = [
 </div>
 <div class="wrap legal-foot">
 <div style="display:flex;gap:12px;align-items:flex-start">
-<a href="#" class="datafiscal" aria-label="Data Fiscal (reemplazar por el código QR de ARCA)">QR<br>DATA<br>FISCAL</a>
+<a href="https://www.afip.gob.ar/" target="_blank" rel="noopener" class="datafiscal" aria-label="Data Fiscal (reemplazar por el código QR de ARCA)">QR<br>DATA<br>FISCAL</a>
 <div><b style="color:#C9CED4">{BIZ.legalName}</b><br>CUIT {BIZ.cuit}<br>{BIZ.address}<br>{BIZ.email}</div>
 </div>
 <div>La AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</div>
 <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
-<a class="btn-legal" href="/arrepentimiento">BOTÓN DE ARREPENTIMIENTO</a>
-<a class="btn-legal" href="/baja">BOTÓN DE BAJA DE SERVICIO</a>
 <span>Precios en pesos argentinos con IVA incluido. Medios de pago: Visa · Mastercard · Amex · Mercado Pago · Transferencia.</span>
 </div>
 </div>
 <div class="wrap" style="font-size:11.5px;color:#6B7580;margin-top:14px">© {new Date().getFullYear()} {BIZ.brand} · Mockup por Mindtech Analytics</div>
 </footer>
-<a class="wa" href="#" aria-label="Escribinos por WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.5 4.3 4.5 4.6l1-1.1 1.8.8"/></svg></a>
+<a class="wa" href={`https://wa.me/${BIZ.whatsapp.replace(/\D/g, '') || '5491100000000'}?text=${encodeURIComponent('Hola, quiero consultar por los productos de El Bronx')}`} target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.5 4.3 4.5 4.6l1-1.1 1.8.8"/></svg></a>
 
 <div class="ck" id="ck" role="dialog" aria-labelledby="ckT" hidden>
 <b id="ckT">Usamos cookies</b>
@@ -187,7 +185,10 @@ const menu = [
 <script is:inline>
 (function(){
   const $=(id)=>document.getElementById(id);
-  const mb=$('menuBtn'),mn=$('menu');mb.addEventListener('click',()=>{const o=mn.hidden;mn.hidden=!o;mb.setAttribute('aria-expanded',String(o));});
+  const mb=$('menuBtn'),mn=$('menu');const setM=(o)=>{mn.hidden=!o;mb.setAttribute('aria-expanded',String(o));};mb.addEventListener('click',()=>setM(mn.hidden));
+  document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&!mn.hidden){setM(false);mb.focus();}});
+  document.addEventListener('click',(e)=>{if(!mn.hidden&&!mn.contains(e.target)&&!mb.contains(e.target))setM(false);});
+  mn.addEventListener('click',(e)=>{if(e.target.closest('a'))setM(false);});
   const fm=(n)=>'$'+Math.round(n).toLocaleString('es-AR');
   // Búsqueda: ignora acentos, busca en nombre, tipo, palabras clave y tamaños; filtra por colección.
   const q=$('q'),r=$('qres'),hint=$('qhint'),dd=$('sdrop'),cat=$('hsCat'),all=$('qall');

@@ -1,5 +1,5 @@
 export const fmt = (n) => '$' + Math.round(n).toLocaleString('es-AR');
-export const LOGO = 'https://dcdn-us.mitiendanube.com/stores/008/628/654/themes/common/logo-7546046393347486316-1797124176-282e0bae9dcb37a9bc2868fecce825521797124177-320-0.webp';
+export const LOGO = '/logo.webp';
 // price = precio de lista (tarjeta). Transferencia: 10% OFF. 6 cuotas sin interés.
 // Fotos generadas con IA (Higgsfield). LOCAL=true usa las copias optimizadas en /public/img.
 const LOCAL = true;
