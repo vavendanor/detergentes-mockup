@@ -1,5 +1,4 @@
 ---
-import Bottle from './Bottle.astro';
 import { fmt, trf, cuota } from '../data/products.js';
 import { sinImp } from '../data/site.js';
 const { p } = Astro.props;
@@ -7,19 +6,17 @@ const off = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
 ---
 <div class="pcard">
 <a href={p.href} class="im" aria-label={p.name}>
-<span class="lb">{p.tag && <span class="lbl g">{p.tag}</span>}{off > 0 && !String(p.tag).includes('OFF') && <span class="lbl">{off}% OFF</span>}<span class="lbl n">Envío gratis +$40.000</span></span>
-{p.shapes
-  ? <span style="display:flex;align-items:flex-end">{p.shapes.map((s, i) => <span style={`margin:0 -12px;transform:translateY(${i % 2 ? 6 : 0}px)`}><Bottle shape={s} color={['#002B55','#B8942A','#101820','#5B4B8A'][i]} size={i === 0 ? 92 : 74} label="" /></span>)}</span>
-  : p.img ? <img src={p.img} alt={p.name} width="400" height="400" loading="lazy" decoding="async" class="pimg"> : <Bottle shape={p.shape} color={p.color} size={118} sub={p.short} />}
+{p.tag && !String(p.tag).includes('OFF') && <span class="lb"><span class="lbl g">{p.tag}</span></span>}
+{off > 0 && <span class="off">-{off}%</span>}
+<img src={p.img} alt={p.name} width="400" height="420" loading="lazy" decoding="async" class="pimg">
 </a>
 <div class="bd">
-<a href={p.href} class="nm">{p.name}</a>
-<div style="margin-top:8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span class="price">{fmt(p.price)}</span>{p.old > 0 && <span class="old">{fmt(p.old)}</span>}</div>
-<div class="cuo">6 x {fmt(cuota(p.price))} sin interés</div>
-<div class="trf" style="margin-top:2px">{fmt(trf(p.price))} <span>con Transferencia</span></div>
+<span class="cat">{p.cat ? 'Para ' + p.cat.toLowerCase() : 'Combo de fábrica'}</span>
+<a href={p.href} class="nm">{p.name.replace(/ \d.*$/, '').replace(/ \(.*$/, '')}</a>
+<span class="sz">{p.claim}</span>
+<div class="pr"><span class="price">{fmt(p.price)}</span>{p.old > 0 && <span class="old">{fmt(p.old)}</span>}</div>
+<div class="meta"><b>{fmt(trf(p.price))}</b> con transferencia · 6 x {fmt(cuota(p.price))}</div>
 <div class="sinimp">Precio sin impuestos nacionales: {fmt(sinImp(p.price))}</div>
-<div style="margin-top:12px;display:flex;gap:8px">
-<button class="btn sm" style="flex:1" data-add data-id={p.id} data-name={p.name} data-variant={p.variant} data-price={p.price} data-color={p.color || '#101820'} data-img={p.img || ''}>Comprar</button>
-</div>
+<button class="add" data-add data-id={p.id} data-name={p.name} data-variant={p.variant} data-price={p.price} data-color={p.color || '#101820'} data-img={p.img || ''}>Agregar <span aria-hidden="true">+</span></button>
 </div>
 </div>

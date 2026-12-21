@@ -6,59 +6,65 @@ const img = (id) => products.find((p) => p.id === id).img;
 const segs = [['Gastronomía', IMG.gastro], ['Comercios y distribuidores', IMG.mayorista], ['Consorcios y oficinas', IMG.cocina], ['Lavaderos', IMG.lavadero]];
 ---
 <Base title="Mayoristas y fabricación a medida · El Bronx" current="/empresas" description="Venta mayorista de productos de limpieza en bidones de 5 y 20 L, cajas y pallets. Fabricación a medida con tu marca. Factura A y B.">
-<section class="wrap" style="padding-top:16px">
-<div class="slider" style="min-height:340px;display:grid;align-items:center;color:#fff">
-<img class="slide-bg" src={IMG.gastro} alt="" width="1600" height="900" fetchpriority="high">
-<span class="slide-bg" style="background:linear-gradient(90deg,rgba(16,24,32,.95) 0%,rgba(16,24,32,.75) 50%,rgba(16,24,32,.2) 100%)"></span>
-<div style="position:relative;padding:32px 28px;max-width:620px">
-<p class="eb" style="color:var(--gold)">Para empresas</p>
-<h1 style="font-size:clamp(32px,4.6vw,50px);line-height:1.04;font-weight:800;letter-spacing:-.03em;margin:0 0 12px">Precio de fábrica para tu negocio. O tu propia marca.</h1>
-<p style="color:#C9CED4;font-size:16px;line-height:1.55;margin:0 0 18px">Abastecemos comercios, gastronomía, consorcios, lavaderos y distribuidores. Y desarrollamos productos con tu etiqueta.</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><a href="#lista" class="btn gold">Ver lista mayorista</a><a href="#medida" class="btn light">Fabricar mi marca</a></div>
+<section class="hero">
+<div class="wrap hero-g">
+<div class="hero-t">
+<span class="pillk"><b>B2B</b> Factura A y B · Despacho propio</span>
+<h1 class="big">Precio de fábrica<br><span class="hl">para tu negocio.</span></h1>
+<p class="lead">Abastecemos comercios, gastronomía, consorcios y lavaderos. Y fabricamos productos con tu propia marca.</p>
+<div class="cta"><a href="#lista" class="btn gold">Ver lista mayorista</a><a href="#medida" class="btn line">Fabricar mi marca</a></div>
+</div>
+<div class="hero-i"><img src={IMG.gastro} alt="Cocina profesional limpia" width="1600" height="900" fetchpriority="high"><span class="tag a">Bidones de 5 y 20 L</span><span class="tag b">Entrega en 24-72 h</span></div>
+</div>
+</section>
+
+<section class="s cream">
+<div class="wrap">
+<div class="shead"><div><p class="ey">A quién abastecemos</p><h2 class="mid">Un proveedor<br>para todo.</h2></div><div><p class="lead">Productos profesionales en el formato que tu negocio usa todos los días.</p></div></div>
+<div class="btiles" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+{segs.map(([t, src]) => <a class="btile" href="#q" style="min-height:300px"><img src={src} alt="" width="600" height="400" loading="lazy"><span class="ar" aria-hidden="true">→</span><div><b>{t}</b></div></a>)}
 </div>
 </div>
 </section>
 
-<section class="wrap sec">
-<h2 class="sec-title">A quién abastecemos</h2>
-<div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">
-{segs.map(([t, src]) => <div class="bnr" style="min-height:180px;padding:0;align-items:flex-end"><img src={src} alt="" width="600" height="400" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,24,32,.9),rgba(16,24,32,0) 65%)"></span><b style="position:relative;padding:16px;font-size:17px">{t}</b></div>)}
-</div>
-</section>
-
-<section id="lista" class="wrap" style="display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start">
-<div>
-<p class="eb">Venta mayorista</p>
-<h2 class="h2">Lista por volumen</h2>
-<div style="margin-top:14px;border:1px solid var(--line);border-radius:16px;overflow:auto;font-size:14px">
+<section id="lista" class="s">
+<div class="wrap">
+<div class="shead"><div><p class="ey">Venta mayorista</p><h2 class="mid">Lista por<br>volumen.</h2></div><div><p class="lead">Precios sin IVA. Pedido mínimo [X]. Factura A y B. Despacho propio en [zona].</p></div></div>
+<div class="split">
+<div style="border-radius:var(--r);overflow:auto;background:var(--stone);font-size:14.5px">
 <div style="min-width:520px">
-<div style="display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;padding:12px;background:var(--ink);color:#fff;font-weight:700;font-size:11.5px;letter-spacing:.04em"><span>PRODUCTO</span><span>CAJA x12</span><span>BIDÓN 5 L</span><span>BIDÓN 20 L</span></div>
-{rows.map(([id, n, a, b, c]) => <div style="display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;padding:10px 12px;border-top:1px solid var(--line);align-items:center"><span style="display:flex;gap:10px;align-items:center"><img src={img(id)} alt="" width="44" height="44" loading="lazy" style="width:44px;height:44px;border-radius:8px;object-fit:cover"><b>{n}</b></span><span>{a}</span><span>{b}</span><span>{c}</span></div>)}
+<div style="display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;padding:16px 18px;font-weight:800;font-size:11px;letter-spacing:.12em;color:var(--muted)"><span>PRODUCTO</span><span>CAJA x12</span><span>BIDÓN 5 L</span><span>BIDÓN 20 L</span></div>
+{rows.map(([id, n, a, b, c]) => <div style="display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;padding:12px 18px;border-top:1px solid var(--line);align-items:center"><span style="display:flex;gap:12px;align-items:center"><img src={img(id)} alt="" width="48" height="48" loading="lazy" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><b>{n}</b></span><span>{a}</span><span>{b}</span><span>{c}</span></div>)}
 </div>
 </div>
-<div class="muted" style="font-size:12.5px;margin-top:8px">Precios sin IVA. Pedido mínimo [X]. Factura A y B. Despacho propio en [zona].</div>
+<div class="media" style="aspect-ratio:4/3"><img src={IMG.mayorista} alt="Pallets y bidones de 20 litros listos para despacho" width="1200" height="900" loading="lazy"></div>
 </div>
-<figure style="margin:0;position:relative">
-<img src={IMG.mayorista} alt="Pallets y bidones de 20 litros listos para despacho" width="1200" height="900" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px">
-<div class="grid3" style="position:absolute;left:12px;right:12px;bottom:12px;text-align:center">
-{[['24-72 h','despacho'],['Factura','A y B'],['Pallet','completo']].map(([a, b]) => <div style="background:rgba(255,255,255,.94);border-radius:12px;padding:10px 4px"><b style="display:block">{a}</b><span class="muted" style="font-size:12px">{b}</span></div>)}
 </div>
-</figure>
 </section>
 
-<section id="medida" class="wrap sec">
-<div style="display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start">
+<section class="s dark">
+<div class="wrap split">
+<div><p class="ey">Por qué con nosotros</p><h2 class="mid">Sin intermediarios.<br><span class="hl">Sin vueltas.</span></h2></div>
+<div class="stats">
+<div class="stat"><b>24-72 h</b><span>de entrega con despacho propio</span></div>
+<div class="stat"><b>A y B</b><span>factura para cualquier tipo de negocio</span></div>
+<div class="stat"><b>20 L</b><span>bidones y pallets completos para alto consumo</span></div>
+</div>
+</div>
+</section>
+
+<section id="medida" class="s stone">
+<div class="wrap">
+<div class="shead"><div><p class="ey">Fabricación a medida</p><h2 class="mid">Tu marca,<br>nuestra planta.</h2></div><div><p class="lead">Desarrollamos la fórmula, el aroma y la etiqueta. Vos te ocupás de vender.</p></div></div>
+<div class="split">
 <div>
-<img src={IMG.medida} alt="Envases con etiqueta personalizada y muestras de color" width="1200" height="900" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px">
-<p class="eb" style="margin-top:18px">Fabricación a medida</p>
-<h2 class="h2">Tu producto, hecho en nuestra planta.</h2>
-<div style="display:flex;flex-direction:column;gap:12px;margin-top:16px;font-size:14.5px;line-height:1.45">
-{[['Fórmula','Ajustamos concentración, aroma y color.'],['Envase y etiqueta','Con tu marca y los datos regulatorios.'],['Producción','Lotes desde [X] litros, con control de calidad.']].map(([t, d], i) => <div style="display:flex;gap:12px;align-items:flex-start"><span style="width:30px;height:30px;flex:none;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:13px">{i + 1}</span><span><b>{t}.</b> <span class="muted">{d}</span></span></div>)}
+<div class="media" style="aspect-ratio:4/3"><img src={IMG.medida} alt="Envases con etiqueta personalizada y muestras de color" width="1200" height="900" loading="lazy"></div>
+<div class="stats" style="margin-top:24px">
+{[['01','Fórmula','Ajustamos concentración, aroma y color.'],['02','Envase y etiqueta','Con tu marca y los datos regulatorios.'],['03','Producción','Lotes desde [X] litros, con control de calidad.']].map(([n, t, d]) => <div class="stat" style="border-color:var(--line)"><b style="color:var(--gold-d)">{n}</b><span style="color:var(--ink)"><b style="font-family:inherit;font-size:16px;color:var(--ink);display:block;letter-spacing:0">{t}</b><span class="muted">{d}</span></span></div>)}
 </div>
-<img src={IMG.planta} alt="Planta de producción" width="1600" height="900" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin-top:18px">
 </div>
-<form id="q" style="border-radius:18px;background:var(--gold-l);padding:20px;position:sticky;top:140px" novalidate>
-<div style="font-weight:800;font-size:19px;margin-bottom:12px">Pedí tu cotización</div>
+<form id="q" style="border-radius:var(--r);background:#fff;padding:28px" novalidate>
+<div style="font-family:var(--head);font-weight:800;font-size:22px;margin-bottom:16px">Pedí tu cotización</div>
 <label class="f">Nombre y empresa<input class="input" name="n" required maxlength="80" autocomplete="organization"></label>
 <label class="f">WhatsApp<input class="input" name="w" type="tel" required maxlength="20" autocomplete="tel"></label>
 <label class="f">Me interesa<select class="input"><option>Compra mayorista</option><option>Fabricación con mi marca</option><option>Ser distribuidor</option></select></label>
@@ -68,6 +74,7 @@ const segs = [['Gastronomía', IMG.gastro], ['Comercios y distribuidores', IMG.m
 <button class="btn block navy">Enviar consulta</button>
 <div id="qOk" hidden role="status" style="margin-top:10px;font-weight:700;color:var(--navy)">¡Recibido! Te contactamos en menos de 24 h hábiles (demo).</div>
 </form>
+</div>
 </div>
 </section>
 <script is:inline>document.getElementById('q').addEventListener('submit',(e)=>{e.preventDefault();const f=e.target;if(f.empresa_web.value)return;if(!f.n.value.trim()||!f.w.value.trim()||!document.getElementById('qPriv').checked){f.reportValidity();return;}document.getElementById('qOk').hidden=false;});</script>

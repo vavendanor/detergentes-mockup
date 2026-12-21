@@ -19,6 +19,7 @@ const nav = [
   ['/empresas#medida', 'Fabricación a medida'],
   ['/blog', 'Blog']
 ];
+const main = [['/#productos','Productos'],['/#combos','Combos'],['/empresas','Empresas'],['/empresas#medida','Tu marca'],['/blog','Blog']];
 const org = {
   '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#org',
   name: BIZ.brand, legalName: BIZ.legalName, url: SITE, logo: LOGO, email: BIZ.email, telephone: BIZ.phone,
@@ -61,29 +62,27 @@ const plist = products.map((p) => ({ n: p.name, h: p.href, k: (p.kw + ' ' + p.ca
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:wght@700;800&family=Zalando+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 {ld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 <script is:inline>document.documentElement.classList.add('js');</script>
 <script src="/cart.js" is:inline></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<div class="demo">Demo de diseño · Las compras son simuladas, no se realiza ningún cobro</div>
-<div class="util"><div class="wrap">
-<span>Atención: {BIZ.hours} · {BIZ.whatsapp}</span>
+<div class="topbar"><div class="wrap">
+<div class="msg" id="tmsg" aria-live="polite"><i></i><span>10% OFF pagando por transferencia</span></div>
 <span class="lg"><a href="/arrepentimiento">BOTÓN DE ARREPENTIMIENTO</a><a href="/baja">BOTÓN DE BAJA DE SERVICIO</a></span>
 </div></div>
-<div class="adbar"><b>10% OFF</b> por transferencia · <b>6 cuotas</b> sin interés · Envío <b>GRATIS</b> +$40.000</div>
-<header class="hdr">
+<header class="hdr" id="hdr">
 <div class="wrap hdr-row">
-<div style="display:flex;gap:2px">
+<div style="display:flex;gap:2px;align-items:center">
 <button class="ibtn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" set:html={ico.menu}></svg></button>
-<button class="ibtn" id="searchBtn" aria-label="Buscar productos" aria-expanded="false" aria-controls="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" set:html={ico.search}></svg></button>
+<a href="/" class="brand" aria-label="El Bronx, inicio"><img src={LOGO} alt="El Bronx" width="71" height="40" fetchpriority="high"><small>Fábrica de productos de limpieza</small></a>
 </div>
-<a href="/" class="brand" aria-label="El Bronx, inicio"><img src={LOGO} alt="El Bronx" width="82" height="46" fetchpriority="high"><small>Fábrica de productos de limpieza</small></a>
-<div style="display:flex;gap:2px;justify-content:flex-end">
-<a class="ibtn" href="/empresas" aria-label="Mi cuenta / Mayoristas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" set:html={ico.user}></svg></a>
-<a class="ibtn" href="/carrito" data-open-cart aria-label="Abrir carrito"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ico.bag}></svg><span class="badge" data-cart-count hidden>0</span></a>
+<nav class="hnav" aria-label="Principal">{main.map(([h, t]) => <a href={h} aria-current={current === h ? 'page' : undefined}>{t}</a>)}</nav>
+<div style="display:flex;gap:6px;justify-content:flex-end;align-items:center">
+<button class="ibtn" id="searchBtn" aria-label="Buscar productos" aria-expanded="false" aria-controls="search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" set:html={ico.search}></svg></button>
+<a class="hcart" href="/carrito" data-open-cart aria-label="Abrir carrito"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ico.bag}></svg><span class="t">Carrito</span><span class="badge" data-cart-count hidden>0</span></a>
 </div>
 </div>
 <div class="searchbar" id="search" hidden role="search">
@@ -94,9 +93,7 @@ const plist = products.map((p) => ({ n: p.name, h: p.href, k: (p.kw + ' ' + p.ca
 <div id="qres" class="sres" aria-live="polite"></div>
 </div>
 </div>
-<nav class="catnav" aria-label="Categorías">
-<div class="wrap">{nav.map(([h, t]) => <a href={h} aria-current={current === h ? 'page' : undefined}>{t}</a>)}</div>
-</nav>
+
 <nav id="menu" hidden aria-label="Menú" style="border-top:1px solid var(--line);background:#fff">
 <div class="wrap" style="display:flex;flex-direction:column;padding:8px 16px 16px;font-weight:700;font-size:16px">
 {nav.map(([h, t]) => <a href={h} style="padding:12px 0;border-bottom:1px solid var(--line)">{t}</a>)}
@@ -106,7 +103,7 @@ const plist = products.map((p) => ({ n: p.name, h: p.href, k: (p.kw + ' ' + p.ca
 </nav>
 </header>
 <main id="contenido"><slot /></main>
-<footer style="background:var(--ink);color:#C9CED4;padding:40px 0 110px;font-size:14px;margin-top:40px">
+<footer style="background:var(--ink);color:#C9CED4;padding:64px 0 110px;font-size:14px;border-top:1px solid #1C2733">
 <div class="wrap" style="display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">
 <div>
 <img src={LOGO} alt="El Bronx" width="107" height="60" loading="lazy" style="height:60px;width:auto;margin-bottom:14px;border-radius:8px">
@@ -194,11 +191,14 @@ const plist = products.map((p) => ({ n: p.name, h: p.href, k: (p.kw + ' ' + p.ca
   $('ckSet').onclick=()=>{const c=$('ckCfg');if(c.hidden){c.hidden=false;$('ckSet').textContent='Guardar selección';}else saveC($('ckA').checked,$('ckM').checked);};
   $('ckOpen').onclick=()=>{const s=JSON.parse(localStorage.getItem(K)||'{}');$('ckA').checked=!!s.a;$('ckM').checked=!!s.m;show();};
 
+  const msgs=['10% OFF pagando por transferencia','6 cuotas sin interés con todas las tarjetas','Envío gratis en compras desde $40.000','Demo de diseño: las compras son simuladas'];let mi=0;const tm=$('tmsg').querySelector('span');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{mi=(mi+1)%msgs.length;tm.animate([{opacity:1},{opacity:0}],{duration:250}).onfinish=()=>{tm.textContent=msgs[mi];tm.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:350,easing:'cubic-bezier(.22,1,.36,1)'});};},3800);
+  const hd=$('hdr');addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>8),{passive:true});
   // Aparición suave de secciones al hacer scroll
-  const targets=document.querySelectorAll('main section, main .pcard, main .bnr, main .perk, main .card');
+  const targets=document.querySelectorAll('main section>.wrap, main .pcard, main .bnr, main .perk, main .card, main .btile, main .rev');
   if('IntersectionObserver' in window){
-    const io=new IntersectionObserver((es)=>es.forEach((e)=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
-    targets.forEach((t)=>{if(t.closest('.pd-top')||t.closest('[data-noreveal]')||t.getBoundingClientRect().top<innerHeight*.92)return;const sib=t.parentElement?[...t.parentElement.children].indexOf(t):0;if(t.matches('.pcard,.bnr,.perk,.card'))t.style.setProperty('--d',Math.min(sib,6)*0.07+'s');t.setAttribute('data-reveal','');io.observe(t);});
+    const io=new IntersectionObserver((es)=>es.forEach((e)=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    targets.forEach((t)=>{if(t.closest('.pd-top')||t.closest('[data-noreveal]')||t.getBoundingClientRect().top<innerHeight*.92)return;const sib=t.parentElement?[...t.parentElement.children].indexOf(t):0;if(t.matches('.pcard,.bnr,.perk,.card,.btile,.rev'))t.style.setProperty('--d',Math.min(sib,6)*0.07+'s');t.setAttribute('data-reveal','');io.observe(t);});
   }
 })();
 </script>

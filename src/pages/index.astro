@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Bottle from '../components/Bottle.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { products, combos, fmt, IMG } from '../data/products.js';
 import { BIZ } from '../data/site.js';
@@ -38,121 +37,164 @@ const perks = [
 ];
 const faqLd = { '@context':'https://schema.org','@type':'FAQPage', mainEntity: faqs.map(([q,a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) };
 const listLd = { '@context':'https://schema.org','@type':'ItemList', name:'Productos El Bronx', itemListElement: products.map((p,i) => ({ '@type':'ListItem', position:i+1, url:'https://detergentes-mockup.vercel.app'+p.href, name:p.name })) };
+const needs = [
+  { e:'👕', t:'Ropa más limpia', id:'ropa', x:'Detergente concentrado: hasta 60 lavados por bidón de 3 L.' },
+  { e:'🍳', t:'Grasa de la cocina', id:'multiuso', x:'Desengrasante con gatillo para hornallas, campanas y azulejos.' },
+  { e:'🍽️', t:'Platos y ollas', id:'vajilla', x:'Lavavajillas que rinde x3: con una gota alcanza.' },
+  { e:'🌸', t:'Perfume en la ropa', id:'suavizante', x:'Suavizante con 3 aromas que duran días.' }
+];
+const pickData = Object.fromEntries(products.map((p) => [p.id, { n: p.name, h: p.href, i: p.img, p: fmt(p.price), t: fmt(p.price * 0.9), v: p.variant, pr: p.price, c: p.color }]));
 ---
 <Base jsonld={[faqLd, listLd]}>
-<section class="wrap" style="padding-top:16px">
-<div class="slider" id="slider" aria-roledescription="carrusel">
-<div class="slides" id="slides">
-{slides.map((s, i) => (
-<div class={`slide${i === 0 ? ' on' : ''}`} style={`background:${s.bg}`} aria-label={`${i + 1} de ${slides.length}`}>
-{i !== 1 && <img class="slide-bg" src={i === 0 ? IMG.hero : IMG.planta} alt="" width="1600" height="900" fetchpriority={i === 0 ? 'high' : 'low'} loading={i === 0 ? 'eager' : 'lazy'} />}
-{i !== 1 && <span class="slide-bg" style={`background:linear-gradient(90deg,rgba(16,24,32,.95) 0%,rgba(16,24,32,.75) 45%,rgba(16,24,32,${i === 0 ? '.05' : '.35'}) 100%)`}></span>}
-<div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center">
-<div style="max-width:520px">
-<div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)">{s.k}</div>
-<h1 style="font-size:clamp(28px,4.4vw,48px);line-height:1.05;font-weight:800;letter-spacing:-.03em;margin:10px 0;white-space:pre-line">{s.t}</h1>
-<p style="color:#C9CED4;font-size:15px;line-height:1.5;margin:0 0 18px">{s.s}</p>
-<a href={s.h} class="btn gold">{s.cta} <span aria-hidden="true">→</span></a>
-{i > 0 && <div style="font-size:10px;color:#8C96A0;margin-top:12px;letter-spacing:.02em">PARA MÁS INFORMACIÓN O LIMITACIONES APLICABLES CONSULTE EN {BIZ.domain}/legales/promociones</div>}
+
+<section class="hero">
+<div class="wrap hero-g">
+<div class="hero-t">
+<span class="pillk"><b>Promo</b> Combo Casa Completa 25% OFF</span>
+<h1 class="big">Limpieza que rinde.<br><span class="hl">Precio de fábrica.</span></h1>
+<p class="lead">Detergentes y desengrasantes concentrados, hechos en nuestra planta y enviados directo a tu casa.</p>
+<div class="cta"><a href="#productos" class="btn gold">Ver productos <span aria-hidden="true">↓</span></a><a href="#necesidad" class="btn line">¿Qué necesitás limpiar?</a></div>
+<div class="note"><i></i>Envío gratis desde $40.000 · 6 cuotas sin interés</div>
 </div>
-{i === 1 ? <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px;justify-self:center;width:100%">
-{products.map((p, j) => <div class="tile" style={`aspect-ratio:3/4;transform:translateY(${j % 2 ? 14 : 0}px);box-shadow:0 18px 30px rgba(0,0,0,.35)`}><img src={p.img} alt={p.name} width="300" height="400" loading="lazy" /></div>)}
-</div> : <div></div>}
+<div class="hero-i">
+<img src={IMG.hero} alt="Bidones de detergente El Bronx en un lavadero" width="1600" height="900" fetchpriority="high">
+<span class="tag a">Hecho en Argentina</span>
+<span class="tag b">★ 4,9 · [XXX] reseñas</span>
 </div>
-</div>))}
-</div>
-<div class="dots" id="dots">{slides.map((_, i) => <button aria-label={`Ir a la diapositiva ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'} data-i={i}></button>)}</div>
 </div>
 </section>
 
-<section class="wrap" style="padding-top:28px">
-<h2 class="sec-title">Comprá por categoría</h2>
-<div class="cpills" style="justify-content:safe center">{cats.map(([t, h]) => <a class="cpill" href={h}>{t}</a>)}</div>
-</section>
-
-<section class="wrap" style="padding-top:18px">
-<div class="banners">
-{banners.map((b) => (
-<a href={b.h} class={`bnr${b.half ? ' half' : ''}`}>
-<div><div class="k">{b.k}</div><div class="t" style="white-space:pre-line">{b.t}</div><div class="s">{b.s}</div><span class="go">Ver productos →</span></div>
-<span class="art tile" style="width:104px;height:120px;flex:none"><img src={b.img} alt="" width="104" height="120" loading="lazy" /></span>
-</a>))}
+<section id="necesidad" class="s cream">
+<div class="wrap center">
+<p class="ey">Tu producto en 10 segundos</p>
+<h2 class="mid">¿Qué querés<br>limpiar hoy?</h2>
+<div class="need" role="group" aria-label="Elegí una necesidad">
+{needs.map((n, i) => <button type="button" data-need={n.id} data-x={n.x} aria-pressed={i === 0 ? 'true' : 'false'}><span class="e" aria-hidden="true">{n.e}</span>{n.t}</button>)}
+<a href="/empresas" class="alt"><span class="e" aria-hidden="true">🏢</span>Para mi negocio</a>
+<a href="/empresas#medida" class="alt"><span class="e" aria-hidden="true">🏷️</span>Mi propia marca</a>
+</div>
+<div class="pick" id="pick" aria-live="polite"></div>
 </div>
 </section>
 
-<section id="productos" class="wrap sec">
-<h2 class="sec-title">Los más elegidos de la fábrica</h2>
-<div class="pgrid">{products.map((p) => <ProductCard p={p} />)}</div>
-</section>
-
-<section class="wrap"><div class="perks">
-{perks.map(([t, s, d]) => <div class="perk"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B8942A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={d}></svg><div><b>{t}</b><span>{s}</span></div></div>)}
-</div></section>
-
-<section id="combos" class="wrap sec">
-<h2 class="sec-title">Combos con descuento</h2>
-<div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
-<div id="combo" style="border-radius:16px;background:var(--ink);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border-left:6px solid var(--gold);overflow:hidden">
-<div class="tile" style="aspect-ratio:16/10;margin:-22px -22px 0 -22px;border-radius:0"><img src={IMG.combo} alt="Combo Casa Completa con los 4 productos" width="1200" height="750" loading="lazy" style="object-position:center 60%" /></div>
-<div><div class="k" style="font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--gold)">PROMO DEL MES · 25% OFF</div>
-<div style="font-size:24px;font-weight:800;line-height:1.15;margin:6px 0">Combo Casa Completa</div>
-<div style="color:#B9C1C9;font-size:14px">Ropa + Vajilla + Suavizante + Multiuso</div></div>
-<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap">
-<div><span style="text-decoration:line-through;color:#8C96A0">{fmt(combos[0].old)}</span><div style="font-size:30px;font-weight:800">{fmt(combos[0].price)}</div><div style="font-size:12.5px;color:var(--gold)">{fmt(combos[0].price * 0.9)} con transferencia</div></div>
-<button class="btn gold" data-add data-id="combo" data-name={combos[0].name} data-variant={combos[0].variant} data-price={combos[0].price} data-color="#101820">Sumar combo</button>
+<section id="productos" class="s sky">
+<div class="wrap">
+<div class="shead">
+<div><p class="ey">Los más vendidos</p><h2 class="mid">Los favoritos<br>de la fábrica.</h2></div>
+<div><p class="lead">Cuatro productos, fórmulas concentradas y el precio sin intermediarios. Elegí el tuyo y sumalo al carrito.</p></div>
 </div>
-<div style="font-size:10px;color:#8C96A0">Vigencia: [DD/MM al DD/MM/AAAA] · Stock: [X] unidades · PARA MÁS INFORMACIÓN O LIMITACIONES APLICABLES CONSULTE EN {BIZ.domain}/legales/promociones</div>
-</div>
-<div class="pgrid" style="grid-template-columns:repeat(2,minmax(0,1fr))">{combos.map((c) => <ProductCard p={c} />)}</div>
+<div class="rail">{products.map((p) => <ProductCard p={p} />)}</div>
 </div>
 </section>
 
-<section class="wrap">
-<div style="background:var(--soft);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
-<img src={IMG.planta} alt="Línea de envasado en nuestra planta" width="1600" height="900" loading="lazy" style="width:100%;height:100%;min-height:240px;object-fit:cover">
-<div style="padding:26px">
-<p class="eb">Somos fábrica</p>
-<h2 class="h2">Lo hacemos nosotros. Lo controlamos nosotros.</h2>
-<div style="display:flex;flex-direction:column;gap:12px;margin-top:16px;font-size:14.5px;line-height:1.45">
-<div style="display:flex;gap:10px"><b style="color:var(--gold-d)">01</b><span><b>Precio sin intermediarios.</b> <span class="muted">Del tanque de producción a tu puerta.</span></span></div>
-<div style="display:flex;gap:10px"><b style="color:var(--gold-d)">02</b><span><b>Fórmulas concentradas.</b> <span class="muted">Rinden más por litro que las de góndola.</span></span></div>
-<div style="display:flex;gap:10px"><b style="color:var(--gold-d)">03</b><span><b>Calidad por lote.</b> <span class="muted">Cada partida pasa control antes de salir.</span></span></div>
+<section class="s dark">
+<div class="wrap">
+<div class="shead">
+<div><p class="ey">Somos fábrica</p><h2 class="mid">Del tanque<br>a tu puerta.</h2></div>
+<div><p class="lead">Formulamos, envasamos y controlamos cada lote en nuestra planta. Por eso podemos venderte directo y más barato.</p></div>
+</div>
+<div class="split">
+<div class="media" style="aspect-ratio:4/3"><img src={IMG.planta} alt="Línea de envasado en nuestra planta" width="1600" height="900" loading="lazy"></div>
+<div class="stats">
+<div class="stat"><b>x3</b><span>rinde una fórmula concentrada frente a una común de góndola</span></div>
+<div class="stat"><b>0</b><span>intermediarios entre la planta y tu casa</span></div>
+<div class="stat"><b>24-72 h</b><span>de despacho hábil a todo el país</span></div>
+<div class="stat"><b>100%</b><span>de los lotes pasa control de calidad antes de salir</span></div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="sec">
-<div class="wrap"><h2 class="sec-title">Lo que dicen nuestros clientes</h2>
-<div style="text-align:center;margin:-8px 0 16px;font-size:14px"><span class="stars">★★★★★</span> <b>[4,9]</b> <span class="muted">· [XXX] reseñas verificadas</span></div>
-<div class="hscroll">
-{reviews.map((r) => <div class="card" style="width:280px"><div class="stars">★★★★★</div><div style="font-weight:800;margin:8px 0 4px">{r.t}</div><div class="muted" style="font-size:14px;line-height:1.5">«{r.x}»</div><div style="font-size:12px;font-weight:600;margin-top:10px">{r.w} · Compra verificada</div></div>)}
+<section id="combos" class="s stone">
+<div class="wrap">
+<div class="shead">
+<div><p class="ey">Promo del mes</p><h2 class="mid">Comprá en combo.<br>Pagá menos.</h2></div>
+<div><p class="lead">Los productos que más se usan juntos, armados con descuento de fábrica.</p></div>
 </div>
-<div style="font-size:12px;color:var(--muted);margin-top:6px">Deslizá para ver más · Reseñas de ejemplo</div></div>
-</section>
-
-<section class="wrap">
-<div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
-<a href="/empresas" class="bnr" style="min-height:190px"><div><div class="k">Para empresas</div><div class="t">Venta mayorista</div><div class="s">Precios por bidón y por pallet para comercios, consorcios y lavaderos.</div><span class="go">Ver lista mayorista →</span></div><span class="art tile" style="width:150px;height:130px;flex:none"><img src={IMG.mayorista} alt="Pallets y bidones de 20 litros" width="150" height="130" loading="lazy" /></span></a>
-<a href="/empresas#medida" class="bnr" style="min-height:190px;background:linear-gradient(120deg,#002B55,#0B3A6B)"><div><div class="k">Tu propia marca</div><div class="t">Fabricación a medida</div><div class="s">Desarrollamos tu fórmula, aroma y etiqueta.</div><span class="go">Pedir cotización →</span></div><span class="art tile" style="width:150px;height:130px;flex:none"><img src={IMG.medida} alt="Envases con etiqueta personalizada" width="150" height="130" loading="lazy" /></span></a>
+<div id="combo" class="promo">
+<div class="media"><img src={IMG.combo} alt="Combo Casa Completa con los 4 productos" width="1200" height="750" loading="lazy" style="position:absolute;inset:0"></div>
+<div class="tx">
+<span class="lbl" style="background:#F08A6C">25% OFF</span>
+<h3 class="mid" style="font-size:clamp(26px,3.2vw,38px);margin-top:14px">Combo Casa Completa</h3>
+<div class="tags"><span>Ropa 3 L</span><span>Vajilla 1,5 L</span><span>Suavizante 3 L</span><span>Multiuso</span></div>
+<div style="display:flex;align-items:baseline;gap:10px"><span class="price" style="font-size:34px">{fmt(combos[0].price)}</span><span class="old">{fmt(combos[0].old)}</span></div>
+<div class="meta muted" style="font-size:13px;margin-top:4px"><b style="color:var(--navy)">{fmt(combos[0].price * 0.9)}</b> con transferencia · Precio sin impuestos nacionales: {fmt(combos[0].price / 1.21)}</div>
+<button class="btn" style="margin-top:22px" data-add data-id="combo" data-name={combos[0].name} data-variant={combos[0].variant} data-price={combos[0].price} data-color="#101820" data-img={IMG.combo}>Sumar combo <span aria-hidden="true">+</span></button>
+<div style="font-size:10px;color:var(--muted);margin-top:16px">Vigencia: [DD/MM al DD/MM/AAAA] · Stock: [X] unidades · PARA MÁS INFORMACIÓN O LIMITACIONES APLICABLES CONSULTE EN {BIZ.domain}/legales/promociones</div>
+</div>
+</div>
+<div class="mini">
+<a href="/productos/suavizante"><img src={IMG.rutina} alt="" width="96" height="96" loading="lazy"><div><b>Rutina Lavado</b><span class="muted" style="font-size:13.5px">Detergente + suavizante · {fmt(combos[1].price)} <s>{fmt(combos[1].old)}</s></span></div><span class="ar" aria-hidden="true">→</span></a>
+<a href="/empresas"><img src={IMG.mayorista} alt="" width="96" height="96" loading="lazy"><div><b>Bidones de 5 y 20 L</b><span class="muted" style="font-size:13.5px">Precio por volumen para negocios</span></div><span class="ar" aria-hidden="true">→</span></a>
+</div>
 </div>
 </section>
 
-<section id="faq" class="wrap sec" style="max-width:760px">
-<h2 class="sec-title" style="margin-bottom:6px">Preguntas frecuentes</h2>
-{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+<section class="s">
+<div class="wrap">
+<div class="shead">
+<div><p class="ey">Para empresas</p><h2 class="mid">¿Tenés un negocio?<br>Te abastecemos.</h2></div>
+<div><p class="lead">Lista mayorista para comercios, gastronomía, consorcios y lavaderos. O fabricamos con tu propia marca.</p><a href="/empresas" class="lnk">Ver todo para empresas →</a></div>
+</div>
+<div class="btiles">
+<a class="btile" href="/empresas"><img src={IMG.gastro} alt="Cocina profesional" width="800" height="600" loading="lazy"><span class="ar" aria-hidden="true">→</span><div><b>Gastronomía</b><span>Desengrasantes y lavavajillas en bidón</span></div></a>
+<a class="btile" href="/empresas"><img src={IMG.mayorista} alt="Pallets de bidones" width="800" height="600" loading="lazy"><span class="ar" aria-hidden="true">→</span><div><b>Venta mayorista</b><span>Precios por bidón y por pallet</span></div></a>
+<a class="btile" href="/empresas#medida"><img src={IMG.medida} alt="Envases con etiqueta propia" width="800" height="600" loading="lazy"><span class="ar" aria-hidden="true">→</span><div><b>Tu propia marca</b><span>Fórmula, aroma y etiqueta a medida</span></div></a>
+</div>
+</div>
 </section>
 
-<script is:inline>
+<section class="s cream">
+<div class="wrap">
+<div class="shead">
+<div><p class="ey">Opiniones de clientes</p><h2 class="mid">Lo dicen<br>quienes ya compraron.</h2></div>
+<div><span class="score"><span class="stars">★★★★★</span><b>[4,9]</b><span class="muted">· [XXX] reseñas verificadas</span></span></div>
+</div>
+<div class="revs">
+{reviews.slice(0, 3).map((r) => <div class="rev"><div class="stars">★★★★★</div><p>«{r.x}»</p><div class="who"><span class="av">{r.w[0]}</span><div><b>{r.w}</b><div class="muted">Compra verificada</div></div></div></div>)}
+</div>
+<div style="font-size:12px;color:var(--muted);margin-top:14px">Reseñas de ejemplo para el mockup</div>
+</div>
+</section>
+
+<section id="faq" class="s">
+<div class="wrap faqg">
+<div><p class="ey">Sin letra chica</p><h2 class="mid">Preguntas<br>claras.</h2><p class="lead">¿Te queda alguna duda? Escribinos por WhatsApp y te responde alguien de la fábrica.</p></div>
+<div>{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+</div>
+</section>
+
+<section class="s dark closer">
+<div class="wrap">
+<p class="ey">Hecho en Argentina</p>
+<h2 class="big">La fábrica<br><span class="hl">en tu casa.</span></h2>
+<div class="chips"><span>Concentrado</span>·<span>Directo</span>·<span>Rendidor</span></div>
+<a href="#productos" class="btn gold" style="margin-top:32px">Empezar a comprar</a>
+</div>
+</section>
+
+<script is:inline define:vars={{ pickData }}>
 (function(){
-  const s=document.getElementById('slides'),ds=[...document.querySelectorAll('#dots button')];let i=0,t;
-  const go=(n)=>{i=(n+ds.length)%ds.length;s.style.transform='translateX(-'+(i*100)+'%)';ds.forEach((d,k)=>d.setAttribute('aria-current',String(k===i)));s.querySelectorAll('.slide').forEach((x,k)=>x.classList.toggle('on',k===i));};
-  const auto=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(i+1),5500);};
-  ds.forEach((d)=>d.addEventListener('click',()=>{go(+d.dataset.i);auto();}));
-  const sl=document.getElementById('slider');sl.addEventListener('mouseenter',()=>clearInterval(t));sl.addEventListener('mouseleave',auto);
-  let x0=null;sl.addEventListener('touchstart',(e)=>{x0=e.touches[0].clientX;},{passive:true});
-  sl.addEventListener('touchend',(e)=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));auto();}x0=null;});
-  auto();
+  const box=document.getElementById('pick'),bs=[...document.querySelectorAll('[data-need]')];
+  const fmt=(n)=>'$'+Math.round(n).toLocaleString('es-AR');
+  function show(b){
+    bs.forEach((x)=>x.setAttribute('aria-pressed',String(x===b)));
+    const p=pickData[b.dataset.need];
+    const c=document.createElement('div');c.className='pick-card';
+    const im=document.createElement('img');im.src=p.i;im.alt='';im.width=110;im.height=110;
+    const tx=document.createElement('div');tx.style.textAlign='left';
+    const k=document.createElement('div');k.className='ey';k.style.margin='0 0 4px';k.textContent='Te recomendamos';
+    const n=document.createElement('b');n.textContent=p.n;
+    const x=document.createElement('div');x.className='muted';x.style.cssText='font-size:14px;margin:4px 0 10px';x.textContent=b.dataset.x;
+    const row=document.createElement('div');row.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap';
+    const pr=document.createElement('span');pr.style.cssText='font-weight:800;font-size:16px';pr.textContent=p.p+' · '+p.t+' transf.';
+    const add=document.createElement('button');add.className='btn sm';add.textContent='Agregar +';
+    Object.assign(add.dataset,{add:'',id:b.dataset.need,name:p.n,variant:p.v,price:p.pr,color:p.c,img:p.i});
+    const ver=document.createElement('a');ver.href=p.h;ver.className='lnk';ver.style.marginTop='0';ver.textContent='Ver detalle';
+    row.append(pr,add,ver);tx.append(k,n,x,row);c.append(im,tx);box.replaceChildren(c);
+  }
+  bs.forEach((b)=>b.addEventListener('click',()=>show(b)));
+  if(bs[0])show(bs[0]);
 })();
 </script>
 </Base>
